@@ -2,6 +2,14 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-26 (night): 2.15.0, the agent works by the clock and has connections
+
+- **Request (owner):** a full scheduler of errands, free and paid; skills, connectors, MCP and API for the agent; it should become a personal assistant; study cron, similar agents on GitHub, a Lua skill, deep research on Lua graphics helpers.
+- **Done:** docs/51 (errands, sources, MCP, skills, board comparison), docs/52 (research, by a separate agent). Firmware commit 3c288d8, local, not pushed.
+- **Checked:** host tests (tasks 151, links 87), 22 repository checks, 26 checks on a virtual panel with real HTTPS and a public MCP server's tool list. A real question to Claude with a connector has not been asked: it needs the owner's key and a connector.
+- **Installing:** one upload broke off on the task watchdog in 2.14.0 while the network stood still, one was cut by my own 90 s limit; a 2.7 MB file takes about 90 s at 32 KB/s. Give curl 280 s.
+- **Direction (owner):** the agent grows for the panel and later for NickoScope32 (vector graphics).
+
 ## 2026-09-30 (00:15): the hanging-strip video wall is a project in the LED-strip repo
 
 - **Request (owner, 23:46): «видео стену из висящих лед лент» like Ksawery Komputery, deep research, the project collected, pushed to a private repo.**
