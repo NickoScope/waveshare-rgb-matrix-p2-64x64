@@ -47,3 +47,10 @@ first. Started 2026-09-23 at the owner's request: "запиши в долги и
 | D-I | Font tables are duplicated across translation units; the Picopixel licence note; a no-PSRAM macro host test; the ambient file reopen; the S3-Zero boot of `psramInit` | HANDOFF 2026-09-23 (the system font) |
 | D-J | **Closed 2026-09-23 in 2.6.0:** no effects compiled in, 36 upload slots, the seven former built-ins in the gallery and on the owner's panel. The drift check keeps the copies in tools/luasim/scripts and gallery/ in step | docs/drafts/release-v2.6.0.md |
 | D-K | The agent's routine does not publish to its gallery. It is safe to add now (staging plus sync) | HANDOFF 2026-09-23 19:25 |
+
+## Очередь, 2026-12-26
+
+1. Перенос памяти панели по USB: `docs/48-memory-plan.md`.
+2. Часы PCF85063: `docs/49-rtc-pcf85063.md`; до батарейки проверить по схеме полярность разъёма и подзаряд.
+3. Панель сама опрашивает свою шину I2C и показывает найденное (SHTC3, ES7210, ES8311, PCF85063, QMI8658) рядом с модулями Sense; агент о них знает.
+4. Выбор точки доступа: надёжно брать сильнейшую.
