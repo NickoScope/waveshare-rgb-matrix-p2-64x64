@@ -4128,3 +4128,35 @@ Charges are set from these.
   - any LAN host can take both listener slots;
   - fx.clicks screen ~0.66 s after the input once, not reproduced.
 - **Gotcha:** `python3` on the Mac is now Homebrew 3.14 without local-network access; use /usr/bin/python3 for panel tools.
+
+## 2026-12-25 and 2026-12-26: the agent, the Sense, the case's light, a new flash layout, the clock chip, the night clock
+
+New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelClock, branch `feat/claude-agent`, **not merged to main, no release**. On the panel: **2.14.0**, on the module: **Sense 0.9.2**.
+
+**25 December**
+
+- The gallery got the effects that existed on the panel only. The panel's logs are kept on its SD card.
+- **The agent:** Claude on the panel, first on a computer, then in the firmware (`src/agent`): questions from a page, an animated scene for every answer, web search, a memory, an album, a daily limit. PIN and key in files, not in NVS, which was full. `docs/44`.
+- `TlsClient`: the SDK's client could close somebody else's socket.
+- **The SD card in the browser**, 2.8.0.
+- **The link to a XIAO ESP32S3 Sense** by UART on the header, the knob moved to it, its firmware updated by the panel. `docs/45`, `docs/46`.
+- **Sense:** a part is one file; camera, microphone, H.264 films with sound.
+
+**26 December**
+
+- 2.9.0 to 2.9.2: the agent uses the camera; a start-up log; the room's BME688; a photograph under the knob; the agent's memory on the card.
+- 2.10.0: faces, found on the module, named by the panel. 2.11.0: a drawing of the agent's becomes a screen. 2.12.0: instant answers without Claude; faces are found in the wide view.
+- HUB75 driver 3.1.3 with the frame in PSRAM: tried, crashed once in a quarter of an hour, taken back.
+- **The strip on the Sense** (2.12.1, Sense 0.6 to 0.9.2): wrong colours came from the SPI way of driving it, the Atom's RMT timings cured it. Its eight effects, a small language in which Claude writes new ones, glow for thoughts and answers, surround light from the screen's own frame, a switch for LED 0 on the right. `docs/46`.
+- README in English and Russian rewritten for a release; the release is on hold at the owner's word.
+- **Is somebody in the room, by Wi-Fi** (2.12.3): an experiment on the panel itself, no password goes anywhere. The router's shape differs by the speed of its answers: compare within a speed only. Numbers and shapes go to the card, `tools/radio/report.py` judges. Not proven yet. `docs/47`.
+- **A new flash layout** (2.13.0): 7.5 MB a program, 4 MB for the Sense's firmware, 12.9 MB of files. Moved over USB with a verified full copy, 41 files carried over; settings stayed. The Sense's image missed the USB upload (a build script came too late, fixed) and went in by `/update`. `docs/48`.
+- **Access points:** several of one name; the panel took the first it heard, -76 dBm and half the packets lost. It asks for the strongest now: 6 starts of 7. Starting Wi-Fi earlier than WiFiManager makes the CSI a counter, 0 1 2 3.
+- **The clock chip PCF85063** (2.13.1): the time before a network; set by the network's; its rate corrected daily. By the schematic J4 is not charged: a CR2032 will do. `docs/49`.
+- **The night clock** (2.14.0): 23:00 to 7:00, red only, the room and the weather; nothing comes over it. `docs/50`.
+
+**Checks at the end of 26 December:** 22 of 22 repository checks, the agent's host tests, the clock chip's and the repartition tool's tests, all pass; the update confirmed on the panel, 0 allocation failures.
+
+**Not verified:** a start on the clock's battery; the rate correction (needs a day); the presence experiment; recognition of a living face after the detector's fix; one crash of 2.13.0 on its first start, no trace left.
+
+**Next:** `docs/36-debts-and-plan.md`, section «План работ, 2026-12-26».
