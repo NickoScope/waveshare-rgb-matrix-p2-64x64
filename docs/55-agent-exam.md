@@ -47,3 +47,14 @@ Tried by the host tests and on the twin with a scripted Claude. How the real one
 | A separate red screen out of the laser clock | 50 s, `LASER_RED`, 27.7 KB: the beam's colour in three lines, its white core made red too. It answered in full |
 
 Portal, three clients for 40 s without the radio: 128 pages, 12 times "ask again", the slowest 3.5 s, no restart of Wi-Fi. **Seen:** at night the agent says "it is on the screen already" though the night clock covers the page; `panel show` should say that it is night.
+
+**Four more, 23:15,** with no picture asked for: 6 to 9 s each, about 23 cents together at the most.
+
+| Question | Checked |
+|---|---|
+| What is planned for the next days | right, by the list of errands |
+| Why is the radio silent | right: switched off, the volume named |
+| Today's news of space flight | right: the station's cooling, a spacewalk of six hours, the next not before the 29th |
+| Tomorrow's weather | the degrees, no rain and the south-west wind of the day agree with Open-Meteo; "sunny" does not quite: it gives high cloud for part of the day |
+
+`laser_green` and `LASER_RED` were deleted at the owner's word; copies in `~/panel-backup-2026-12-27/before-11/`. The day's limit is used up, 20 of 20.
