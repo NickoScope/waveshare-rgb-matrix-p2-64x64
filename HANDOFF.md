@@ -2,8 +2,9 @@
 
 Rolling record of where the work stands. Newest first.
 
-## 2026-12-27, evening: Wi-Fi without memory, and a second way out (2.21.1 on the panel, the Sense 0.12.1)
+## 2026-12-27, evening: Wi-Fi without memory, a second way out, the agent's exam (2.22.1 on the panel, the Sense 0.12.3)
 
+- **Pushed at the owner's word** on 2026-12-27 at night: the firmware's `feat/claude-agent` to 985bc8b, this repository's `main`. No release was made; the firmware's `main` is as it was.
 - The panel left the network for three minutes: Wi-Fi had no memory for what goes out. 2.20.2's watchdog cut living links, 2.20.3 does not. `docs/54`.
 - 2.21.0 and the Sense 0.12.0: with the panel's Wi-Fi down the agent goes by the Sense's. It did so on the panel at 18:00. 2.21.1 sends the agent by the Sense first.
 - The order of the uploaded screens: by name or as they were made. Portal, Now showing, Carousel.
@@ -15,7 +16,7 @@ Rolling record of where the work stands. Newest first.
 
 ## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)
 
-- **On the panel**, by the owner's word; **not pushed**. Image: `agent-firmware-2026-12-25/firmware-2.20.1-full.bin`. Settings before it: `~/panel-backup-2026-12-27/export-before-2.20.0.json`.
+- **On the panel**, by the owner's word; pushed on 2026-12-27 in the evening. Image: `agent-firmware-2026-12-25/firmware-2.20.1-full.bin`. Settings before it: `~/panel-backup-2026-12-27/export-before-2.20.0.json`.
 - **`PANEL.md`** has its approved structure: a core of 7 KB in every question, 34 cards, 49 chapters opened by number or words, the drawing chapters inside the drawing tool. One file, the owner edits it on `/links`.
 - **An answer of a tool holds 6144 B; a longer one is thrown away whole.** The guide of 2.19.0 (8.4 KB) therefore never reached the agent. No chapter and no skill may be longer; `guide_check.py` holds the file to it.
 - **Tool `settings`**, 18 actions. The core allows eight tools, so aircraft, ships and air became one, `nearby`.
