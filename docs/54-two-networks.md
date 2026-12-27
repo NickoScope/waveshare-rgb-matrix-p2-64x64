@@ -96,3 +96,5 @@ Not explained by this: the spoiled heap and the hangs of 2.21.1. None since 2.21
 | Four clients and a question together | the Sense restarted at 21:59, the agent answered "no connection" after 83 s, one page took 33 s, 320 B of memory at the least |
 
 No restart of the panel's Wi-Fi in any of them. Open: why the Sense restarted. It says its reset reason in the live log only, which was off; it is on since 22:00 for that (`/api/log?on=0` puts it back). To do: that line into the journal on the card; a look at the pipe's 6 KB stack on the Sense.
+
+**The camera, 22:02 to 22:09.** It was found (`OV3660`) but gave nothing: no live picture, no photo, no word of a failure, and the Sense's PSRAM did not move, so its frame buffers were never made. The same with the radio off. The camera's task on the Sense stood still, everything else there worked; where it stood is not known. The owner took the power off and looked at the ribbon: found within 31 s, 226 pictures at 11 a second, none lost. Two things changed at once, so which one helped is open. To do on the Sense: a watch over that task, that says where it stands and starts the Sense anew.
