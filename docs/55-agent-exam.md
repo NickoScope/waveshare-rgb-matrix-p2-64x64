@@ -36,4 +36,4 @@ Tried by the host tests and on the twin with a scripted Claude. How the real one
 
 **The real Claude, 22:59:** the same words gave `LASER_CLOCK_GREEN`, 27.7 KB, all scenes kept. It changed two lines: the green that a click of the knob chooses is now the first one. It took all six requests of the question, 153 thousand tokens (31 cents at the full price), and none was left for the answer: the owner read "the answer came damaged".
 
-**2.22.1 (built, not on the panel):** eight requests a question; the guide says to look for all words at once; when something was done and Claude's answer does not come, the panel says what was done. Tried on the twin.
+**2.22.1 (on the panel since 23:05, no question asked of the real Claude yet):** eight requests a question; the guide says to look for all words at once; when something was done and Claude's answer does not come, the panel says what was done. Tried on the twin.
