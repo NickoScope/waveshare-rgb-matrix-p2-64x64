@@ -67,3 +67,13 @@ Looked at and found clean: every one of the 29 screens on a Mac with bounds chec
 2.21.2 has a black box (`src/health/black_box.cpp`): after a hang the journal has a line `[hang]` with each core's last task and the last four addresses. Decode them with that version's `.elf`.
 
 Also that evening: the panel's Wi-Fi stopped at 18:43, 18:54, 18:56, 19:02 and 19:19. The rail and flight boards were fetched by it, not by the Sense. And the home's internet itself had bad minutes about 19:27, seen from a Mac too.
+
+## The root of the losses, 2.21.3
+
+arduino-esp32 2.0.17 starts Wi-Fi with up to 32 buffers for sending and 32 for receiving, 1.6 KB each, taken from the internal memory when wanted (`WiFiGeneric.cpp:674`). The panel has some 15 KB left. When one for sending is refused, nothing leaves the board until Wi-Fi is started anew. Under 2.21.2 with the presence experiment off, on 27 December: 20:37, 116 s; 20:42, 22 s and 67 s; each about when a page was opened or a question asked.
+
+2.21.3 takes four buffers for sending once, at the start, and allows eight for receiving (`src/network/wifi_buffers.cpp`, the linker's `--wrap`). Cost: about 8 KB of internal memory for ever. On a twin six clients at once for 45 s: 126 of 126 answered, no refusal.
+
+Two more reasons for a portal that does not answer, both mended there: pages sent into a dead link held `loop()` for 10 to 14 s each and kept the watchdog from its pings; and the portal shut itself while the agent was thinking.
+
+Not explained by this: the spoiled heap and the hangs of 2.21.1. None since 2.21.2 so far.
