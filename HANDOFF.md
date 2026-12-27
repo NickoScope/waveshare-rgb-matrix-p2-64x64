@@ -2,6 +2,12 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-27, evening: Wi-Fi without memory (2.20.2, built, not on the panel yet)
+
+- The panel left the network for three minutes while the radio played on: Wi-Fi had 1.2 KB of memory left and could send nothing. The watchdog finds it in about 10 s now, on the twin. `docs/54`, with the plan for a second way by the Sense.
+- The order of the uploaded screens: by name or as they were made. Portal, Now showing, Carousel.
+- **Next:** install 2.20.2 at the owner's word; then the 20 questions to the real Claude; then the second way.
+
 ## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)
 
 - **On the panel**, by the owner's word; **not pushed**. Image: `agent-firmware-2026-12-25/firmware-2.20.1-full.bin`. Settings before it: `~/panel-backup-2026-12-27/export-before-2.20.0.json`.
