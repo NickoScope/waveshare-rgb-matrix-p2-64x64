@@ -24,3 +24,12 @@
 - **To mend:** a free step `brightness` in an errand (`ACT` in `src/agent/panel/tasks.cpp`); "change this screen" must start from its text; a question about the camera should look at its state first and take a picture only when asked; the price on the page.
 - **Not explained:** the volume went from 12 to 43 while the tune was being made. No click of the knob; the log does not say who.
 - Kept on the panel: `laser_green`, the tunes `sneg` and `wall_riff`. The two errands of the exam were removed, the owner's two are untouched.
+
+## Mended in 2.22.0 (built, not on the panel yet)
+
+- **Brightness** is a step of an errand, `{"do":"brightness","value":30}`: free, on `/tasks` too, and it does not light a screen that was put out by hand.
+- **`settings screen_edit`** changes a kept screen in up to 24 places, in a copy; somebody else's screen only so. The store tries the script first, and a broken change is not kept. `screen_code` with `from` gives only the lines with the words asked for. On the twin the green clock differs from `LASER_CLOCK` in its two lines of colours and nothing else. A copy cannot be marked for the open gallery: it may have people in it.
+- **The camera** (`look`, `live`, `film`) needs the owner's words of this question in `asked`, and the firmware looks for them there (`src/agent/panel/look_ask.h`). A question about the camera itself is no request. It is a check of words: a question that names a picture lets the camera open.
+- **The page** says up to three dollars for twenty questions.
+
+Tried by the host tests and on the twin with a scripted Claude. How the real one uses the new action is not known until it is asked.

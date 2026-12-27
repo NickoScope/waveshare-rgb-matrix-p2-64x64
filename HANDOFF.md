@@ -10,7 +10,8 @@ Rolling record of where the work stands. Newest first.
 - **Open and first:** 2.21.5 went on at 21:54, by USB (`docs/54`): the portal holds, the agent answers with the radio on. The Sense restarted once at 21:59 under four clients and a question; the live log is on to catch the reason, switch it off after. The presence experiment is off since 20:34 at the owner's word, for the tests: switch it on again after them. The hangs of 2.21.1 are unexplained; the black box writes `[hang]` in the journal, and it is lost with the power.
 - **2.21.6 and the Sense 0.12.3 are on the panel since 22:18**, by the network. The watch over the camera was tried on the real Sense. If the camera stands still again, the journal has `[xiao] camera: stood ...` with the places in the code; how to read them is at the end of `docs/54`.
 - **The exam of the agent is over:** 17 of 20 right, 3 with a flaw, `docs/55-agent-exam.md`.
-- **Next:** what the exam showed (a free step for brightness, a screen changed from its own text, no picture unasked); the portal by the Sense; what a question really costs.
+- **To install:** 2.22.0 (`firmware-2.22.0-full.bin`), the exam's three flaws mended (`docs/55`, the end); ask the owner first. Then ask the real Claude for the green laser clock again.
+- **Next:** the portal by the Sense; what a question really costs.
 
 ## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)
 
