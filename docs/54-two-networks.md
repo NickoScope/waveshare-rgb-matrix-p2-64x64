@@ -50,3 +50,20 @@ Tried on a twin, then on the panel.
 **2.21.1 and the Sense 0.12.1 on the panel, 18:24.** One question to the real Claude, four requests, all four by the Sense: 4 refusals of memory at the panel's Wi-Fi, no restart of it, the radio without a gap, 27 s in all. The wire stays at 3 Mbit/s while the camera does not start; at 200 s it had not started yet.
 
 Left: a small page on the Sense for when the panel is off the network; the panel's own pages do not open by it.
+
+## The evening of 27 December: hangs of 2.21.1
+
+| Start | Reset reason | What was going on |
+|---|---|---|
+| 18:57 | 5, interrupt watchdog | 20 s after an answer that took too long |
+| 19:28 | 5 | nobody asked anything |
+| 19:31 | 5 | two minutes after a start, 24 KB free, the page CALENDAR, the carousel on |
+| 19:43 | 4, a crash with a record | 18 s after an answer of the agent |
+
+The record of 19:43: `malloc()` stopped in an assert, its list of free pieces was spoiled. A spoiled list can also make it go round for ever with the interrupts off, which is what reason 5 looks like. So the heap is being spoiled, and it is not known by what.
+
+Looked at and found clean: every one of the 29 screens on a Mac with bounds checked (`fxhost` with the address sanitizer, 150 frames each); the library's secure client on a twin with dirty memory and a silent server. Not looked at yet: the end of the agent's scene, the change of a page, the loopback connection of the pipe on the real board.
+
+2.21.2 has a black box (`src/health/black_box.cpp`): after a hang the journal has a line `[hang]` with each core's last task and the last four addresses. Decode them with that version's `.elf`.
+
+Also that evening: the panel's Wi-Fi stopped at 18:43, 18:54, 18:56, 19:02 and 19:19. The rail and flight boards were fetched by it, not by the Sense. And the home's internet itself had bad minutes about 19:27, seen from a Mac too.
