@@ -2,6 +2,17 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)
+
+- **On the panel**, by the owner's word; **not pushed**. Image: `agent-firmware-2026-12-25/firmware-2.20.1-full.bin`. Settings before it: `~/panel-backup-2026-12-27/export-before-2.20.0.json`.
+- **`PANEL.md`** has its approved structure: a core of 7 KB in every question, 34 cards, 49 chapters opened by number or words, the drawing chapters inside the drawing tool. One file, the owner edits it on `/links`.
+- **An answer of a tool holds 6144 B; a longer one is thrown away whole.** The guide of 2.19.0 (8.4 KB) therefore never reached the agent. No chapter and no skill may be longer; `guide_check.py` holds the file to it.
+- **Tool `settings`**, 18 actions. The core allows eight tools, so aircraft, ships and air became one, `nearby`.
+- **Arduino's `String` writes over its own beginning once it grows past 64 KB** (`WString.cpp`, a 16-bit length), and ArduinoJson strings end at 64 KB unless `ARDUINOJSON_STRING_LENGTH_SIZE=4`.
+- Found by going through every section: two errands in one phrase made one wrong errand; the visualizer's styles 7-14 were black with the panel's own music; sources behind Cloudflare had no root certificate. All mended.
+- The page of that check: `agent-demo-2026-12-27/index.html`, beside the repositories.
+- **Open:** a real Claude has not been asked with the new guide (it costs money and needs the PIN; twenty questions are at the end of that page). A real Music Assistant through the Sense. The Sense's camera answers only some 90 s after a start: probably its ribbon.
+
 ## 2026-12-27, day: sound on the real panel (2.18.3, the Sense 0.10.1)
 
 - **On the panel**, by the owner's word; **not pushed**. Images: `agent-firmware-2026-12-25/firmware-2.18.3-*.bin`; the settings before it: `~/panel-backup-2026-12-27`.
