@@ -2,6 +2,16 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-27, night: the panel gets a voice (2.16.0, on a twin only)
+
+- Firmware: `feat/claude-agent`, 10 commits ahead of GitHub, **not pushed and not on the panel** (it runs 2.15.0). The image is
+  kept beside the repositories: `agent-firmware-2026-12-25/firmware-2.16.0-agent.bin`.
+- Sound, the synthesizer, the library, voice: [docs/53](docs/53-sound.md). Drawing: docs/52. The plan and what waits for the owner: docs/36.
+- For the owner to see and hear: `morning-2026-12-27/index.html`, scenes in `scenes/`.
+- First on the panel: watch the internal RAM. 2.15.0 has 34 KB free there and has been down to 12; a station takes about 10.
+- Testing: `tools/sound/twin_test.py` with `station.py`, `fake_claude.py`, `fake_sense.py`. The twin's network repeats a lost packet
+  after 300 ms; with 30 ms in `esp-soc/src/nat.rs` an update takes half a minute instead of two.
+
 ## 2026-12-26 (night): 2.15.0, the agent works by the clock and has connections
 
 - **Request (owner):** a full scheduler of errands, free and paid; skills, connectors, MCP and API for the agent; it should become a personal assistant; study cron, similar agents on GitHub, a Lua skill, deep research on Lua graphics helpers.
