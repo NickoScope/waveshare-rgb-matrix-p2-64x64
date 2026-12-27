@@ -26,22 +26,19 @@ The load at that moment: the agent's page with its album, and a copy of the uplo
 
 Not proven on the twin: the return to the network after the restart. The emulator does not rejoin. The same restart code brought the real panel back at 16:18:36.
 
-## Part two, the plan
+## After 2.20.2
 
-FreeRTOS shares the processor between tasks. It knows nothing of networks, so the choice is the firmware's.
+2.20.2 made it worse: a ping needed a task with 3 KB of stack, it could not be made while the agent talked to Claude, and that was counted as silence. Seven restarts in half an hour. 2.20.3 pings from loop() by a socket and never counts a question it could not ask. The same load on the panel, the screens copied while the radio plays: at the least 2,960 B free (it was 972), 25 refusals in the first 40 s (it was 118 in all), one real loss of the link, back after about 20 s.
 
-| Traffic | Way | State |
-|---|---|---|
-| Radio, Music Assistant | always the Sense | works |
-| Weather, boards, the city's sources | the panel; the Sense when the panel's link is down | to write |
-| The agent's requests to Claude | the panel; the Sense later | to write, the hardest: long answers in a stream |
-| The panel's pages, uploads, updates | the panel | stays |
+What eats the memory: packets on their way out, 190 B more than what they carry, 1,626 and 1,214 B, the very sizes that were refused. A page keeps two on their way now.
 
-Steps:
+## Part two, 2.21.0 and the Sense 0.12.0
 
-1. **A request by the Sense.** A new pair of messages on the wire: an address, headers and a limit one way, a code and a body the other. HTTPS is done on the Sense. It must run beside the radio, which takes the only fetch there is today.
-2. **One switch.** Weather, boards and sources already go through one place, `src/net/net_broker.cpp`. It asks the Sense when the panel's link is down or short of memory.
-3. **A spare page on the Sense.** When the panel is off the network, a small page at the Sense's address: the state, "restart Wi-Fi", "restart the panel".
-4. **The agent by the Sense**, after the first three have run for some days.
+Built and tried on a twin, not on the panel yet.
 
-Keys: a request with a key passes the wire inside the case and is kept by the Sense only until the answer.
+- **The pipe** (`src/link/pipe.cpp`, `xiao/src/pipe.cpp`): the Sense opens a TCP connection and carries its bytes both ways over the wire. The panel connects to itself, 127.0.0.1, and the near end of the pipe is there. So the TLS and the check of the certificate stay on the panel. The Sense sees the server's name and closed bytes.
+- **Who uses it:** every `TlsClient`: the agent, the weather, the boards, the links. First the panel's own Wi-Fi, then the Sense; at once the Sense when the panel's link is down.
+- **The Sense stays on Wi-Fi** (`xiao/src/home.cpp`), from the first word of the panel, not only for the radio.
+- **On the twin:** a question to a stand-in for Claude, 2.2 s by its own Wi-Fi, 6.4 s by a stand-in for the Sense. A real server with its real certificate through a wire losing 3 % of the frames: 200, the right answer.
+
+Left: a small page on the Sense for when the panel is off the network; the panel's own pages do not open by it.

@@ -2,11 +2,12 @@
 
 Rolling record of where the work stands. Newest first.
 
-## 2026-12-27, evening: Wi-Fi without memory (2.20.2, built, not on the panel yet)
+## 2026-12-27, evening: Wi-Fi without memory, and a second way out (2.20.3 on the panel, 2.21.0 built)
 
-- The panel left the network for three minutes while the radio played on: Wi-Fi had 1.2 KB of memory left and could send nothing. The watchdog finds it in about 10 s now, on the twin. `docs/54`, with the plan for a second way by the Sense.
+- The panel left the network for three minutes: Wi-Fi had no memory for what goes out. 2.20.2's watchdog cut living links, 2.20.3 does not. `docs/54`.
+- 2.21.0 and the Sense 0.12.0: with the panel's Wi-Fi down the agent goes by the Sense's. Tried on a twin only.
 - The order of the uploaded screens: by name or as they were made. Portal, Now showing, Carousel.
-- **Next:** install 2.20.2 at the owner's word; then the 20 questions to the real Claude; then the second way.
+- **Next:** install 2.21.0 at the owner's word; check the radio, the camera and the pipe together on the real Sense; then the 20 questions to the real Claude (two asked, their price is to be looked at first).
 
 ## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)
 
