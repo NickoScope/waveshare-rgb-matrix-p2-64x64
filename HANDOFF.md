@@ -4,6 +4,9 @@ Rolling record of where the work stands. Newest first.
 
 ## 2026-12-27, evening: Wi-Fi without memory, a second way out, the agent's exam (2.22.1 on the panel, the Sense 0.12.3)
 
+- **After the release, at the owner's word of 2026-12-27 («запиши себе это в задачу, сделаем потом»): a virtual Sense in the TWIN.** The room's sensor (BME688) with values one can set, and the LED strip lit in the window, so that lights and rules by temperature are tried without the panel; with it a new version of the Mac app (the published 1.4.2 is of 1 October, with 2.7.14 inside). `tools/link/fake_sense.py` already speaks the Sense's side of the wire, without a picture.
+- **The TWIN's engine** has one commit of 2026-12-27, f06926f on `nickoscope/twin`, local, not pushed: the ES8311 on I2C0, a lost packet repeated after 30 ms. A copy of it: `release-2.22.2-draft/twin-engine-codec-and-retransmit.patch`.
+- **The release is being prepared, nothing is published:** 2.22.2, `release-2.22.2-draft/` beside the repositories.
 - **Pushed at the owner's word** on 2026-12-27 at night: the firmware's `feat/claude-agent` to 985bc8b, this repository's `main`. No release was made; the firmware's `main` is as it was.
 - The panel left the network for three minutes: Wi-Fi had no memory for what goes out. 2.20.2's watchdog cut living links, 2.20.3 does not. `docs/54`.
 - 2.21.0 and the Sense 0.12.0: with the panel's Wi-Fi down the agent goes by the Sense's. It did so on the panel at 18:00. 2.21.1 sends the agent by the Sense first.
