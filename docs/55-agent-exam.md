@@ -36,4 +36,14 @@ Tried by the host tests and on the twin with a scripted Claude. How the real one
 
 **The real Claude, 22:59:** the same words gave `LASER_CLOCK_GREEN`, 27.7 KB, all scenes kept. It changed two lines: the green that a click of the knob chooses is now the first one. It took all six requests of the question, 153 thousand tokens (31 cents at the full price), and none was left for the answer: the owner read "the answer came damaged".
 
-**2.22.1 (on the panel since 23:05, no question asked of the real Claude yet):** eight requests a question; the guide says to look for all words at once; when something was done and Claude's answer does not come, the panel says what was done. Tried on the twin.
+**2.22.1 (on the panel since 23:05):** eight requests a question; the guide says to look for all words at once; when something was done and Claude's answer does not come, the panel says what was done. Tried on the twin.
+
+**The real Claude on 2.22.1, 23:07 to 23:10,** three questions, 42 cents at the most together:
+
+| Question | What it did |
+|---|---|
+| Why does the camera not answer | 11 s, by its state; no picture, offered one |
+| Every evening at nine the brightness to 30 | 11 s, a free errand; asked whether to bring 70 back in the morning |
+| A separate red screen out of the laser clock | 50 s, `LASER_RED`, 27.7 KB: the beam's colour in three lines, its white core made red too. It answered in full |
+
+Portal, three clients for 40 s without the radio: 128 pages, 12 times "ask again", the slowest 3.5 s, no restart of Wi-Fi. **Seen:** at night the agent says "it is on the screen already" though the night clock covers the page; `panel show` should say that it is night.
