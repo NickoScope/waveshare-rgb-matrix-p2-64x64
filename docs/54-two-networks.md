@@ -105,3 +105,5 @@ No restart of the panel's Wi-Fi in any of them. Open: why the Sense restarted. I
 - Try it on the panel: POST `/api/sense` `{"stand":true}` with the PIN; in 15 to 20 s the Sense restarts by itself.
 - Not covered: the camera's first start after the power, which is in `loop()`.
 - Tried so far: the decision on a computer (26 checks); the panel's part starts on the twin. The restart and the places themselves only the real Sense can show.
+
+**2.21.6 on the panel, 22:18, by the network: 5.5 MB in 64 s** (2.21.3 took 0.7 MB in 237 s and broke off). The Sense had 0.12.3 by 22:20, settings kept. The trial on the real Sense: its camera's task stopped on purpose, the restart after 15 s, the camera there again 3 s later. The journal has `camera: stood 15 s at a trial, 42016f51 4200370d`: `delay` called from `work` in `camera.cpp`, the very place. The system's own `vTaskDelay` was not in the list, so the innermost place may be missing. Not seen yet: a real standstill, and the giving up after three restarts. The lines come twice while the live log is on.
