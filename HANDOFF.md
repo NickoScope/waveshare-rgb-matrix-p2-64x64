@@ -7,8 +7,8 @@ Rolling record of where the work stands. Newest first.
 - The panel left the network for three minutes: Wi-Fi had no memory for what goes out. 2.20.2's watchdog cut living links, 2.20.3 does not. `docs/54`.
 - 2.21.0 and the Sense 0.12.0: with the panel's Wi-Fi down the agent goes by the Sense's. It did so on the panel at 18:00. 2.21.1 sends the agent by the Sense first.
 - The order of the uploaded screens: by name or as they were made. Portal, Now showing, Carousel.
-- **Open and first:** 2.21.1 hangs, the heap is being spoiled (`docs/54`, the last part). 2.21.2 is built, with a black box; install it at the owner's word and read `[hang]` in the journal.
-- **Next:** the mended calendars to the panel (they were a day behind: `yday` counts from 0); the camera's page; the portal by the Sense; what a question really costs; 12 of the 20 questions.
+- **Open and first:** 2.21.1 hung, the heap was being spoiled (`docs/54`, the last part). 2.21.2 and the Sense 0.12.2 are on the panel since 20:19, with a black box: read `[hang]` in the journal. Two power losses at 20:13 and 20:14, reset reason 1 on both boards: ask whether it was the owner. Suspect for Wi-Fi: the presence experiment (`src/radio/radio_sense.cpp`) pings the router 20 times a second.
+- **Next:** the camera's page; the portal by the Sense; what a question really costs; 12 of the 20 questions.
 
 ## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)
 
