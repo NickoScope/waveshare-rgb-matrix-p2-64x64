@@ -34,11 +34,17 @@ What eats the memory: packets on their way out, 190 B more than what they carry,
 
 ## Part two, 2.21.0 and the Sense 0.12.0
 
-Built and tried on a twin, not on the panel yet.
+Tried on a twin, then on the panel.
 
 - **The pipe** (`src/link/pipe.cpp`, `xiao/src/pipe.cpp`): the Sense opens a TCP connection and carries its bytes both ways over the wire. The panel connects to itself, 127.0.0.1, and the near end of the pipe is there. So the TLS and the check of the certificate stay on the panel. The Sense sees the server's name and closed bytes.
 - **Who uses it:** every `TlsClient`: the agent, the weather, the boards, the links. First the panel's own Wi-Fi, then the Sense; at once the Sense when the panel's link is down.
 - **The Sense stays on Wi-Fi** (`xiao/src/home.cpp`), from the first word of the panel, not only for the radio.
 - **On the twin:** a question to a stand-in for Claude, 2.2 s by its own Wi-Fi, 6.4 s by a stand-in for the Sense. A real server with its real certificate through a wire losing 3 % of the frames: 200, the right answer.
+
+**On the panel, 27 December, 17:52 to 18:15 (2.21.0).** Six questions to the real Claude, all answered right, the radio without a gap. During the third the panel's own Wi-Fi stopped and was restarted; a connection by the Sense was opened and the answer came. Three weak places, mended in 2.21.1 and the Sense 0.12.1, which are built and not installed:
+
+- Every question of 80 KB by the panel's Wi-Fi costs dozens of refusals of memory. The agent goes by the Sense first now, by the panel's Wi-Fi if that fails. Both ways tried on the twin.
+- After a restart of Wi-Fi the portal answered 503 for ever: 13.4 KB free, the largest piece 4.6 KB, 7.4 KB in one piece asked for. Only one packet has to be in one piece now.
+- The camera started four minutes after the Sense, and the wire broke twice meanwhile. Each try to start it holds loop(). One try each half a minute now, not three. The ribbon is still to be looked at.
 
 Left: a small page on the Sense for when the panel is off the network; the panel's own pages do not open by it.
