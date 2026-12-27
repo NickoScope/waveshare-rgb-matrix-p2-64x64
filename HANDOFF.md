@@ -2,6 +2,15 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-27, day: sound on the real panel (2.18.3, the Sense 0.10.1)
+
+- **On the panel**, by the owner's word; **not pushed**. Images: `agent-firmware-2026-12-25/firmware-2.18.3-*.bin`; the settings before it: `~/panel-backup-2026-12-27`.
+- 2.16.0 took the panel off the air within seconds of a station. What was wrong and how it is now: [docs/53](docs/53-sound.md), «Память» and «Радио через Sense».
+- Measured on the panel: ten stations sound after 3 s; 20 minutes without a gap or a loss of the network (2.18.2); with music 14 KB stay for Wi-Fi (2.18.3).
+- The link watchdog brought the panel back by itself once, after 189 s (2.17.0).
+- The Radio screen has six faces. The owner's MIDI songs are in the panel's flash, six test melodies in `/music/synth` on the card.
+- Left: `/api/lua` answers 503 two or three times while music plays (its memory limit is older than this budget); Music Assistant still by the panel's own Wi-Fi; the voice services' addresses; oscilloscope music to the card (needs the PIN).
+
 ## 2026-12-27, night: the panel gets a voice (2.16.0, on a twin only)
 
 - Firmware: `feat/claude-agent`, 10 commits ahead of GitHub, **not pushed and not on the panel** (it runs 2.15.0). The image is
