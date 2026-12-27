@@ -25,7 +25,7 @@
 - **Not explained:** the volume went from 12 to 43 while the tune was being made. No click of the knob; the log does not say who.
 - Kept on the panel: `laser_green`, the tunes `sneg` and `wall_riff`. The two errands of the exam were removed, the owner's two are untouched.
 
-## Mended in 2.22.0 (built, not on the panel yet)
+## Mended in 2.22.0 (on the panel since 22:58)
 
 - **Brightness** is a step of an errand, `{"do":"brightness","value":30}`: free, on `/tasks` too, and it does not light a screen that was put out by hand.
 - **`settings screen_edit`** changes a kept screen in up to 24 places, in a copy; somebody else's screen only so. The store tries the script first, and a broken change is not kept. `screen_code` with `from` gives only the lines with the words asked for. On the twin the green clock differs from `LASER_CLOCK` in its two lines of colours and nothing else. A copy cannot be marked for the open gallery: it may have people in it.
@@ -33,3 +33,7 @@
 - **The page** says up to three dollars for twenty questions.
 
 Tried by the host tests and on the twin with a scripted Claude. How the real one uses the new action is not known until it is asked.
+
+**The real Claude, 22:59:** the same words gave `LASER_CLOCK_GREEN`, 27.7 KB, all scenes kept. It changed two lines: the green that a click of the knob chooses is now the first one. It took all six requests of the question, 153 thousand tokens (31 cents at the full price), and none was left for the answer: the owner read "the answer came damaged".
+
+**2.22.1 (built, not on the panel):** eight requests a question; the guide says to look for all words at once; when something was done and Claude's answer does not come, the panel says what was done. Tried on the twin.
