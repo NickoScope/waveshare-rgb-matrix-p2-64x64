@@ -98,3 +98,10 @@ Not explained by this: the spoiled heap and the hangs of 2.21.1. None since 2.21
 No restart of the panel's Wi-Fi in any of them. Open: why the Sense restarted. It says its reset reason in the live log only, which was off; it is on since 22:00 for that (`/api/log?on=0` puts it back). To do: that line into the journal on the card; a look at the pipe's 6 KB stack on the Sense.
 
 **The camera, 22:02 to 22:09.** It was found (`OV3660`) but gave nothing: no live picture, no photo, no word of a failure, and the Sense's PSRAM did not move, so its frame buffers were never made. The same with the radio off. The camera's task on the Sense stood still, everything else there worked; where it stood is not known. The owner took the power off and looked at the ribbon: found within 31 s, 226 pictures at 11 a second, none lost. Two things changed at once, so which one helped is open. To do on the Sense: a watch over that task, that says where it stands and starts the Sense anew.
+
+**2.21.6 and the Sense 0.12.3, 22:16, built, not on the panel yet.** The watch: the camera's task says what it begins and for how long at the most (15 s for a picture, 40 s for a start, 2 minutes and more for a film). When it is late, up to seven places in the code where it stands are kept in memory that outlives a restart, the Sense starts anew, and the panel puts the line `[xiao] camera: stood ...` in the journal. After three restarts without a good picture the camera is given up. The reset reason of the Sense goes into the journal too, so 21:59 will not be a riddle again.
+
+- Read the places: `xtensa-esp32s3-elf-addr2line -pfiaC -e agent-firmware-2026-12-25/sense-0.12.3.elf ADDRESSES`.
+- Try it on the panel: POST `/api/sense` `{"stand":true}` with the PIN; in 15 to 20 s the Sense restarts by itself.
+- Not covered: the camera's first start after the power, which is in `loop()`.
+- Tried so far: the decision on a computer (26 checks); the panel's part starts on the twin. The restart and the places themselves only the real Sense can show.
