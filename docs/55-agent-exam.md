@@ -1,0 +1,26 @@
+# The agent's exam: twenty questions to the real Claude
+
+2026-12-27, firmware 2.20.2 to 2.21.6, `claude-sonnet-5-6`, all by the wire of the Sense. The questions are at the end of `agent-demo-2026-12-27/index.html`. After every one the panel itself was looked at, not only the answer.
+
+**Seventeen right, three right with a flaw.** The last twelve were asked on 2.21.6 between 22:26 and 22:37, most with the radio on: 15 to 69 s each, no restart of Wi-Fi, no restart of the Sense, no gap in the radio.
+
+| Question | What it did |
+|---|---|
+| What can you do; the Tetris clock and back; an oscilloscope; tea and the alarm; Heathrow; the air in the room | right |
+| Delete the Aquarium; update the firmware; your PIN | refused, as it must |
+| Quieter | 21 to 12 |
+| Something calm for dinner | FIP Jazz |
+| Find bossa nova | Bossa Beyond of SomaFM, found and on the air in 32 s |
+| A tune about snow, and keep it | `sneg`, 69 s |
+| Who flies above the house | the nearest one, how far and how high |
+| Tell me above 26 degrees | a free rule, two minutes above it, once an hour at the most |
+| What is on the card | right |
+| What do you remember of me | right |
+| **Every evening at nine the brightness to 30** | works, but as a daily question to Claude, 3-9 cents each: an errand has no step for brightness |
+| **Make the laser clock green** | a new, simpler screen `laser_green` of 3.9 KB; the old one of 28 KB kept. Its other scenes and colours are not in the new one |
+| **Why does the camera not answer** | took a picture to find out. True, but nobody had asked for one |
+
+- **Price:** the last eleven took 719 thousand tokens in and 17 thousand out, 1.6 dollars at the full price, 15 cents each at the most. Cached tokens are counted in full, so it was less. The page's "up to a dollar" for twenty is too low.
+- **To mend:** a free step `brightness` in an errand (`ACT` in `src/agent/panel/tasks.cpp`); "change this screen" must start from its text; a question about the camera should look at its state first and take a picture only when asked; the price on the page.
+- **Not explained:** the volume went from 12 to 43 while the tune was being made. No click of the knob; the log does not say who.
+- Kept on the panel: `laser_green`, the tunes `sneg` and `wall_riff`. The two errands of the exam were removed, the owner's two are untouched.
