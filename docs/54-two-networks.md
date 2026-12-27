@@ -85,3 +85,14 @@ Not explained by this: the spoiled heap and the hangs of 2.21.1. None since 2.21
 **21:19, 2.21.3 stood still until the owner switched it off at 21:30.** Two uploads of 2.21.4 had just been broken off by the assistant's own script. The picture stood, no ping was answered, the journal has no line about Wi-Fi. The likely reason: 2.21.3 allowed eight buffers for receiving, and what a socket has not read lies in them; two abandoned uploads can hold them all. Not proven, the black box is lost with the power.
 
 **2.21.5, built, tried on a twin only.** Receiving has its 32 back. Wi-Fi is stopped and started instead of unloaded, so it need not find 13 KB again; if it does not start, the panel restarts. An upload whose sender has vanished is given up after 25 s. On the twin: back on the network 23 s after a made-up fault, the first time the emulator came back at all; three uploads broken off, then 121 requests of 121 answered.
+
+**2.21.5 on the panel, 21:54, by USB.** Twice it would not go by the network: 2.21.3 with its eight buffers for receiving took under 1 KB/s. Written to `app1` only, the hash verified, 29 s; settings and 30 screens kept.
+
+| What, with the radio on | Result |
+|---|---|
+| The question 2.21.3 failed on | answered in 27 s, by the Sense, no refusal of memory |
+| A hard rock piece | about a minute, played and kept |
+| Three clients at once, 40 s, no agent | 42 pages, 20 times "ask again", no restart of Wi-Fi |
+| Four clients and a question together | the Sense restarted at 21:59, the agent answered "no connection" after 83 s, one page took 33 s, 320 B of memory at the least |
+
+No restart of the panel's Wi-Fi in any of them. Open: why the Sense restarted. It says its reset reason in the live log only, which was off; it is on since 22:00 for that (`/api/log?on=0` puts it back). To do: that line into the journal on the card; a look at the pipe's 6 KB stack on the Sense.
