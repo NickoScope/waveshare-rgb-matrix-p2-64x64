@@ -56,3 +56,17 @@ side for the light mode.
   itself.
 - At the name step, ask whether to keep the panel's name or change it
   ("изменить или оставить прежним?"), instead of only asking it to be typed.
+
+## Sound and pictures as one (2026-12-27)
+
+The owner: "у меня миллионы идей", and asked for ideas of the assistant's own. Every idea sent goes here or into the plan (36).
+
+- **A signature for every screen** (the assistant's). Done in 2.16.0, off by default: `src/sound/motif.h`. The name of the page
+  makes the tune, the weather its mode, the hour its tempo.
+- **The living cover** (the assistant's). Done as a scene: a moon with a corona of 32 bands, the sea moved by the bass.
+- **The morning** (the assistant's). Each day a new piece and a new picture from the weather, the sea and the day's errands.
+  Needs one errand of the "ask" kind, so it costs a few cents a day.
+- **A score one can see.** The synthesizer knows each note before it sounds: falling notes, or a piano roll, exactly in time.
+- **The house as an orchestra.** Presence, the door, the rain as voices of one quiet piece that is never the same twice.
+- **Scope music written by the agent.** `px.path` figures sent to the two channels as X and Y: the same drawing on the panel
+  and on the NickoScope32 tube.
