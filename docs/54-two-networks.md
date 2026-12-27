@@ -41,7 +41,7 @@ Tried on a twin, then on the panel.
 - **The Sense stays on Wi-Fi** (`xiao/src/home.cpp`), from the first word of the panel, not only for the radio.
 - **On the twin:** a question to a stand-in for Claude, 2.2 s by its own Wi-Fi, 6.4 s by a stand-in for the Sense. A real server with its real certificate through a wire losing 3 % of the frames: 200, the right answer.
 
-**On the panel, 27 December, 17:52 to 18:15 (2.21.0).** Six questions to the real Claude, all answered right, the radio without a gap. During the third the panel's own Wi-Fi stopped and was restarted; a connection by the Sense was opened and the answer came. Three weak places, mended in 2.21.1 and the Sense 0.12.1, which are built and not installed:
+**On the panel, 27 December, 17:52 to 18:15 (2.21.0).** Five questions to the real Claude, all answered right, the radio without a gap. During the third the panel's own Wi-Fi stopped and was restarted; a connection by the Sense was opened and the answer came. Three weak places, mended in 2.21.1 and the Sense 0.12.1, which are built and not installed:
 
 - Every question of 80 KB by the panel's Wi-Fi costs dozens of refusals of memory. The agent goes by the Sense first now, by the panel's Wi-Fi if that fails. Both ways tried on the twin.
 - After a restart of Wi-Fi the portal answered 503 for ever: 13.4 KB free, the largest piece 4.6 KB, 7.4 KB in one piece asked for. Only one packet has to be in one piece now.
