@@ -7,7 +7,7 @@ Rolling record of where the work stands. Newest first.
 - The panel left the network for three minutes: Wi-Fi had no memory for what goes out. 2.20.2's watchdog cut living links, 2.20.3 does not. `docs/54`.
 - 2.21.0 and the Sense 0.12.0: with the panel's Wi-Fi down the agent goes by the Sense's. It did so on the panel at 18:00. 2.21.1 sends the agent by the Sense first.
 - The order of the uploaded screens: by name or as they were made. Portal, Now showing, Carousel.
-- **Open and first:** 2.21.3 is built (`docs/54`, the end): Wi-Fi's buffers capped. Install at the owner's word, then press the panel with pages, the radio and the agent. The presence experiment is off since 20:34 at the owner's word, for the tests: switch it on again after them. The hangs of 2.21.1 are unexplained; 2.21.2 and later have a black box, `[hang]` in the journal. The power losses at 20:13 and 20:14 were the owner's.
+- **Open and first:** on the panel 2.21.3 since 20:55: Wi-Fi holds, but the agent has no memory for TLS while the radio plays. 2.21.4 is built for that (`docs/54`, the end): install at the owner's word, then ask the agent with the radio on. The presence experiment is off since 20:34 at the owner's word, for the tests: switch it on again after them. The hangs of 2.21.1 are unexplained; the black box writes `[hang]` in the journal. The power losses at 20:13 and 20:14 were the owner's.
 - **Next:** the camera's page; the portal by the Sense; what a question really costs; 12 of the 20 questions.
 
 ## 2026-12-27, afternoon: the agent's guide and hands (2.20.1, the Sense 0.11.2)

@@ -77,3 +77,7 @@ arduino-esp32 2.0.17 starts Wi-Fi with up to 32 buffers for sending and 32 for r
 Two more reasons for a portal that does not answer, both mended there: pages sent into a dead link held `loop()` for 10 to 14 s each and kept the watchdog from its pings; and the portal shut itself while the agent was thinking.
 
 Not explained by this: the spoiled heap and the hangs of 2.21.1. None since 2.21.2 so far.
+
+**2.21.3 on the panel, 20:55.** With the radio playing, six clients at once for 45 s: 47 answers, 2 times "ask again", no refusal of memory and no restart of Wi-Fi. A page alone: 0.2 to 1.2 s. But the agent could not answer: 7 KB were left with the radio on, its TLS took them down to 284 B.
+
+**2.21.4, built, tried on a twin only.** The panel no longer connects to itself: `TlsClient` does the handshake itself and its bytes go into the pipe's rings (`pipeSend`, `pipeRecv`). A real server by a wire losing 3 % of the frames: 6 to 7 s, it was 10 to 16. Certificates: the right one taken; a wrong host, a self-signed one, an unknown root refused, by the Sense and by the panel's own Wi-Fi.
