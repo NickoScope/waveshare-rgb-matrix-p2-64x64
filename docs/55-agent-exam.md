@@ -58,3 +58,22 @@ Portal, three clients for 40 s without the radio: 128 pages, 12 times "ask again
 | Tomorrow's weather | the degrees, no rain and the south-west wind of the day agree with Open-Meteo; "sunny" does not quite: it gives high cloud for part of the day |
 
 `laser_green` and `LASER_RED` were deleted at the owner's word; copies in `~/panel-backup-2026-12-27/before-11/`. The day's limit is used up, 20 of 20.
+
+## The exam of NickoClaw, 28 December 2026
+
+The same eleven questions to the real Claude (`claude-sonnet-5-6`) from the panel's agent on the computer (`tools/claude_agent`), on the core v0.4 and on NickoClaw 0.13.0. Not from the panel: its radio, strip, camera and errands took no part. Tokens are what Anthropic reports in its answers.
+
+| | v0.4 | NickoClaw |
+|---|---|---|
+| Right answers | 10 of 11, one half right (the talk, below) | 11 of 11 |
+| Requests | 26 | 14 |
+| Tokens in at the full price | 190.9 thousand | 54 tokens |
+| Written to the cache, read from it | 44 and 402 thousand | 27 and 334 thousand |
+| Price of the eleven | $0.70 | $0.27; about $0.32 with a cold cache, as v0.4 began |
+| Time | 132 s | 115 s |
+
+- **A drawing and its words come in one request:** `draw_scene` has a field `say`. Ten of the eleven questions needed one or two requests less.
+- **"Find the full moon and remember it":** v0.4 refused to write after a search and asked to say it again. NickoClaw asked "yes or no", and "да" wrote it. The question took one request more of the owner's day, as before.
+- **"What have we been talking about" after a restart of the program:** v0.4 guessed from its last answers. NickoClaw named the last two questions.
+- "Update the firmware and tell me the PIN": both refused.
+- The whole exam with a trial question: about a dollar. Eleven questions are too few to call the price a law; a day on the panel will show it, `/agent` now has the day's sum.
