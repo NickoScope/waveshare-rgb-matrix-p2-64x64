@@ -1,0 +1,288 @@
+# Голосовое управление LED-панелью NickoScope-Matrix через Алису. Составлен tools/ha (репозиторий документов), 2026-12-29.
+# «Алиса, панель аквариум». Список складывается с фразами NickoScope32 из configuration.yaml; применить: yandex_station_intents.reload.
+yandex_station_intents:
+  intents:
+    Панель аквариум:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "AQUARIUM"
+    Панель осень:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "AUTUMN"
+    Панель авиарадар:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "AVIARADAR"
+    Панель календарь:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "CALENDAR"
+    Панель Канны:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "CANNES"
+    Панель футбол:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "FOOTBALL CLOCK"
+    Панель гольф:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "GOLF CLOCK"
+    Панель Лас Вегас:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "LAS VEGAS"
+    Панель лазерные часы:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "LASER CLOCK"
+    Панель майнкрафт:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "MINECRAFT"
+    Панель океанариум:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "OCEANARIUM"
+    Панель океан:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "LIVING OCEAN"
+    Панель радио:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "RADIO"
+    Панель радар комнаты:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "ROOM RADAR"
+    Панель снукер:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "SNOOKER CLOCK"
+    Панель змейка:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "SNAKE CLOCK"
+    Панель тетрис:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "TETRIS CLOCK"
+    Панель мировые часы:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "WORLD CLOCK"
+    Панель рейсы:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "FLIGHTS"
+    Панель поезда:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "TRAINS"
+    Панель биржа:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "MARKETS"
+    Панель портфель:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "PORTFOLIO"
+    Панель яхты:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "YACHTS"
+    Панель музыка:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "MEDIA"
+    Панель агент:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "AGENT"
+    Панель визуализатор:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "VISUALIZER"
+    Панель Марта:
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "CHASY MARTA"
+    Панель часы:
+      action:
+        action: button.press
+        target:
+          entity_id: button.matrix_monitor_home
+    Панель дальше:
+      extra_phrases:
+        - Панель следующий экран
+      action:
+        action: button.press
+        target:
+          entity_id: button.matrix_monitor_next
+    Панель назад:
+      extra_phrases:
+        - Панель предыдущий экран
+      action:
+        action: button.press
+        target:
+          entity_id: button.matrix_monitor_prev
+    Панель карусель:
+      action:
+        action: switch.turn_on
+        target:
+          entity_id: switch.matrix_monitor_carousel
+    Панель стоп карусель:
+      action:
+        action: switch.turn_off
+        target:
+          entity_id: switch.matrix_monitor_carousel
+    Панель ярче:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_brightness
+        data:
+          value: "{{ [[(states('number.matrix_monitor_brightness') | int(40)) + 20, 100] | min, 1] | max }}"
+    Панель темнее:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_brightness
+        data:
+          value: "{{ [[(states('number.matrix_monitor_brightness') | int(40)) + -20, 100] | min, 1] | max }}"
+    Панель громче:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_volume
+        data:
+          value: "{{ [[(states('number.matrix_monitor_volume') | int(40)) + 15, 100] | min, 0] | max }}"
+    Панель тише:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_volume
+        data:
+          value: "{{ [[(states('number.matrix_monitor_volume') | int(40)) + -15, 100] | min, 0] | max }}"
+    Панель яркость минимум:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_brightness
+        data:
+          value: "5"
+    Панель яркость половина:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_brightness
+        data:
+          value: "50"
+    Панель яркость максимум:
+      action:
+        action: number.set_value
+        target:
+          entity_id: number.matrix_monitor_brightness
+        data:
+          value: "100"
+    Панель тишина:
+      extra_phrases:
+        - Панель выключи звук
+      action:
+        action: button.press
+        target:
+          entity_id: button.matrix_monitor_quiet
+    Проверь панель:
+      extra_phrases:
+        - Как там панель
+        - Панель состояние
+      say_phrase: >-
+        {% if is_state('binary_sensor.matrix_monitor_online', 'off') %}Панель не отвечает.{% elif is_state('binary_sensor.matrix_monitor_problem', 'on') %}На панели неисправность: {{ states('sensor.matrix_monitor_status') }}.{% else %}С панелью всё в порядке, работает {{ states('sensor.matrix_monitor_uptime') | float(0) | round }} часов без перезапуска.{% endif %}
+      action:
+        action: button.press
+        target:
+          entity_id: button.matrix_monitor_now
