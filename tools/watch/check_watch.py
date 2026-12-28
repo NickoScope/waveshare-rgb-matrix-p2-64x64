@@ -136,6 +136,28 @@ def check_tools(state, events):
         pass
 
 
+# The kin of our agent's core (docs/57): releases, and only the folders we learn from.
+AGENTS = {"memovai/mimiclaw": ("main/agent", "main/memory"), "espressif/esp-claw": ("agent-framework/docs/adr",)}
+
+
+def check_agents(state, events):
+    for repo, paths in AGENTS.items():
+        seen = state.setdefault("agents", {}).setdefault(repo, {})
+        for path in paths:
+            commits = gh(f"repos/{repo}/commits?path={path}&per_page=10")
+            last = seen.get(path)
+            for c in commits if last else []:
+                if c["sha"] == last:
+                    break
+                events.append(("agent-commit", c["html_url"], c["commit"]["author"]["name"], f"{path}: {first_line(c['commit']['message'])}"))
+            if commits:
+                seen[path] = commits[0]["sha"]
+        rel = gh(f"repos/{repo}/releases/latest")
+        if seen.get("release") and rel["tag_name"] != seen["release"]:
+            events.append(("agent-release", rel["html_url"], "-", f"{repo} {rel['tag_name']}"))
+        seen["release"] = rel["tag_name"]
+
+
 # Our pull requests upstream (watch list item 6 and later): comments, reviews,
 # review comments, and the state including merged.
 PULLS = {
@@ -236,7 +258,7 @@ def main():
             state = json.load(f)
     baseline = not state
     events, failures = [], []
-    for name, fn in (("github", check_github), ("pulls", check_pulls), ("tools", check_tools), ("discussions", check_discussions), ("reddit", check_reddit)):
+    for name, fn in (("github", check_github), ("pulls", check_pulls), ("tools", check_tools), ("agents", check_agents), ("discussions", check_discussions), ("reddit", check_reddit)):
         try:
             fn(state, events)
         except Exception as ex:  # a source down is reported, not fatal
