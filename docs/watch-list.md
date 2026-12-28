@@ -7,15 +7,24 @@ comes. The owner's request, 2026-09-15.
 
 **The check.** `tools/watch/check_watch.py` does the reading; it posts
 nothing. Its state lives in `~/.local/state/nickoscope-watch/state.json`, not
-in git.
+in git. A source read for the first time only sets its starting point
+(`BASELINE` lines); only later changes are `EVENT` lines. One source failing
+does not stop the others. A source that fails eight runs in a row, about a
+day, is reported once as `source-down`. The exit code is 2 only when every
+source failed.
 
 **The schedule.** The Claude desktop app runs the scheduled task
-`keralots-watch` every two hours, 08:00–22:00 local time. It runs only while
-the app is open; a run that was missed happens when the app starts. On
-anything new it:
+`keralots-watch` every two hours, 08:00–22:00 local time, plus the app's own
+delay of up to about 15 minutes. It was set up again on 2026-12-28: the first
+one was gone from this Mac, with its state, and the last entry it left in the
+log is of 2026-09-30. It runs only while the app is open and the computer is
+awake; a run that was missed happens when the app starts. On anything new it:
 - sends the owner a notification, in Russian: who answered, where, and the gist;
 - adds a line to the log below;
-- commits and pushes this repository.
+- commits this file locally. **It does not push**: since 2026-12-28 a push
+  waits for the owner's word. The first task pushed by itself.
+
+When nothing is new it writes nothing.
 
 **The rules:**
 - **Nothing is answered or posted without the owner's "отправляй"**, on
@@ -28,19 +37,19 @@ anything new it:
 
 | # | What | Where | How it is read | At the start (2026-09-15 00:45) |
 |---|---|---|---|---|
-| 1 | Keralots' answer to our issue | https://github.com/Keralots/AnimatedPixelClock/issues/3 | `gh api`: comments, reactions, labels, state | open, 0 comments, 0 reactions; **closed as completed 2026-09-18 20:36:32 UTC** by Keralots, no closing comment |
-| 2 | Replies to our top-level comment | https://old.reddit.com/r/esp32/comments/1w8vc0j/i_may_have_gone_a_bit_overboard_with_this_esp32s3/p9uhmk6/ | Atom feed of the comment (`.rss`) | no replies |
-| 3 | Replies to our note in the S3 boards thread | https://old.reddit.com/r/esp32/comments/1w8vc0j/i_may_have_gone_a_bit_overboard_with_this_esp32s3/p9uhspe/ | Atom feed of the comment | no replies |
-| 4 | New upstream commits and releases | https://github.com/Keralots/AnimatedPixelClock | `gh api`: commits, latest release | `946ed42`, release `v2.3.0`; **six new commits by 2026-09-19, `1555601` is head** |
-| 6 | Review of PR #4, mbedTLS buffers in PSRAM (item 3 of #3) | https://github.com/Keralots/AnimatedPixelClock/pull/4 | `gh api`: reviews, comments, state, merged | opened 2026-09-15 18:37, no review |
-| 5 | Replies to our Show and tell post about the Waveshare board | https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962 | GraphQL: comments, replies, upvotes | posted 2026-09-15 01:00, no replies |
+| 1 | Keralots' answer to our issue | https://github.com/Keralots/AnimatedPixelClock/issues/3 | `gh api`: comments, reactions, labels, state | open, 0 comments, 0 reactions; **closed as completed 2026-09-18 20:36:32 UTC** by Keralots, no closing comment. Late comments are still read |
+| 2 | Replies to our top-level comment | https://old.reddit.com/r/esp32/comments/1w8vc0j/i_may_have_gone_a_bit_overboard_with_this_esp32s3/p9uhmk6/ | **not read since 2026-12-28**, see below | no replies |
+| 3 | Replies to our note in the S3 boards thread | https://old.reddit.com/r/esp32/comments/1w8vc0j/i_may_have_gone_a_bit_overboard_with_this_esp32s3/p9uhspe/ | **not read since 2026-12-28**, see below | no replies; **answered 2026-09-15** by Keralots, see the log of 2026-09-17 20:05 |
+| 4 | New upstream commits and releases | https://github.com/Keralots/AnimatedPixelClock | `gh api`: commits, latest release | `946ed42`, release `v2.3.0`; **2026-12-28: head `2cbbb1d` of 2026-11-11, release `v2.4.2`** |
+| 6 | Review of PR #4, mbedTLS buffers in PSRAM (item 3 of #3) | https://github.com/Keralots/AnimatedPixelClock/pull/4 | `gh api`: reviews, comments, state, merged | opened 2026-09-15 18:37; **merged 2026-09-15 18:35 UTC**, no review comments; no longer read |
+| 5 | Replies to our Show and tell post about the Waveshare board | https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962 | GraphQL: comments, replies, upvotes | posted 2026-09-15 01:00; **two comments from mrcodetastic**, 2026-10-22 and 2026-11-26, see the log |
 | 7 | Rafał's reply to our comment on #3: the visualizer on the board's mics, the SHTC3, the settings-save stall | https://github.com/Keralots/AnimatedPixelClock/issues/3#issuecomment-5687555292 | `gh api`: issue #3 comments after 2026-09-15 20:22 UTC | posted 2026-09-15 22:22; **answered 2026-09-17 14:25 UTC** (comment 5716011106), together with item 8 - see docs/09 |
 | 8 | Rafał's reply to our comment on #3 about the infrared remote, the pull-up on IO45 and the offer to cut it down | https://github.com/Keralots/AnimatedPixelClock/issues/3#issuecomment-5703737437 | `gh api`: issue #3 comments after 2026-09-16 20:02 UTC | posted 2026-09-16 22:02; **answered 2026-09-17 14:25 UTC** in the same comment as item 7 - see docs/09 |
 | 9 | Review of PR #5, the settings-save fix Rafał asked for | https://github.com/Keralots/AnimatedPixelClock/pull/5 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 16:53; **merged 2026-09-17 15:30 UTC** as `bbb861c`, no review comments |
 | 13 | Review of PR #9, the lighter portal - the last item in his own order | https://github.com/Keralots/AnimatedPixelClock/pull/9 | `gh api`: reviews, comments, state, merged | opened 2026-09-18 09:43; **merged 2026-09-18 20:36:30 UTC** as `00df919`, no review comments |
 | 16 | The kin of our agent's core: what MimiClaw and ESP-Claw change in the loop, the memory and the design (docs/57) | https://github.com/memovai/mimiclaw, https://github.com/espressif/esp-claw | `gh api`: releases; commits in `main/agent`, `main/memory`, `agent-framework/docs/adr` | 2026-12-28: MimiClaw v0.1.1, head of 2026-12-19; ESP-Claw v0.2.0 of 2026-12-22 |
-| 14 | Keralots' answer to our web-security issue (/reset by GET, OTA from any page, writes from other sites, anim delete by GET, the export readable with the weather key) | https://github.com/Keralots/AnimatedPixelClock/issues/11 | `gh api`: comments, reactions, labels, state | posted 2026-09-30 18:21 (owner's "да, отпрвляй"); our fix is fork 2.7.9 (fix/reset-csrf); draft docs/drafts/upstream-web-security.md |
-| 15 | Keralots' answer to our issue on the web flasher wiping the settings without erase (merged Full.bin fills NVS with 0xFF) | https://github.com/Keralots/AnimatedPixelClock/issues/12 | `gh api`: comments, reactions, labels, state | posted 2026-09-30 22:24 (owner's "да, отправляй"); our fix is fork main 6ee70d6/76c5ebd, tested on a spare board; draft docs/drafts/upstream-flasher-keeps-settings.md |
+| 14 | Keralots' answer to our web-security issue (/reset by GET, OTA from any page, writes from other sites, anim delete by GET, the export readable with the weather key) | https://github.com/Keralots/AnimatedPixelClock/issues/11 | `gh api`: comments, reactions, labels, state | posted 2026-09-30 18:21 (owner's "да, отпрвляй"); our fix is fork 2.7.9 (fix/reset-csrf); draft docs/drafts/upstream-web-security.md; **closed as completed 2026-10-06**: he fixed it himself in v2.4.0 |
+| 15 | Keralots' answer to our issue on the web flasher wiping the settings without erase (merged Full.bin fills NVS with 0xFF) | https://github.com/Keralots/AnimatedPixelClock/issues/12 | `gh api`: comments, reactions, labels, state | posted 2026-09-30 22:24 (owner's "да, отправляй"); our fix is fork main 6ee70d6/76c5ebd, tested on a spare board; draft docs/drafts/upstream-flasher-keeps-settings.md; **closed 2026-10-01**: he chose to always erase, no PR wanted |
 | 12 | Review of PR #8, the crash cause name after a firmware update | https://github.com/Keralots/AnimatedPixelClock/pull/8 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 20:53; **merged 2026-09-17 19:03 UTC** as `517b37d`, no review comments, ten minutes after it was opened |
 | 11 | Review of PR #7, the last crash in `/api/info` | https://github.com/Keralots/AnimatedPixelClock/pull/7 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 19:52; **merged 2026-09-17 18:27 UTC** as `eb43f15`, no review comments, ten minutes after it was opened |
 | 10 | Review of PR #6, the weather fetch in a task that deletes itself | https://github.com/Keralots/AnimatedPixelClock/pull/6 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 18:17; **merged 2026-09-17 16:38 UTC** as `9fa9ba4`, no review comments |
@@ -49,21 +58,36 @@ anything new it:
 rebased onto. Changes to `web.cpp`, `web_pages.h` or `weather.cpp` collide
 with PRs 2 and 6 of the issue.
 
-**What Reddit does not let us read.** Without OAuth its JSON API answers 403.
-A few feed requests in a row get a 429, so the checker spaces them 12 s
-apart. Replies in the owner's Reddit inbox also reach him directly, so they do
-not depend on this check.
+**Closed on 2026-12-28.** Items 1 and 6-15 are done, and nothing of ours waits
+for an answer upstream. The script still reads issues #3, #11 and #12 and
+PR #10 for a late comment. It does not read the other merged PRs (#4-#9).
+Open: items 4, 5 and 16, and MicroPixel below.
+
+**Reddit is no longer read.** On 2026-12-28 the Atom feeds answered 404 "Not
+Found": those of both comments, of the thread and of r/esp32 itself. The thread
+still exists, so it is the feeds that are gone for an anonymous reader. The
+JSON API needs OAuth, that is, an app registered on the owner's account; that
+was not done. So items 2 and 3 are not watched by the script. Replies reach the
+owner's Reddit inbox directly. `check_watch.py --reddit` tries the old feeds
+again.
 
 ## When something comes
 
 | Event | What to do |
 |---|---|
-| Keralots answers on #3 | Summarise his answer for the owner, and redo the PR order in [09](09-upstream-contributions.md) to match. Start no PR until the owner decides |
+| Keralots answers on an issue or a PR | Summarise his answer for the owner, and redo the PR order in [09](09-upstream-contributions.md) to match. Start no PR until the owner decides |
 | Someone asks for the Waveshare setup on Reddit | Draft a short answer in the owner's voice in `docs/drafts/` and wait for "отправляй" |
 | Upstream pushes to `web*`, `weather*` or `platformio.ini` | Note it here, and plan the rebase of the matching PR |
 | The issue is closed without an answer | Tell the owner. Do not reopen it or comment |
 
 ## Log
+
+- 2026-12-28 17:55: the watch is set up again. Read by hand for the gap since 2026-09-30, nothing sent:
+  - **Item 14, Keralots.** On 2026-10-01 he wrote that a PR for the web-security fixes would be welcome, with three conditions (requests with no Origin keep working; display, brightness, style, mode and reboot stay as they are; separate commits, both S3 builds). On 2026-10-06 he fixed it himself for v2.4.0 and closed #11 (comment 6021877490). The animation delete still answers GET, because his companion uses it.
+  - **Item 15, Keralots.** 2026-10-01: the web flasher now always erases the whole board, and the misleading prompt is gone. He does not need the split-parts PR. #12 closed (comment 5933085875).
+  - **Item 5, mrcodetastic, the author of the HUB75 library.** 2026-10-22: "The is amazing", he wanted a Lua-driven display himself. 2026-11-26: from 3.1.1 the library fixes many faults in how it used PSRAM and has a watchdog for a stopped DMA output, so PSRAM may be usable again. Its latest release is 3.1.3 (2026-11-27); the fork's `platformio.ini` names 3.0.14. Neither comment is answered.
+  - **Item 4, upstream.** v2.4.0 (2026-10-06: game mode with a BLE gamepad, weather layouts, POST-only changes with an Origin check, the Open-Meteo key setting removed), v2.4.1 (2026-10-17), v2.4.2 (2026-11-11: HUB75 driver 3.1.0, the Huidu HD-WF2 board, a punchier visualizer). `63679ad` moves the portal sources to `web/` and builds the gzip header at build time: a rebase of the fork will meet it. No commit since 2026-11-11.
+  - **MicroPixel.** Release still `firmware-v0.9.6`. `micropixel_manager.py` untouched; `AGENTS.md` changed three times, by title for new boards and fonts, so doc 33 is likely unaffected (titles read, not the diffs).
 
 - 2026-09-30 10:04: MicroPixel, 78. Release `firmware-v0.9.6` (2026-09-30 07:09 UTC): SenseCAP Watcher gains local control (UART bridge, screenshots, volume, battery reporting), local-control transports no longer mix Host logs into responses, Snake/Blocks HUD fits narrow safe areas; companion SDK 0.20.2 (Flex intrinsic sizing), SDK 0.20.1 Bundles stay compatible, no ABI change. No commit on `tools/manager/micropixel_manager.py` or `AGENTS.md` emitted, so doc 33 is unaffected. Reddit and #3 quiet. Nothing sent.
 
