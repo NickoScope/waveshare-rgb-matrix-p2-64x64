@@ -13,11 +13,12 @@ does not stop the others. A source that fails eight runs in a row, about a
 day, is reported once as `source-down`. The exit code is 2 only when every
 source failed.
 
-**The schedule.** The Claude desktop app runs the scheduled task
-`keralots-watch` every two hours, 08:00–22:00 local time, plus the app's own
-delay of up to about 15 minutes. It was set up again on 2026-12-28: the first
-one was gone from this Mac, with its state, and the last entry it left in the
-log is of 2026-09-30. It runs only while the app is open and the computer is
+**The schedule.** **Not running as of 2026-12-28.** The first scheduled task
+is gone from this Mac, with its state; the last entry it left in the log is of
+2026-09-30. Creating it again waits for the owner's approval in the app. Until
+then the script is run by hand. As planned, the Claude desktop app runs the
+task `keralots-watch` every two hours, 08:00–22:00 local time, plus the app's
+own delay of up to about 15 minutes. It runs only while the app is open and the computer is
 awake; a run that was missed happens when the app starts. On anything new it:
 - sends the owner a notification, in Russian: who answered, where, and the gist;
 - adds a line to the log below;
@@ -82,7 +83,7 @@ again.
 
 ## Log
 
-- 2026-12-28 17:55: the watch is set up again. Read by hand for the gap since 2026-09-30, nothing sent:
+- 2026-12-28 17:55: the script is repaired and has a new starting point; the scheduled task is not created yet. Read by hand for the gap since 2026-09-30, nothing sent:
   - **Item 14, Keralots.** On 2026-10-01 he wrote that a PR for the web-security fixes would be welcome, with three conditions (requests with no Origin keep working; display, brightness, style, mode and reboot stay as they are; separate commits, both S3 builds). On 2026-10-06 he fixed it himself for v2.4.0 and closed #11 (comment 6021877490). The animation delete still answers GET, because his companion uses it.
   - **Item 15, Keralots.** 2026-10-01: the web flasher now always erases the whole board, and the misleading prompt is gone. He does not need the split-parts PR. #12 closed (comment 5933085875).
   - **Item 5, mrcodetastic, the author of the HUB75 library.** 2026-10-22: "The is amazing", he wanted a Lua-driven display himself. 2026-11-26: from 3.1.1 the library fixes many faults in how it used PSRAM and has a watchdog for a stopped DMA output, so PSRAM may be usable again. Its latest release is 3.1.3 (2026-11-27); the fork's `platformio.ini` names 3.0.14. Neither comment is answered.
