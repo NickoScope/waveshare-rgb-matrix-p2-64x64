@@ -34,6 +34,7 @@ def ticket(text):
     return bool(re.fullmatch(r"(?:скажи навыку\b.*?)?[\d\s]{6,}", (text or "").strip().lower()))
 
 
+BYE = {"спасибо", "все спасибо", "нет спасибо", "спасибо все", "ничего не надо", "не надо", "не нужно", "достаточно", "пока"}
 CALL = re.compile(r"^(?:алиса\s+)?(?:(?:попроси|спроси|скажи|узнай|передай|запусти навык)\s+)?(?:у\s+)?(?:оракул[ауе]?|агент[ау]?)(?:\s+панели)?(?:\s+|$)", re.I)
 
 
@@ -110,6 +111,8 @@ class Oracle:
         question = plain(question)
         if not question:
             return "Слушаю.", True
+        if question.lower() in BYE:
+            return "Пожалуйста.", False
         if self.at_once:
             try:
                 said = await self.at_once(question)

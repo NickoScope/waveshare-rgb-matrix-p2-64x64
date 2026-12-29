@@ -1,4 +1,5 @@
 """«Включи экран аквариум»: узнать экран по словам сразу, без вопроса к Claude. Не узнали: просьба идёт Оракулу."""
+import asyncio
 import difflib
 import re
 
@@ -75,3 +76,93 @@ def find(text, options):
     best = [(difflib.SequenceMatcher(None, said, o.lower()).ratio(), o) for o in options if o not in NEVER and (screen or o not in ONLY_SCREEN)]
     top = max(best, default=(0, ""))
     return ("screen", top[1], " ".join(rest)) if top[0] >= 0.85 else None
+
+
+M = "matrix_monitor_"
+CHOOSE = "select." + M + "choose"          # список экранов держит монитор панели
+TURN = {"сделай", "сделать", "убавь", "убавить", "прибавь", "прибавить", "добавь", "добавить", "уменьши", "уменьшить", "увеличь", "увеличить", "установи", "установить",
+        "выключи", "выключить", "отключи", "отключить", "останови", "остановить", "стоп"}
+SMALL = {"процент", "процента", "процентов", "до", "по", "чуть", "немного", "еще", "ее", "его", "светодиодную", "и"}
+LEVEL = {"максимум": 100, "максимальная": 100, "максимальную": 100, "полную": 100, "минимум": 5, "минимальная": 5, "минимальную": 5, "половина": 50, "половину": 50, "среднюю": 50}
+BRIGHT = {"ярче": 20, "поярче": 20, "темнее": -20, "потемнее": -20, "тусклее": -20}
+LOUD = {"громче": 15, "погромче": 15, "тише": -15, "потише": -15}
+MORE, LESS = {"прибавь", "прибавить", "добавь", "добавить", "увеличь", "увеличить"}, {"убавь", "убавить", "уменьши", "уменьшить"}
+OFF = {"выключи", "выключить", "отключи", "отключить", "останови", "остановить", "стоп"}
+
+
+def control(text):
+    """Яркость, громкость, карусель, состояние. Только если вся фраза об этом: «нарисуй закат поярче» сюда не попадёт."""
+    w = words(text)
+    s = set(w)
+    left = [x for x in w if x not in VERBS | TURN | SCREEN | FILL | SMALL and x not in LEVEL and not x.isdigit()]
+    num = next((min(100, int(x)) for x in w if x.isdigit()), None)
+    if num is None:
+        num = next((LEVEL[x] for x in w if x in LEVEL), None)
+    for key, noun, steps, low in (("brightness", "ярк", BRIGHT, 1), ("volume", "громк|звук", LOUD, 0)):
+        if len(left) != 1 or not (left[0] in steps or any(left[0].startswith(n) for n in noun.split("|"))):
+            continue
+        if left[0] in steps:
+            return "step", key, steps[left[0]]
+        if num is not None:
+            return "set", key, max(low, num)
+        if key == "volume" and s & OFF:
+            return "press", "quiet", "Тишина."
+        if s & MORE:
+            return "step", key, 20
+        if s & LESS:
+            return "step", key, -20
+    if left == ["тишина"]:
+        return "press", "quiet", "Тишина."
+    if len(left) == 1 and left[0].startswith("карусел"):
+        return "switch", "carousel", not s & OFF
+    if re.fullmatch(r"(проверь|проверить|как( там| дела)?( у)?|состояние|что с|все ли в порядке с) (панел\w+|экран\w*)", " ".join(w)):
+        return "status", None, None
+    return None
+
+
+async def act(hass, text):
+    """Сделать сразу, без Claude, и сказать, что вышло. None: это просьба к Оракулу."""
+    now = hass.states.get(CHOOSE)
+    todo = control(text) or (find(text, now.attributes.get("options") or []) if now else None)
+    if not todo:
+        return None
+    if not now or now.state == "unavailable":
+        return "Панель не отвечает."
+    kind, what, more = todo
+
+    async def call(domain, service, key, **data):
+        await hass.services.async_call(domain, service, {"entity_id": "%s.%s%s" % (domain, M, key), **data}, blocking=True)
+
+    def state(e):
+        s = hass.states.get(e)
+        return s.state if s else ""
+
+    if kind == "status":
+        if state("binary_sensor." + M + "online") == "off":
+            return "Панель не отвечает."
+        if state("binary_sensor." + M + "problem") == "on":
+            return "На панели неисправность: %s." % state("sensor." + M + "status")
+        return "С панелью всё в порядке."
+    if kind in ("step", "set"):
+        try:
+            was = round(float(state("number." + M + what)))
+        except ValueError:
+            return "Панель не отвечает."
+        new = more if kind == "set" else max(1 if what == "brightness" else 0, min(100, was + more))
+        await call("number", "set_value", what, value=new)
+        return "%s %d из ста." % ("Яркость" if what == "brightness" else "Громкость", new)
+    if kind == "press":
+        await call("button", "press", what)
+        return more
+    if kind == "switch":
+        await call("switch", "turn_on" if more else "turn_off", what)
+        return "Карусель включена." if more else "Карусель остановлена."
+    if kind == "button":
+        await call("button", "press", what)
+        return "Готово."
+    await call("select", "select_option", "choose", option=what)
+    for _ in range(12):
+        if state(CHOOSE) == what:
+            return "Включила: %s." % more
+        await asyncio.sleep(0.2)
+    return "Команду отправила, но панель пока не переключилась."
