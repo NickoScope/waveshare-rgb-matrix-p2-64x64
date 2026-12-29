@@ -6,7 +6,7 @@ from homeassistant.config_entries import ConfigFlow
 from homeassistant.helpers import selector
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from . import DOMAIN, URL
+from . import DOMAIN, URL, open_door
 
 PASSWORD = selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD))
 
@@ -15,6 +15,7 @@ class PanelOracleFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
+        open_door(self.hass)
         accounts = {e.entry_id: e.title for e in self.hass.config_entries.async_entries("yandex_station")}
         if not accounts:
             return self.async_abort(reason="no_account")

@@ -22,8 +22,15 @@ def _reply(view, text, more=False):
     return view.json({"version": "1.0", "response": {"text": text, "tts": text, "end_session": not more}})
 
 
+def open_door(hass):
+    """Адрес навыка. Яндекс проверяет его ещё при создании навыка, поэтому открывает и форма настройки."""
+    if not hass.data.get(DOMAIN + "_door"):
+        hass.data[DOMAIN + "_door"] = True
+        hass.http.register_view(SkillView(hass))
+
+
 async def async_setup(hass, config):
-    hass.http.register_view(SkillView(hass))
+    open_door(hass)
     return True
 
 
