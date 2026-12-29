@@ -3,6 +3,10 @@
 yandex_station_intents:
   intents:
     Панель аквариум:
+      extra_phrases:
+        - Агент включи аквариум
+        - Агент покажи аквариум
+        - Агент аквариум
       action:
         action: select.select_option
         target:
@@ -10,6 +14,10 @@ yandex_station_intents:
         data:
           option: "AQUARIUM"
     Панель осень:
+      extra_phrases:
+        - Агент включи осень
+        - Агент покажи осень
+        - Агент осень
       action:
         action: select.select_option
         target:
@@ -17,6 +25,10 @@ yandex_station_intents:
         data:
           option: "AUTUMN"
     Панель авиарадар:
+      extra_phrases:
+        - Агент включи авиарадар
+        - Агент покажи авиарадар
+        - Агент авиарадар
       action:
         action: select.select_option
         target:
@@ -24,6 +36,10 @@ yandex_station_intents:
         data:
           option: "AVIARADAR"
     Панель календарь:
+      extra_phrases:
+        - Агент включи календарь
+        - Агент покажи календарь
+        - Агент календарь
       action:
         action: select.select_option
         target:
@@ -31,6 +47,10 @@ yandex_station_intents:
         data:
           option: "CALENDAR"
     Панель Канны:
+      extra_phrases:
+        - Агент включи Канны
+        - Агент покажи Канны
+        - Агент Канны
       action:
         action: select.select_option
         target:
@@ -38,6 +58,10 @@ yandex_station_intents:
         data:
           option: "CANNES"
     Панель футбол:
+      extra_phrases:
+        - Агент включи футбол
+        - Агент покажи футбол
+        - Агент футбол
       action:
         action: select.select_option
         target:
@@ -45,6 +69,10 @@ yandex_station_intents:
         data:
           option: "FOOTBALL CLOCK"
     Панель гольф:
+      extra_phrases:
+        - Агент включи гольф
+        - Агент покажи гольф
+        - Агент гольф
       action:
         action: select.select_option
         target:
@@ -52,6 +80,10 @@ yandex_station_intents:
         data:
           option: "GOLF CLOCK"
     Панель Лас Вегас:
+      extra_phrases:
+        - Агент включи Лас Вегас
+        - Агент покажи Лас Вегас
+        - Агент Лас Вегас
       action:
         action: select.select_option
         target:
@@ -59,6 +91,10 @@ yandex_station_intents:
         data:
           option: "LAS VEGAS"
     Панель лазерные часы:
+      extra_phrases:
+        - Агент включи лазерные часы
+        - Агент покажи лазерные часы
+        - Агент лазерные часы
       action:
         action: select.select_option
         target:
@@ -66,6 +102,10 @@ yandex_station_intents:
         data:
           option: "LASER CLOCK"
     Панель майнкрафт:
+      extra_phrases:
+        - Агент включи майнкрафт
+        - Агент покажи майнкрафт
+        - Агент майнкрафт
       action:
         action: select.select_option
         target:
@@ -73,6 +113,10 @@ yandex_station_intents:
         data:
           option: "MINECRAFT"
     Панель океанариум:
+      extra_phrases:
+        - Агент включи океанариум
+        - Агент покажи океанариум
+        - Агент океанариум
       action:
         action: select.select_option
         target:
@@ -80,6 +124,10 @@ yandex_station_intents:
         data:
           option: "OCEANARIUM"
     Панель океан:
+      extra_phrases:
+        - Агент включи океан
+        - Агент покажи океан
+        - Агент океан
       action:
         action: select.select_option
         target:
@@ -87,6 +135,10 @@ yandex_station_intents:
         data:
           option: "LIVING OCEAN"
     Панель радио:
+      extra_phrases:
+        - Агент включи радио
+        - Агент покажи радио
+        - Агент радио
       action:
         action: select.select_option
         target:
@@ -94,6 +146,10 @@ yandex_station_intents:
         data:
           option: "RADIO"
     Панель радар комнаты:
+      extra_phrases:
+        - Агент включи радар комнаты
+        - Агент покажи радар комнаты
+        - Агент радар комнаты
       action:
         action: select.select_option
         target:
@@ -101,6 +157,10 @@ yandex_station_intents:
         data:
           option: "ROOM RADAR"
     Панель снукер:
+      extra_phrases:
+        - Агент включи снукер
+        - Агент покажи снукер
+        - Агент снукер
       action:
         action: select.select_option
         target:
@@ -108,6 +168,10 @@ yandex_station_intents:
         data:
           option: "SNOOKER CLOCK"
     Панель змейка:
+      extra_phrases:
+        - Агент включи змейку
+        - Агент покажи змейку
+        - Агент змейку
       action:
         action: select.select_option
         target:
@@ -115,6 +179,10 @@ yandex_station_intents:
         data:
           option: "SNAKE CLOCK"
     Панель тетрис:
+      extra_phrases:
+        - Агент включи тетрис
+        - Агент покажи тетрис
+        - Агент тетрис
       action:
         action: select.select_option
         target:
@@ -122,6 +190,10 @@ yandex_station_intents:
         data:
           option: "TETRIS CLOCK"
     Панель мировые часы:
+      extra_phrases:
+        - Агент включи мировые часы
+        - Агент покажи мировые часы
+        - Агент мировые часы
       action:
         action: select.select_option
         target:
@@ -129,6 +201,10 @@ yandex_station_intents:
         data:
           option: "WORLD CLOCK"
     Панель рейсы:
+      extra_phrases:
+        - Агент включи рейсы
+        - Агент покажи рейсы
+        - Агент рейсы
       action:
         action: select.select_option
         target:
@@ -136,6 +212,10 @@ yandex_station_intents:
         data:
           option: "FLIGHTS"
     Панель поезда:
+      extra_phrases:
+        - Агент включи поезда
+        - Агент покажи поезда
+        - Агент поезда
       action:
         action: select.select_option
         target:
@@ -143,6 +223,10 @@ yandex_station_intents:
         data:
           option: "TRAINS"
     Панель биржа:
+      extra_phrases:
+        - Агент включи биржу
+        - Агент покажи биржу
+        - Агент биржу
       action:
         action: select.select_option
         target:
@@ -150,6 +234,10 @@ yandex_station_intents:
         data:
           option: "MARKETS"
     Панель портфель:
+      extra_phrases:
+        - Агент включи портфель
+        - Агент покажи портфель
+        - Агент портфель
       action:
         action: select.select_option
         target:
@@ -157,6 +245,10 @@ yandex_station_intents:
         data:
           option: "PORTFOLIO"
     Панель яхты:
+      extra_phrases:
+        - Агент включи яхты
+        - Агент покажи яхты
+        - Агент яхты
       action:
         action: select.select_option
         target:
@@ -164,6 +256,10 @@ yandex_station_intents:
         data:
           option: "YACHTS"
     Панель музыка:
+      extra_phrases:
+        - Агент включи музыку
+        - Агент покажи музыку
+        - Агент музыку
       action:
         action: select.select_option
         target:
@@ -178,6 +274,10 @@ yandex_station_intents:
         data:
           option: "AGENT"
     Панель визуализатор:
+      extra_phrases:
+        - Агент включи визуализатор
+        - Агент покажи визуализатор
+        - Агент визуализатор
       action:
         action: select.select_option
         target:
@@ -191,7 +291,22 @@ yandex_station_intents:
           entity_id: select.matrix_monitor_choose
         data:
           option: "CHASY MARTA"
+    Панель новый год:
+      extra_phrases:
+        - Агент включи новый год
+        - Агент покажи новый год
+        - Агент новый год
+      action:
+        action: select.select_option
+        target:
+          entity_id: select.matrix_monitor_choose
+        data:
+          option: "NEWYEAR CANNES"
     Панель часы:
+      extra_phrases:
+        - Агент включи часы
+        - Агент верни часы
+        - Агент часы
       action:
         action: button.press
         target:
@@ -199,6 +314,8 @@ yandex_station_intents:
     Панель дальше:
       extra_phrases:
         - Панель следующий экран
+        - Агент дальше
+        - Агент следующий экран
       action:
         action: button.press
         target:
@@ -206,21 +323,31 @@ yandex_station_intents:
     Панель назад:
       extra_phrases:
         - Панель предыдущий экран
+        - Агент назад
+        - Агент предыдущий экран
       action:
         action: button.press
         target:
           entity_id: button.matrix_monitor_prev
     Панель карусель:
+      extra_phrases:
+        - Агент включи карусель
       action:
         action: switch.turn_on
         target:
           entity_id: switch.matrix_monitor_carousel
     Панель стоп карусель:
+      extra_phrases:
+        - Агент останови карусель
+        - Агент выключи карусель
       action:
         action: switch.turn_off
         target:
           entity_id: switch.matrix_monitor_carousel
     Панель ярче:
+      extra_phrases:
+        - Агент ярче
+        - Агент сделай ярче
       action:
         action: number.set_value
         target:
@@ -228,6 +355,9 @@ yandex_station_intents:
         data:
           value: "{{ [[(states('number.matrix_monitor_brightness') | int(40)) + 20, 100] | min, 1] | max }}"
     Панель темнее:
+      extra_phrases:
+        - Агент темнее
+        - Агент сделай темнее
       action:
         action: number.set_value
         target:
@@ -235,6 +365,9 @@ yandex_station_intents:
         data:
           value: "{{ [[(states('number.matrix_monitor_brightness') | int(40)) + -20, 100] | min, 1] | max }}"
     Панель громче:
+      extra_phrases:
+        - Агент громче
+        - Агент сделай громче
       action:
         action: number.set_value
         target:
@@ -242,6 +375,9 @@ yandex_station_intents:
         data:
           value: "{{ [[(states('number.matrix_monitor_volume') | int(40)) + 15, 100] | min, 0] | max }}"
     Панель тише:
+      extra_phrases:
+        - Агент тише
+        - Агент сделай тише
       action:
         action: number.set_value
         target:
@@ -272,6 +408,8 @@ yandex_station_intents:
     Панель тишина:
       extra_phrases:
         - Панель выключи звук
+        - Агент тишина
+        - Агент выключи звук
       action:
         action: button.press
         target:
@@ -280,6 +418,7 @@ yandex_station_intents:
       extra_phrases:
         - Как там панель
         - Панель состояние
+        - Агент проверь панель
       say_phrase: >-
         {% if is_state('binary_sensor.matrix_monitor_online', 'off') %}Панель не отвечает.{% elif is_state('binary_sensor.matrix_monitor_problem', 'on') %}На панели неисправность: {{ states('sensor.matrix_monitor_status') }}.{% else %}С панелью всё в порядке, работает {{ states('sensor.matrix_monitor_uptime') | float(0) | round }} часов без перезапуска.{% endif %}
       action:

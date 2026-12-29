@@ -76,6 +76,7 @@ class Oracle:
         self.post, self.speak, self.log, self.sleep = post, speak, log, sleep
         self.at_once = at_once
         self.jobs = set()
+        self.half = None         # начатая просьба: «включи» без названия
         self.opening = None      # чем начать разговор, который колонка открывает по нашей просьбе
 
     async def _call(self, body, tries=1):
@@ -106,6 +107,11 @@ class Oracle:
 
     async def heard(self, question, station):
         """Что сказать сразу: (текст, держать ли микрофон). Долгий ответ придёт на колонку сам."""
+        say, more = await self._heard(question, station)
+        self.log("said: %s%s" % (say, " [микрофон]" if more else ""))
+        return say, more
+
+    async def _heard(self, question, station):
         if ticket(question):
             say, self.opening = self.opening or "Слушаю.", None
             return say, True
@@ -114,7 +120,11 @@ class Oracle:
         if not question:
             return "Слушаю.", True
         if question.lower() in HALF:
+            self.half = question
             return "Что именно?", True
+        half, self.half = self.half, None
+        if half and question.split()[0].lower() not in HALF and question.lower() not in BYE:
+            question = half + " " + question      # «включи» … «аквариум»
         if question.lower() in BYE:
             return "Пожалуйста.", False
         if self.at_once:
@@ -145,6 +155,7 @@ class Oracle:
         except PanelError as e:
             say, more = str(e), False
         self.opening = say if more else None
+        self.log("late: %s%s" % (say, " [микрофон]" if more else ""))
         await self.speak(say, station, more)
 
     def stop(self):
