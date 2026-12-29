@@ -95,7 +95,7 @@ class Oracle:
 
     async def answer(self, question):
         # Задание посылается один раз: повтор мог бы стоить второго вопроса.
-        qid = (await self._call({"ask": order(question), "screen": True, "session": SESSION}))["id"]
+        qid = (await self._call({"ask": order(question), "screen": True, "session": SESSION, "aloud": False}))["id"]
         until, wait = time.monotonic() + LONG_S, 0.25
         while time.monotonic() < until:
             await self.sleep(wait)

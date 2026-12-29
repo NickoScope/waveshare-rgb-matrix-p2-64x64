@@ -2,19 +2,22 @@
 import importlib
 import json
 import logging
+import secrets
 
 import voluptuous as vol
+from aiohttp import web
 from homeassistant.components.http import HomeAssistantView
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import aiohttp
 
-from . import bridge, screens, voices, watch
+from . import bridge, screens, voice, voices, watch
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "panel_oracle"
 URL = "/api/panel_oracle"
+SPEECH = URL + "/speech"
 HELLO = "Слушаю."
 STATIONS = "panel_oracle_stations.json"      # {application_id: media_player}, только на сервере
 
@@ -28,6 +31,7 @@ def open_door(hass):
     if not hass.data.get(DOMAIN + "_door"):
         hass.data[DOMAIN + "_door"] = True
         hass.http.register_view(SkillView(hass))
+        hass.http.register_view(SpeechView(hass))
 
 
 async def async_setup(hass, config):
@@ -37,7 +41,7 @@ async def async_setup(hass, config):
 
 async def async_setup_entry(hass, entry):
     # Правка этих файлов подхватывается перезагрузкой интеграции, без перезапуска Home Assistant.
-    for m in (bridge, screens, voices, watch):
+    for m in (bridge, screens, voice, voices, watch):
         await hass.async_add_executor_job(importlib.reload, m)
     cfg = {**entry.data, **entry.options}
     session = async_get_clientsession(hass)
@@ -70,18 +74,23 @@ async def async_setup_entry(hass, entry):
         return max(live)[1] if live else cfg["station"]
 
     def speakers():
-        """Колонки Яндекса, с которыми есть местная связь или была: имя из Home Assistant."""
+        """Колонки Яндекса с местной связью и плееры Music Assistant."""
         reg, out = er.async_get(hass), []
         for s in hass.states.async_all("media_player"):
             e = reg.async_get(s.entity_id)
             if e and e.platform == "yandex_station":
-                out.append({"id": s.entity_id, "name": s.name, "on": bool(s.attributes.get("alice_state"))})
-        return sorted(out, key=lambda x: (not x["on"], x["name"]))
+                out.append({"id": s.entity_id, "name": s.name, "kind": "alice", "on": bool(s.attributes.get("alice_state"))})
+            elif e and e.platform == "music_assistant":
+                out.append({"id": s.entity_id, "name": s.name, "kind": "ma", "on": s.state not in ("unavailable", "unknown")})
+        return sorted(out, key=lambda x: (x["kind"], x["name"]))
 
-    async def say_mic(text, station, mic):
+    async def say_at(text, place, mic):
+        e = er.async_get(hass).async_get(place)
+        if e and e.platform == "music_assistant":
+            return await voice.announce(hass, text, place)
         if mic:
             oracle.opening = text
-        await speak(text, station, mic)
+        await speak(text, place, mic)
 
     def station_for(app_id):
         s = stations.get(app_id)
@@ -96,7 +105,8 @@ async def async_setup_entry(hass, entry):
     def remember(user):
         hass.config_entries.async_update_entry(entry, data={**entry.data, "user_id": user})
 
-    hass.data[DOMAIN] = {"cfg": cfg, "oracle": oracle, "station_for": station_for, "remember": remember}
+    key = secrets.token_hex(16)            # новый при каждом запуске, панель получает его вместе со списком колонок
+    hass.data[DOMAIN] = {"key": key, "cfg": cfg, "oracle": oracle, "station_for": station_for, "remember": remember}
 
     async def ask(call):
         station = call.data.get("station") or talking()
@@ -110,7 +120,7 @@ async def async_setup_entry(hass, entry):
     hass.services.async_register(DOMAIN, "listen", listen, vol.Schema({vol.Optional("station"): cv.entity_id}))
     entry.async_on_unload(entry.add_update_listener(_changed))
     if cfg.get("aloud", True):
-        v = voices.Voices(lambda b: post(b, "alice"), speakers, say_mic, cfg["station"], _LOGGER.warning)
+        v = voices.Voices(lambda b: post(b, "speakers"), speakers, say_at, cfg["station"], {"port": hass.http.server_port, "path": SPEECH, "key": key}, _LOGGER.warning)
         entry.async_create_background_task(hass, v.run(), "panel_oracle speakers")
         entry.async_create_background_task(hass, watch.Watch(lambda b: post(b, "tasks"), v.aloud, _LOGGER.warning).run(), "panel_oracle tasks")
     return True
@@ -172,3 +182,27 @@ class SkillView(HomeAssistantView):
         # Служебный номер вместо речи разбирает bridge.ticket.
         text, more = await d["oracle"].heard(command, d["station_for"](app))
         return _reply(self, text, more)
+
+
+class SpeechView(HomeAssistantView):
+    """Голос для динамика панели: запрос как у OpenAI audio/speech, ответ MP3. Только с ключом, который знает панель."""
+    url = SPEECH
+    name = "api:panel_oracle:speech"
+    requires_auth = False
+
+    def __init__(self, hass):
+        self.hass = hass
+
+    async def post(self, request):
+        d = self.hass.data.get(DOMAIN)
+        if not d or not secrets.compare_digest(request.headers.get("X-Key", ""), d["key"]):
+            return web.Response(status=403)
+        try:
+            text = str((await request.json())["input"]).strip()[:1500]
+        except (ValueError, KeyError, TypeError):
+            return web.Response(status=400)
+        got = await voice.sound(self.hass, text) if text else None
+        if not got:
+            return web.Response(status=503)
+        kind, data = got
+        return web.Response(body=data, content_type={"mp3": "audio/mpeg", "wav": "audio/wav"}.get(kind, "application/octet-stream"))
