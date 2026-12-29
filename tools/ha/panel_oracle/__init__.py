@@ -72,7 +72,10 @@ async def async_setup_entry(hass, entry):
 
     stations = await hass.async_add_executor_job(read)
     oracle = Oracle(post, speak, _LOGGER.warning)
-    hass.data[DOMAIN] = {"cfg": cfg, "oracle": oracle, "station_for": station_for}
+    def remember(user):
+        hass.config_entries.async_update_entry(entry, data={**entry.data, "user_id": user})
+
+    hass.data[DOMAIN] = {"cfg": cfg, "oracle": oracle, "station_for": station_for, "remember": remember}
 
     async def ask(call):
         station = call.data.get("station") or talking()
@@ -89,6 +92,9 @@ async def async_setup_entry(hass, entry):
 
 
 async def _changed(hass, entry):
+    d = hass.data.get(DOMAIN)
+    if d and d["cfg"] == {**entry.data, **entry.options}:
+        return                       # записан только хозяин: перезагрузка оборвала бы его первый вопрос
     await hass.config_entries.async_reload(entry.entry_id)
 
 
@@ -104,7 +110,6 @@ async def async_unload_entry(hass, entry):
 class SkillView(HomeAssistantView):
     """Сюда Яндекс присылает речь. Чужой навык и чужой аккаунт получают только приветствие."""
     url = URL
-    extra_urls = [URL + "/api/yandex_dialogs"]    # такой адрес даёт навыку создание через yandex_dialogs
     name = "api:panel_oracle"
     requires_auth = False
 
@@ -125,7 +130,14 @@ class SkillView(HomeAssistantView):
         if command == "ping":
             return _reply(self, "pong")
         d = self.hass.data.get(DOMAIN)
-        if not d or not user or user != d["cfg"].get("user_id") or ses.get("skill_id") != d["cfg"].get("skill_id"):
+        if not d or not user or ses.get("skill_id") != d["cfg"].get("skill_id"):
+            return _reply(self, HELLO)
+        # Навык личный и номер его знает только хозяин: первый, кто заговорил, и есть хозяин. Остальным отказ.
+        owner = d["cfg"].get("user_id")
+        if not owner:
+            d["cfg"]["user_id"] = owner = user
+            d["remember"](user)
+        if user != owner:
             return _reply(self, HELLO)
 
         # Колонка сама открыла разговор: отдать заготовленную фразу и слушать дальше.
