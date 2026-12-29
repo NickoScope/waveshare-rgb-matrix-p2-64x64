@@ -48,13 +48,15 @@ class PanelOracleOptions(OptionsFlow):
 
     async def async_step_init(self, user_input=None):
         errors = {}
-        if user_input:
-            if re.fullmatch(r"\d{4,12}", user_input["pin"]):
-                return self.async_create_entry(data=user_input)
-            errors["pin"] = "bad_pin"
         now = {**self.config_entry.data, **self.config_entry.options}
+        if user_input:
+            pin = user_input.get("pin") or now["pin"]          # пустое поле: PIN прежний
+            if re.fullmatch(r"\d{4,12}", pin):
+                return self.async_create_entry(data={**user_input, "pin": pin})
+            errors["pin"] = "bad_pin"
         return self.async_show_form(step_id="init", errors=errors, data_schema=vol.Schema({
-            vol.Required("pin"): PASSWORD,
+            vol.Optional("pin"): PASSWORD,
+            vol.Required("aloud", default=now.get("aloud", True)): bool,
             vol.Required("panel", default=now["panel"]): str,
             vol.Required("station", default=now["station"]): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain="media_player", integration="yandex_station")),

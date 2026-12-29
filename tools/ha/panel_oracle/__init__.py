@@ -10,7 +10,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import aiohttp
 
-from . import bridge, screens
+from . import bridge, screens, voices, watch
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "panel_oracle"
@@ -36,16 +36,16 @@ async def async_setup(hass, config):
 
 
 async def async_setup_entry(hass, entry):
-    # Правка этих двух файлов подхватывается перезагрузкой интеграции, без перезапуска Home Assistant.
-    for m in (bridge, screens):
+    # Правка этих файлов подхватывается перезагрузкой интеграции, без перезапуска Home Assistant.
+    for m in (bridge, screens, voices, watch):
         await hass.async_add_executor_job(importlib.reload, m)
     cfg = {**entry.data, **entry.options}
     session = async_get_clientsession(hass)
 
-    async def post(body):
-        async with session.post("http://%s/api/agent" % cfg["panel"], json={**body, "pin": cfg["pin"]},
+    async def post(body, page="agent"):
+        async with session.post("http://%s/api/%s" % (cfg["panel"], page), json={**body, "pin": cfg["pin"]},
                                 timeout=aiohttp.ClientTimeout(total=10)) as r:
-            return r.status, await r.json(content_type=None)
+            return r.status, (await r.json(content_type=None) if r.status != 404 else {})
 
     async def speak(text, station, more):
         kind = "dialog:%s:oracle" % cfg["skill"] if more else "text"
@@ -68,6 +68,20 @@ async def async_setup_entry(hass, entry):
             if e and e.platform == "yandex_station" and s.attributes.get("alice_state") not in (None, "IDLE", "unavailable"):
                 live.append((s.last_updated, s.entity_id))
         return max(live)[1] if live else cfg["station"]
+
+    def speakers():
+        """Колонки Яндекса, с которыми есть местная связь или была: имя из Home Assistant."""
+        reg, out = er.async_get(hass), []
+        for s in hass.states.async_all("media_player"):
+            e = reg.async_get(s.entity_id)
+            if e and e.platform == "yandex_station":
+                out.append({"id": s.entity_id, "name": s.name, "on": bool(s.attributes.get("alice_state"))})
+        return sorted(out, key=lambda x: (not x["on"], x["name"]))
+
+    async def say_mic(text, station, mic):
+        if mic:
+            oracle.opening = text
+        await speak(text, station, mic)
 
     def station_for(app_id):
         s = stations.get(app_id)
@@ -95,6 +109,10 @@ async def async_setup_entry(hass, entry):
     hass.services.async_register(DOMAIN, "ask", ask, vol.Schema({vol.Required("text"): cv.string, vol.Optional("station"): cv.entity_id}))
     hass.services.async_register(DOMAIN, "listen", listen, vol.Schema({vol.Optional("station"): cv.entity_id}))
     entry.async_on_unload(entry.add_update_listener(_changed))
+    if cfg.get("aloud", True):
+        v = voices.Voices(lambda b: post(b, "alice"), speakers, say_mic, cfg["station"], _LOGGER.warning)
+        entry.async_create_background_task(hass, v.run(), "panel_oracle speakers")
+        entry.async_create_background_task(hass, watch.Watch(lambda b: post(b, "tasks"), v.aloud, _LOGGER.warning).run(), "panel_oracle tasks")
     return True
 
 
