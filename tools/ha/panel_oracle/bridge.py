@@ -108,6 +108,7 @@ class Oracle:
         if ticket(question):
             say, self.opening = self.opening or "Слушаю.", None
             return say, True
+        self.log("heard: %s" % question)       # что расслышала Алиса: только в журнале самого Home Assistant
         question = plain(question)
         if not question:
             return "Слушаю.", True
