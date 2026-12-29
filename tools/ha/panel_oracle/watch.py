@@ -1,11 +1,11 @@
 """Дела панели вслух: напоминание, таймер, будильник или источник сработали, и Алиса говорит об этом.
 
-Раз в полминуты мост читает список дел, а к сроку ближайшего приходит точно. Сработало ли дело, решает только панель: в её
-истории появляется строка. Поэтому отложенное панелью с ночи на утро прозвучит утром, а не дважды. Без импорта Home Assistant."""
+Мост читает список дел: с прошивкой 2.36 каждые десять секунд, в нём счётчик выполненного ("ran"), со старой каждые полминуты и
+точно к сроку. Сработало ли дело, решает только панель: в её истории появляется строка. Поэтому отложенное панелью с ночи на утро прозвучит утром, а не дважды. Без импорта Home Assistant."""
 import asyncio
 import time
 
-EVERY = 30
+EVERY, OFTEN = 30, 10
 QUIET = (23, 8)              # обычные сообщения источников ночью молчат; будильник и таймер поставил хозяин
 
 
@@ -14,6 +14,8 @@ def phrase(name, note, steps):
     acts = {s.get("do"): (s.get("text") or "").strip() for s in steps}
     note = (note or "").strip()
     end = lambda t: t if t[-1:] in ".!?…" else t + "."
+    if not acts:                                           # разовое дело промелькнуло между двумя взглядами
+        acts = {"timer": ""} if note.startswith("таймер") else {"alarm": ""} if note.startswith("будильник") else {}
     if "alarm" in acts:
         return "Будильник. " + end(acts["alarm"] or name)
     if "timer" in acts:
@@ -36,6 +38,7 @@ class Watch:
         self.tasks = None        # номер -> дело, как было в прошлый раз
         self.steps = {}          # имя -> шаги: разовое дело после срока из списка исчезает
         self.seen = set()
+        self.ran = None          # счётчик панели
         self.after = 0           # досматривать историю до этого времени: ответ источника приходит позже
 
     async def _get(self, op):
@@ -51,23 +54,28 @@ class Watch:
 
     async def look(self):
         now = self.clock()
-        tasks = {t["id"]: t for t in (await self._get("list")).get("tasks", [])}
+        got = await self._get("list")
+        tasks, count = {t["id"]: t for t in got.get("tasks", [])}, got.get("ran")
         for t in tasks.values():
             self.steps[t["name"]] = t.get("steps", [])
         if self.tasks is None:                         # начали: прошлое не пересказываем
-            self.tasks, self.seen = tasks, set(await self._story())
+            self.seen = set(await self._story())
+            self.tasks, self.ran = tasks, count
             return
-        ran = False
+        ran = count != self.ran
+        self.ran = count
         for i, old in self.tasks.items():
             new = tasks.get(i)
             if new is None:
-                ran = ran or (old.get("next") or 0) <= now + 5 and bool(old.get("next"))
+                ran = True                                 # сработало или удалено, скажет история: часы у нас и у панели свои
             elif new.get("runs") != old.get("runs") or new.get("last") != old.get("last"):
                 ran = True
             if ran and any(s.get("do") in ("api", "ask") for s in old.get("steps", [])):
                 self.after = now + 300
         self.tasks = tasks
-        if ran or now < self.after:
+        if ran:
+            self.after = max(self.after, now + 45)         # история могла не ответить или ещё не записаться: спросим снова
+        if now < self.after:
             for e in sorted(set(await self._story()) - self.seen):
                 self.seen.add(e)
                 await self.tell(e)
@@ -79,7 +87,7 @@ class Watch:
         if not text:
             return
         hour = time.localtime(self.clock()).tm_hour
-        if (hour >= QUIET[0] or hour < QUIET[1]) and not any(s.get("do") in ("alarm", "timer") for s in steps):
+        if (hour >= QUIET[0] or hour < QUIET[1]) and not (any(s.get("do") in ("alarm", "timer") for s in steps) or note.startswith(("таймер", "будильник"))):
             self.log("task, quiet at night: %s" % text)
             return
         self.log("task: %s" % text)
@@ -89,10 +97,10 @@ class Watch:
         now = self.clock()
         due = [t["next"] for t in (self.tasks or {}).values() if t.get("on") and (t.get("next") or 0) > now]
         if now < self.after:
-            return 10
+            return 5
         if any(t.get("on") and now - 90 < (t.get("next") or 0) <= now for t in (self.tasks or {}).values()):
             return 2                                       # срок прошёл, панель вот-вот сделает
-        return max(1, min([EVERY] + [x - now + 1.5 for x in due]))
+        return max(1, min([EVERY if self.ran is None else OFTEN] + [x - now + 1.5 for x in due]))
 
     async def run(self):
         while True:
@@ -106,5 +114,6 @@ class Watch:
                 raise
             except Exception as e:  # noqa: BLE001  панель перезапускается или сеть пропала: спросим позже
                 self.log("tasks: %s" % type(e).__name__) if not isinstance(e, (OSError, asyncio.TimeoutError)) else None
-                wait = EVERY
+                self.after = self.clock() + 45              # что сработало, пока панель молчала, прочтём в истории
+                wait = 5 if self.tasks is not None else EVERY
             await self.sleep(wait)
