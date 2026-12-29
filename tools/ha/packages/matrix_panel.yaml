@@ -170,7 +170,7 @@ yandex_station_intents:
           entity_id: select.matrix_monitor_choose
         data:
           option: "MEDIA"
-    Панель агент:
+    Панель страница агента:
       action:
         action: select.select_option
         target:
@@ -286,9 +286,10 @@ yandex_station_intents:
         action: button.press
         target:
           entity_id: button.matrix_monitor_now
-    Спроси Оракула:
+    Агент:
       extra_phrases:
-        - Попроси Оракула
+        - Спроси агента
+        - Попроси агента
         - Передай агенту
       action:
         action: panel_oracle.listen

@@ -133,7 +133,7 @@ class Oracle:
         late = asyncio.ensure_future(self._late(job, station))
         self.jobs.add(late)
         late.add_done_callback(self.jobs.discard)
-        return "Принято, Оракул думает.", False
+        return "Принято, агент думает.", False
 
     async def _late(self, job, station):
         try:

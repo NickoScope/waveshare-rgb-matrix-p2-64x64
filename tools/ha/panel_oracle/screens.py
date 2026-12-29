@@ -7,8 +7,6 @@ VERBS = set("включи включить покажи показать отк�
             "перейди перейти верни вернуть вернись вернуться".split())
 SCREEN = {"экран", "экрана", "экране", "страницу", "страница", "страницы", "заставку", "заставка"}
 FILL = {"на", "мне", "нам", "пожалуйста", "панель", "панели", "с", "со", "к", "про", "ка", "снова", "опять", "теперь", "сейчас"}
-# Без слова «экран» эти просьбы могут значить другое: «включи музыку» и «включи радио» решает Оракул.
-ONLY_SCREEN = {"MEDIA", "RADIO", "PHOTO", "AGENT", "VISUALIZER"}
 NAMES = {
     "CLOCK": "часы|главный|домой|обычные часы", "AQUARIUM": "аквариум", "AUTUMN": "осень|осенний", "AVIARADAR": "авиарадар|авиа радар|радар самолетов|самолеты",
     "CALENDAR": "календарь", "CANNES": "канны|каннский", "CHASY MARTA": "часы марта|часы марты|марта", "DAYVIEW": "день|мой день", "FAMILY PORTRAIT": "семейный портрет|портрет семьи",
@@ -58,7 +56,7 @@ def find(text, options):
             return "button", button, names.split("|")[0]
     exact, close = [], []
     for page, names in NAMES.items():
-        if page not in options or page in NEVER or (page in ONLY_SCREEN and not screen):
+        if page not in options or page in NEVER:
             continue
         for name in names.split("|"):
             n = [x for x in words(name) if x not in FILL]
@@ -73,7 +71,7 @@ def find(text, options):
             return None
     # Экраны, которых нет в списке: их рисует Оракул, а называет латиницей.
     said = "".join(LAT.get(c, c) for c in " ".join(rest))
-    best = [(difflib.SequenceMatcher(None, said, o.lower()).ratio(), o) for o in options if o not in NEVER and (screen or o not in ONLY_SCREEN)]
+    best = [(difflib.SequenceMatcher(None, said, o.lower()).ratio(), o) for o in options if o not in NEVER]
     top = max(best, default=(0, ""))
     return ("screen", top[1], " ".join(rest)) if top[0] >= 0.85 else None
 

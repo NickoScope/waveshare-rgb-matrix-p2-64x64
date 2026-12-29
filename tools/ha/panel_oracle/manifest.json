@@ -1,6 +1,6 @@
 {
   "domain": "panel_oracle",
-  "name": "Оракул панели",
+  "name": "Агент панели",
   "after_dependencies": ["yandex_station", "yandex_dialogs", "cloud"],
   "codeowners": [],
   "config_flow": true,

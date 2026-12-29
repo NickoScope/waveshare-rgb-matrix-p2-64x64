@@ -33,7 +33,7 @@ class PanelOracleFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_create_entry(title=user_input["skill"], data={**user_input, "skill_id": skill_id[0]})
         form = vol.Schema({
             vol.Required("pin"): PASSWORD,
-            vol.Required("skill", default="Оракул Панели"): str,
+            vol.Required("skill", default="Агент Панели"): str,
             vol.Required("skill_id"): str,
             vol.Required("panel", default="192.168.4.107"): str,
             vol.Required("station"): selector.EntitySelector(selector.EntitySelectorConfig(domain="media_player", integration="yandex_station")),

@@ -4,7 +4,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'packages', '')
 SCREENS = [('аквариум', 'AQUARIUM'), ('осень', 'AUTUMN'), ('авиарадар', 'AVIARADAR'), ('календарь', 'CALENDAR'), ('Канны', 'CANNES'), ('футбол', 'FOOTBALL CLOCK'), ('гольф', 'GOLF CLOCK'),
            ('Лас Вегас', 'LAS VEGAS'), ('лазерные часы', 'LASER CLOCK'), ('майнкрафт', 'MINECRAFT'), ('океанариум', 'OCEANARIUM'), ('океан', 'LIVING OCEAN'), ('радио', 'RADIO'),
            ('радар комнаты', 'ROOM RADAR'), ('снукер', 'SNOOKER CLOCK'), ('змейка', 'SNAKE CLOCK'), ('тетрис', 'TETRIS CLOCK'), ('мировые часы', 'WORLD CLOCK'), ('рейсы', 'FLIGHTS'),
-           ('поезда', 'TRAINS'), ('биржа', 'MARKETS'), ('портфель', 'PORTFOLIO'), ('яхты', 'YACHTS'), ('музыка', 'MEDIA'), ('агент', 'AGENT'), ('визуализатор', 'VISUALIZER'), ('Марта', 'CHASY MARTA')]
+           ('поезда', 'TRAINS'), ('биржа', 'MARKETS'), ('портфель', 'PORTFOLIO'), ('яхты', 'YACHTS'), ('музыка', 'MEDIA'), ('страница агента', 'AGENT'), ('визуализатор', 'VISUALIZER'), ('Марта', 'CHASY MARTA')]
 M = 'matrix_monitor_'
 press = lambda k: ('button.press', 'button.' + M + k, None)
 o = ['# Голосовое управление LED-панелью NickoScope-Matrix через Алису. Составлен tools/ha (репозиторий документов), 2026-12-29.',
@@ -45,8 +45,9 @@ phrase('Панель тишина', press('quiet'), extra=['Панель вык�
 phrase('Проверь панель', press('now'), extra=['Как там панель', 'Панель состояние'],
        say="{% if is_state('binary_sensor.matrix_monitor_online', 'off') %}Панель не отвечает.{% elif is_state('binary_sensor.matrix_monitor_problem', 'on') %}"
            "На панели неисправность: {{ states('sensor.matrix_monitor_status') }}.{% else %}С панелью всё в порядке, работает {{ states('sensor.matrix_monitor_uptime') | float(0) | round }} часов без перезапуска.{% endif %}")
-# Свободная речь: колонка скажет «Слушаю» и откроет навык «Оракул Панели» (tools/ha/panel_oracle).
-phrase('Спроси Оракула', ('panel_oracle.listen', None, None), extra=['Попроси Оракула', 'Передай агенту'])
+# Свободная речь: колонка скажет «Слушаю» и откроет навык «Агент Панели» (tools/ha/panel_oracle).
+# «Оракул» не годится: у NickoScope32 есть фраза «Оракулум», Алиса их путает.
+phrase('Агент', ('panel_oracle.listen', None, None), extra=['Спроси агента', 'Попроси агента', 'Передай агенту'])
 os.makedirs(R, exist_ok=True)
 open(R + 'matrix_panel.yaml', 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 print(sum(1 for x in o if x.startswith('    ') and not x.startswith('     ')), 'фраз')
