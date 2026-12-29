@@ -1,0 +1,134 @@
+"""Оракул панели: личный навык Алисы, который передаёт задания агенту панели."""
+import json
+import logging
+
+import voluptuous as vol
+from homeassistant.components.http import HomeAssistantView
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+import aiohttp
+
+from .bridge import Oracle
+
+_LOGGER = logging.getLogger(__name__)
+DOMAIN = "panel_oracle"
+URL = "/api/panel_oracle"
+HELLO = "Слушаю."
+STATIONS = "panel_oracle_stations.json"      # {application_id: media_player}, только на сервере
+
+
+def _reply(view, text, more=False):
+    return view.json({"version": "1.0", "response": {"text": text, "tts": text, "end_session": not more}})
+
+
+async def async_setup(hass, config):
+    hass.http.register_view(SkillView(hass))
+    return True
+
+
+async def async_setup_entry(hass, entry):
+    cfg = {**entry.data, **entry.options}
+    session = async_get_clientsession(hass)
+
+    async def post(body):
+        async with session.post("http://%s/api/agent" % cfg["panel"], json={**body, "pin": cfg["pin"]},
+                                timeout=aiohttp.ClientTimeout(total=10)) as r:
+            return r.status, await r.json(content_type=None)
+
+    async def speak(text, station, more):
+        kind = "dialog:%s:oracle" % cfg["skill"] if more else "text"
+        await hass.services.async_call("media_player", "play_media", {
+            "entity_id": station, "media_content_id": text, "media_content_type": kind}, blocking=True)
+
+    def read():
+        try:
+            with open(hass.config.path(STATIONS), encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+
+    def talking():
+        """Колонка, с которой сейчас говорят: у неё Алиса не в покое."""
+        reg = er.async_get(hass)
+        live = []
+        for s in hass.states.async_all("media_player"):
+            e = reg.async_get(s.entity_id)
+            if e and e.platform == "yandex_station" and s.attributes.get("alice_state") not in (None, "IDLE", "unavailable"):
+                live.append((s.last_updated, s.entity_id))
+        return max(live)[1] if live else cfg["station"]
+
+    def station_for(app_id):
+        s = stations.get(app_id)
+        state = hass.states.get(s) if s else None
+        return s if state and state.attributes.get("alice_state") else cfg["station"]
+
+    stations = await hass.async_add_executor_job(read)
+    oracle = Oracle(post, speak, _LOGGER.warning)
+    hass.data[DOMAIN] = {"cfg": cfg, "oracle": oracle, "station_for": station_for}
+
+    async def ask(call):
+        station = call.data.get("station") or talking()
+        text, more = await oracle.heard(call.data["text"], station)
+        await speak(text, station, more)
+
+    async def listen(call):
+        await speak(HELLO, call.data.get("station") or talking(), True)
+
+    hass.services.async_register(DOMAIN, "ask", ask, vol.Schema({vol.Required("text"): cv.string, vol.Optional("station"): cv.entity_id}))
+    hass.services.async_register(DOMAIN, "listen", listen, vol.Schema({vol.Optional("station"): cv.entity_id}))
+    entry.async_on_unload(entry.add_update_listener(_changed))
+    return True
+
+
+async def _changed(hass, entry):
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_unload_entry(hass, entry):
+    d = hass.data.pop(DOMAIN, None)
+    if d:
+        d["oracle"].stop()
+    hass.services.async_remove(DOMAIN, "ask")
+    hass.services.async_remove(DOMAIN, "listen")
+    return True
+
+
+class SkillView(HomeAssistantView):
+    """Сюда Яндекс присылает речь. Чужой навык и чужой аккаунт получают только приветствие."""
+    url = URL
+    extra_urls = [URL + "/api/yandex_dialogs"]    # такой адрес даёт навыку создание через yandex_dialogs
+    name = "api:panel_oracle"
+    requires_auth = False
+
+    def __init__(self, hass):
+        self.hass = hass
+
+    async def post(self, request):
+        try:
+            if (request.content_length or 0) > 65536:
+                return _reply(self, HELLO)
+            ev = await request.json()
+            req, ses = ev["request"], ev["session"]
+            command = (req.get("command") or "").strip()
+            user = (ses.get("user") or {}).get("user_id")
+            app = (ses.get("application") or {}).get("application_id")
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return _reply(self, HELLO)
+        if command == "ping":
+            return _reply(self, "pong")
+        d = self.hass.data.get(DOMAIN)
+        if not d or not user or user != d["cfg"].get("user_id") or ses.get("skill_id") != d["cfg"].get("skill_id"):
+            return _reply(self, HELLO)
+
+        # Колонка сама открыла разговор: отдать заготовленную фразу и слушать дальше.
+        if (req.get("original_utterance") or "").upper().startswith("СКАЖИ НАВЫКУ"):
+            key = ((req.get("nlu") or {}).get("tokens") or [""])[-1]
+            ready = getattr(self.hass.data.get("yandex_dialogs"), "dialogs", {}).pop(key, None)
+            return _reply(self, ready["tts"] if ready else HELLO, True)
+        if not command:
+            return _reply(self, HELLO, True)
+        if command in ("хватит", "стоп", "отмена", "выйти", "закончить", "ничего"):
+            return _reply(self, "Хорошо.")
+        text, more = await d["oracle"].heard(command, d["station_for"](app))
+        return _reply(self, text, more)

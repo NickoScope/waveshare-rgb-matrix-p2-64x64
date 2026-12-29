@@ -1,0 +1,16 @@
+ask:
+  fields:
+    text:
+      required: true
+      selector:
+        text:
+    station:
+      selector:
+        entity:
+          domain: media_player
+listen:
+  fields:
+    station:
+      selector:
+        entity:
+          domain: media_player

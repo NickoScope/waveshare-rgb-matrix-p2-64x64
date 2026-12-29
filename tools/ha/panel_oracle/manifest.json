@@ -1,0 +1,13 @@
+{
+  "domain": "panel_oracle",
+  "name": "Оракул панели",
+  "after_dependencies": ["yandex_station", "yandex_dialogs", "cloud"],
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/NickoScope/waveshare-rgb-matrix-p2-64x64",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
