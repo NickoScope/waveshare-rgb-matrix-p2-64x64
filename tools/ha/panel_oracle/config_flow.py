@@ -39,7 +39,7 @@ class PanelOracleFlow(ConfigFlow, domain=DOMAIN):
                         "skill": user_input["skill"].strip(), "user_id": r["user_id"], "skill_id": r["url"].rstrip("/").rsplit("/", 1)[-1]})
         form = vol.Schema({
             vol.Required("pin"): PASSWORD,
-            vol.Required("skill", default="Домашний Оракул"): str,
+            vol.Required("skill", default="Оракул Панели"): str,
             vol.Required("panel", default="192.168.4.107"): str,
             vol.Required("station"): selector.EntitySelector(selector.EntitySelectorConfig(domain="media_player", integration="yandex_station")),
             vol.Required("account", default=next(iter(accounts))): vol.In(accounts),
