@@ -13,7 +13,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import aiohttp
 
-from . import bridge, phrases, screens, voice, voices, watch
+from . import bridge, phrases, screens, songs, voice, voices, watch
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "panel_oracle"
@@ -42,7 +42,7 @@ async def async_setup(hass, config):
 
 async def async_setup_entry(hass, entry):
     # Правка этих файлов подхватывается перезагрузкой интеграции, без перезапуска Home Assistant.
-    for m in (screens, bridge, phrases, voice, voices, watch):
+    for m in (screens, bridge, phrases, songs, voice, voices, watch):
         await hass.async_add_executor_job(importlib.reload, m)
     cfg = {**entry.data, **entry.options}
     session = async_get_clientsession(hass)
@@ -158,6 +158,8 @@ async def async_setup_entry(hass, entry):
         title, lambda: hass.async_add_executor_job(files), lambda t: hass.async_add_executor_job(keep, t),
         lambda: hass.services.async_call("yandex_station_intents", "reload", {}, blocking=True), _LOGGER.warning)
     entry.async_create_background_task(hass, auto.run(), "panel_oracle phrases")
+    if "mqtt" in hass.config.components:      # слова песен и обложки для экрана MEDIA
+        entry.async_create_background_task(hass, songs.start(hass, entry, session, _LOGGER.warning), "panel_oracle songs")
     if cfg.get("aloud", True):
         v = voices.Voices(lambda b: post(b, "speakers"), speakers, say_at, cfg["station"], {"port": hass.http.server_port, "path": SPEECH, "key": key}, _LOGGER.warning)
         entry.async_create_background_task(hass, v.run(), "panel_oracle speakers")

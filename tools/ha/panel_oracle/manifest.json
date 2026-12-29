@@ -1,7 +1,7 @@
 {
   "domain": "panel_oracle",
   "name": "Агент панели",
-  "after_dependencies": ["yandex_station", "yandex_dialogs", "cloud"],
+  "after_dependencies": ["yandex_station", "yandex_dialogs", "cloud", "mqtt"],
   "codeowners": [],
   "config_flow": true,
   "dependencies": ["http"],
@@ -9,5 +9,5 @@
   "iot_class": "local_polling",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
