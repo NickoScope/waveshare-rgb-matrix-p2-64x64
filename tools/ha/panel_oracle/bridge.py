@@ -57,8 +57,9 @@ def asks(text):
 
 
 class Oracle:
-    def __init__(self, post, speak, log=lambda *_: None, sleep=asyncio.sleep):
+    def __init__(self, post, speak, log=lambda *_: None, sleep=asyncio.sleep, at_once=None):
         self.post, self.speak, self.log, self.sleep = post, speak, log, sleep
+        self.at_once = at_once
         self.jobs = set()
 
     async def _call(self, body, tries=1):
@@ -89,6 +90,14 @@ class Oracle:
 
     async def heard(self, question, station):
         """Что сказать сразу: (текст, держать ли микрофон). Долгий ответ придёт на колонку сам."""
+        if self.at_once:
+            try:
+                said = await self.at_once(question)
+            except Exception as e:  # noqa: BLE001  Home Assistant отказал: Оракулу такую просьбу не передаём, она стала бы платной
+                self.log("screen: %s" % type(e).__name__)
+                return "Не получилось переключить экран.", False
+            if said:
+                return said, False
         job = asyncio.ensure_future(self.answer(question))
         done, _ = await asyncio.wait({job}, timeout=FAST_S)
         if done:

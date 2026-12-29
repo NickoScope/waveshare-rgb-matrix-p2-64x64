@@ -1,4 +1,6 @@
 """Оракул панели: личный навык Алисы, который передаёт задания агенту панели."""
+import asyncio
+import importlib
 import json
 import logging
 
@@ -9,12 +11,13 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import aiohttp
 
-from .bridge import Oracle
+from . import bridge, screens
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "panel_oracle"
 URL = "/api/panel_oracle"
 HELLO = "Слушаю."
+CHOOSE = "select.matrix_monitor_choose"          # список экранов держит монитор панели
 STATIONS = "panel_oracle_stations.json"      # {application_id: media_player}, только на сервере
 
 
@@ -35,6 +38,9 @@ async def async_setup(hass, config):
 
 
 async def async_setup_entry(hass, entry):
+    # Правка этих двух файлов подхватывается перезагрузкой интеграции, без перезапуска Home Assistant.
+    for m in (bridge, screens):
+        await hass.async_add_executor_job(importlib.reload, m)
     cfg = {**entry.data, **entry.options}
     session = async_get_clientsession(hass)
 
@@ -70,8 +76,27 @@ async def async_setup_entry(hass, entry):
         state = hass.states.get(s) if s else None
         return s if state and state.attributes.get("alice_state") else cfg["station"]
 
+    async def at_once(text):
+        """Экран открывает сама панель: сразу и без Claude. None: это просьба к Оракулу."""
+        now = hass.states.get(CHOOSE)
+        hit = screens.find(text, now.attributes.get("options") or []) if now else None
+        if not hit:
+            return None
+        kind, what, name = hit
+        if now.state == "unavailable":
+            return "Панель не отвечает."
+        if kind == "button":
+            await hass.services.async_call("button", "press", {"entity_id": "button.matrix_monitor_" + what}, blocking=True)
+            return "Готово."
+        await hass.services.async_call("select", "select_option", {"entity_id": CHOOSE, "option": what}, blocking=True)
+        for _ in range(12):
+            if hass.states.get(CHOOSE).state == what:
+                return "Включила: %s." % name
+            await asyncio.sleep(0.2)
+        return "Команду отправила, но панель пока не переключилась."
+
     stations = await hass.async_add_executor_job(read)
-    oracle = Oracle(post, speak, _LOGGER.warning)
+    oracle = bridge.Oracle(post, speak, _LOGGER.warning, at_once=at_once)
     def remember(user):
         hass.config_entries.async_update_entry(entry, data={**entry.data, "user_id": user})
 
