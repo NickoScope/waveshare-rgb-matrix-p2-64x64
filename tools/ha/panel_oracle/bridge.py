@@ -29,6 +29,19 @@ class PanelError(Exception):
     """Понятная человеку причина, её и произнесёт колонка."""
 
 
+def ticket(text):
+    """Колонка сама открыла разговор: вместо речи приходит служебный номер. Оракулу его отдавать нельзя, это платный вопрос ни о чём."""
+    return bool(re.fullmatch(r"(?:скажи навыку\b.*?)?[\d\s]{6,}", (text or "").strip().lower()))
+
+
+CALL = re.compile(r"^(?:алиса\s+)?(?:(?:попроси|спроси|скажи|узнай|передай|запусти навык)\s+)?(?:у\s+)?(?:оракул[ауе]?|агент[ау]?)(?:\s+панели)?(?:\s+|$)", re.I)
+
+
+def plain(text):
+    """Разговор ещё открыт, а хозяин снова зовёт по имени: «спроси Оракула, какая погода». Остаётся сама просьба, может быть пустая."""
+    return CALL.sub("", re.sub(r"[\s,]+", " ", text or "").strip(), count=1).strip()
+
+
 def speech(text):
     """Ответ агента для голоса: без разметки, ссылок и значков, не длиннее SPOKEN."""
     t = (text or "").strip()
@@ -61,6 +74,7 @@ class Oracle:
         self.post, self.speak, self.log, self.sleep = post, speak, log, sleep
         self.at_once = at_once
         self.jobs = set()
+        self.opening = None      # чем начать разговор, который колонка открывает по нашей просьбе
 
     async def _call(self, body, tries=1):
         for n in range(tries):
@@ -90,6 +104,12 @@ class Oracle:
 
     async def heard(self, question, station):
         """Что сказать сразу: (текст, держать ли микрофон). Долгий ответ придёт на колонку сам."""
+        if ticket(question):
+            say, self.opening = self.opening or "Слушаю.", None
+            return say, True
+        question = plain(question)
+        if not question:
+            return "Слушаю.", True
         if self.at_once:
             try:
                 said = await self.at_once(question)
@@ -117,6 +137,7 @@ class Oracle:
             say, more = speech(text), asks(text)
         except PanelError as e:
             say, more = str(e), False
+        self.opening = say if more else None
         await self.speak(say, station, more)
 
     def stop(self):

@@ -165,14 +165,10 @@ class SkillView(HomeAssistantView):
         if user != owner:
             return _reply(self, HELLO)
 
-        # Колонка сама открыла разговор: отдать заготовленную фразу и слушать дальше.
-        if (req.get("original_utterance") or "").upper().startswith("СКАЖИ НАВЫКУ"):
-            key = ((req.get("nlu") or {}).get("tokens") or [""])[-1]
-            ready = getattr(self.hass.data.get("yandex_dialogs"), "dialogs", {}).pop(key, None)
-            return _reply(self, ready["tts"] if ready else HELLO, True)
         if not command:
             return _reply(self, HELLO, True)
         if command in ("хватит", "стоп", "отмена", "выйти", "закончить", "ничего"):
             return _reply(self, "Хорошо.")
+        # Служебный номер вместо речи разбирает bridge.ticket.
         text, more = await d["oracle"].heard(command, d["station_for"](app))
         return _reply(self, text, more)
