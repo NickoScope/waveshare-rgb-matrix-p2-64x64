@@ -55,6 +55,11 @@ class Voices:
         if code != 200 or not d.get("success"):
             raise OSError(code)
         self.chosen, self.me = d.get("chosen", []), d.get("self")
+        if not self.chosen:
+            # Хозяин ещё ничего не подключал: говорит колонка из настройки, иначе напоминания пропали бы молча.
+            _, all_ = await self.post({"op": "list"})
+            if not any(x.get("on") or (x.get("joined") and x.get("id") != "panel") for x in all_.get("speakers", [])):
+                self.chosen = None
         pair = d.get("pair")
         if pair:
             await self.say("Код подключения: %s. Повторяю: %s." % (digits(pair["code"]), digits(pair["code"])), pair["id"], False)
