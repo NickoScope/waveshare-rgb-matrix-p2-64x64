@@ -46,21 +46,31 @@ def whom(name):
     return " ".join(w)
 
 
-def called(page, titles):
+def names(page, titles):
+    """Как можно назвать экран, лучшее первым. Имя занято другим экраном: следующее, а там и номер."""
     ours = screens.NAMES.get(page, "").split("|")[0]         # к этим именам хозяин уже привык
-    return clean(ours) or clean(titles.get(page)) or clean(russian(page))
+    out = [x for x in dict.fromkeys(map(clean, (ours, titles.get(page), russian(page)))) if x]
+    return out + ["%s %s" % (x, n) for n in ("два", "три", "четыре", "пять") for x in out[:1]]
+
+
+def alike(a, b):
+    a, b = a.split(), b.split()
+    return len(a) == len(b) and all(screens.same(x, y) for x, y in zip(a, b))
 
 
 def plan(options, titles, covered, taken):
     """{страница: (имя, [фразы])} для экранов, у которых своих фраз ещё нет."""
-    taken, out = {x.lower() for x in taken}, {}
-    for page in sorted(options):
+    taken, out, used = {x.lower() for x in taken}, {}, []
+    for page in sorted(options, key=lambda p: (p not in screens.NAMES, p)):
         if page in covered or page in screens.NEVER or not page.strip():
             continue
-        name = called(page, titles)
-        said = [x for x in dict.fromkeys(["Панель " + name, "Агент включи " + whom(name), "Агент покажи " + whom(name), "Агент " + name]) if x.lower() not in taken]
-        if not name or not said:
+        name = next((x for x in names(page, titles) if not any(alike(x, y) for y in used)), None)
+        if not name:
             continue
+        said = [x for x in dict.fromkeys(["Панель " + name, "Агент включи " + whom(name), "Агент покажи " + whom(name), "Агент " + name]) if x.lower() not in taken]
+        if not said:
+            continue
+        used.append(name)
         taken |= {x.lower() for x in said}
         out[page] = (name, said[:MOST])
     return out
