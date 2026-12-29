@@ -8,8 +8,8 @@ VERBS = set("включи включить покажи показать отк�
 SCREEN = {"экран", "экрана", "экране", "страницу", "страница", "страницы", "заставку", "заставка"}
 FILL = {"на", "мне", "нам", "пожалуйста", "панель", "панели", "с", "со", "к", "про", "ка", "снова", "опять", "теперь", "сейчас"}
 NAMES = {
-    "CLOCK": "часы|главный|домой|обычные часы", "AQUARIUM": "аквариум", "AUTUMN": "осень|осенний", "AVIARADAR": "авиарадар|авиа радар|радар самолетов|самолеты",
-    "CALENDAR": "календарь", "CANNES": "канны|каннский", "CHASY MARTA": "часы марта|часы марты|марта", "DAYVIEW": "день|мой день", "FAMILY PORTRAIT": "семейный портрет|портрет семьи",
+    "CLOCK": "часы|обычные часы|главный|домой", "AQUARIUM": "аквариум", "AUTUMN": "осень|осенний", "AVIARADAR": "авиарадар|авиа радар|радар самолетов|самолеты",
+    "CALENDAR": "календарь", "CANNES": "канны|каннский", "CHASY MARTA": "марта|часы марта|часы марты", "DAYVIEW": "экран дня|день|мой день", "FAMILY PORTRAIT": "семейный портрет|портрет семьи",
     "FLIP DOT CLOCK": "флип дот|блинкерные часы", "FLIP WALL CLOCK": "перекидные часы|настенные часы", "FOOTBALL CLOCK": "футбол|футбольные часы", "GOLF CLOCK": "гольф|часы гольф",
     "GOLF OLD COURSE": "олд корс|гольф олд корс", "GOLF PESTOVO": "пестово|гольф пестово", "KINETIC DIGITS LED": "кинетические часы|кинетические цифры",
     "LADY RED HAT": "дама в красной шляпе|красная шляпа", "LADY WITH DOG": "дама с собачкой|дама собачкой", "LAS VEGAS": "лас вегас|вегас", "LASER CLOCK": "лазерные часы|лазер",
@@ -17,8 +17,9 @@ NAMES = {
     "OCEANARIUM": "океанариум", "RADAR": "радар", "RADIO": "радио", "ROOM LIVE": "комната", "ROOM RADAR": "радар комнаты", "SENSE PHOTOS": "снимки|фотографии", "SHOWREEL": "шоурил|показ",
     "SNAKE CLOCK": "змейка|часы змейка", "SNOOKER CLOCK": "снукер|часы снукер", "TETRIS CLOCK": "тетрис|часы тетрис", "WORLD CLOCK": "мировые часы|мировое время",
     "FLIGHTS": "рейсы|табло|табло рейсов|аэропорт", "TRAINS": "поезда|электрички", "MARKETS": "биржа|рынки|рынок", "TICKER": "бегущая строка|котировки", "PORTFOLIO": "портфель",
-    "HOLDINGS": "акции|мои акции", "YACHTS": "яхты|корабли|суда", "MEDIA": "музыка|плеер", "AGENT": "агент|оракул", "PHOTO": "фото|фотография", "VISUALIZER": "визуализатор|спектр",
+    "HOLDINGS": "акции|мои акции", "YACHTS": "яхты|корабли|суда", "MEDIA": "музыка|плеер", "AGENT": "страница агента|агент", "PHOTO": "фото|фотография", "VISUALIZER": "визуализатор|спектр",
 }
+EXTRA = {}                           # имена новых экранов, их находит phrases.py
 NEVER = {"CAMERA"}                   # камера только по прямому слову хозяина на самой панели
 BUTTONS = {"next": "следующий|дальше|следующая", "prev": "предыдущий|назад|предыдущая|прошлый"}
 LAT = dict(zip("абвгдежзийклмнопрстуфхцчшщъыьэюя",
@@ -55,11 +56,11 @@ def find(text, options):
         if screen and len(rest) == 1 and any(same(rest[0], n) for n in names.split("|")):
             return "button", button, names.split("|")[0]
     exact, close = [], []
-    for page, names in NAMES.items():
+    for page, names in [*NAMES.items(), *EXTRA.items()]:
         if page not in options or page in NEVER:
             continue
         for name in names.split("|"):
-            n = [x for x in words(name) if x not in FILL]
+            n = [x for x in words(name) if x not in FILL and x not in SCREEN]
             if n == rest:
                 exact.append((page, name))
             elif len(n) == len(rest) and all(same(x, y) for x, y in zip(rest, n)):

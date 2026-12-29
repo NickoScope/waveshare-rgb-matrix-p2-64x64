@@ -1,10 +1,6 @@
 """Пакет Home Assistant: фразы Алисы для LED-панели. Пишет tools/ha/packages/matrix_panel.yaml."""
 import os
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'packages', '')
-SCREENS = [('аквариум', 'AQUARIUM'), ('осень', 'AUTUMN'), ('авиарадар', 'AVIARADAR'), ('календарь', 'CALENDAR'), ('Канны', 'CANNES'), ('футбол', 'FOOTBALL CLOCK'), ('гольф', 'GOLF CLOCK'),
-           ('Лас Вегас', 'LAS VEGAS'), ('лазерные часы', 'LASER CLOCK'), ('майнкрафт', 'MINECRAFT'), ('океанариум', 'OCEANARIUM'), ('океан', 'LIVING OCEAN'), ('радио', 'RADIO'),
-           ('радар комнаты', 'ROOM RADAR'), ('снукер', 'SNOOKER CLOCK'), ('змейка', 'SNAKE CLOCK'), ('тетрис', 'TETRIS CLOCK'), ('мировые часы', 'WORLD CLOCK'), ('рейсы', 'FLIGHTS'),
-           ('поезда', 'TRAINS'), ('биржа', 'MARKETS'), ('портфель', 'PORTFOLIO'), ('яхты', 'YACHTS'), ('музыка', 'MEDIA'), ('страница агента', 'AGENT'), ('визуализатор', 'VISUALIZER'), ('Марта', 'CHASY MARTA')]
 M = 'matrix_monitor_'
 press = lambda k: ('button.press', 'button.' + M + k, None)
 o = ['# Голосовое управление LED-панелью NickoScope-Matrix через Алису. Составлен tools/ha (репозиторий документов), 2026-12-29.',
@@ -30,18 +26,7 @@ def phrase(name, *does, say=None, extra=()):
         o.extend('          %s: "%s"' % kv for kv in data.items())
 
 
-# В один шаг: «Алиса, агент, включи аквариум». Яндекс даёт четыре фразы на сценарий.
-SAY = {'осень': 'осень', 'биржа': 'биржу', 'змейка': 'змейку', 'музыка': 'музыку', 'страница агента': None, 'Марта': None}
-
-
-def agent(ru):
-    ru = SAY.get(ru, ru)
-    return ['Агент включи ' + ru, 'Агент покажи ' + ru, 'Агент ' + ru] if ru else []
-
-
-SCREENS.append(('новый год', 'NEWYEAR CANNES'))
-for ru, page in SCREENS:
-    phrase('Панель ' + ru, ('select.select_option', 'select.' + M + 'choose', {'option': page}), extra=agent(ru))
+# Фразы экранов («Алиса, агент, включи аквариум») составляет сам мост: panel_oracle/phrases.py. Здесь то, что от экранов не зависит.
 phrase('Панель часы', press('home'), extra=['Агент включи часы', 'Агент верни часы', 'Агент часы'])
 phrase('Панель дальше', press('next'), extra=['Панель следующий экран', 'Агент дальше', 'Агент следующий экран'])
 phrase('Панель назад', press('prev'), extra=['Панель предыдущий экран', 'Агент назад', 'Агент предыдущий экран'])

@@ -2,6 +2,7 @@
 import importlib
 import json
 import logging
+import re
 import secrets
 
 import voluptuous as vol
@@ -12,7 +13,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import aiohttp
 
-from . import bridge, screens, voice, voices, watch
+from . import bridge, phrases, screens, voice, voices, watch
 
 _LOGGER = logging.getLogger(__name__)
 DOMAIN = "panel_oracle"
@@ -41,7 +42,7 @@ async def async_setup(hass, config):
 
 async def async_setup_entry(hass, entry):
     # Правка этих файлов подхватывается перезагрузкой интеграции, без перезапуска Home Assistant.
-    for m in (bridge, screens, voice, voices, watch):
+    for m in (screens, bridge, phrases, voice, voices, watch):
         await hass.async_add_executor_job(importlib.reload, m)
     cfg = {**entry.data, **entry.options}
     session = async_get_clientsession(hass)
@@ -92,6 +93,39 @@ async def async_setup_entry(hass, entry):
             oracle.opening = text
         await speak(text, place, mic)
 
+    async def title(page):
+        """Русское имя из начала файла экрана; встроенный экран файла не имеет."""
+        for name in (page.replace(" ", "_"), page.replace(" ", "_").lower()):
+            async with session.get("http://%s/api/lua/source" % cfg["panel"], params={"name": name}, timeout=aiohttp.ClientTimeout(total=10)) as r:
+                if r.status == 503:
+                    raise OSError("busy")
+                if r.status == 200:
+                    m = re.search(r"^-- @name\.ru (.+)$", (await r.content.read(1500)).decode("utf-8", "replace"), re.M)
+                    return m[1].strip() if m else None
+        return None
+
+    def files():
+        out = []
+        for name in ("configuration.yaml", "packages/matrix_panel.yaml"):
+            try:
+                with open(hass.config.path(name), encoding="utf-8") as f:
+                    out.append(f.read())
+            except OSError:
+                pass
+        return out
+
+    def keep(text):
+        path = hass.config.path("packages/matrix_panel_auto.yaml")
+        try:
+            with open(path, encoding="utf-8") as f:
+                if f.read() == text:
+                    return False
+        except OSError:
+            pass
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        return True
+
     def station_for(app_id):
         s = stations.get(app_id)
         state = hass.states.get(s) if s else None
@@ -119,6 +153,11 @@ async def async_setup_entry(hass, entry):
     hass.services.async_register(DOMAIN, "ask", ask, vol.Schema({vol.Required("text"): cv.string, vol.Optional("station"): cv.entity_id}))
     hass.services.async_register(DOMAIN, "listen", listen, vol.Schema({vol.Optional("station"): cv.entity_id}))
     entry.async_on_unload(entry.add_update_listener(_changed))
+    auto = phrases.Phrases(
+        lambda: ((hass.states.get(screens.CHOOSE) or type("No", (), {"attributes": {}})).attributes.get("options")),
+        title, lambda: hass.async_add_executor_job(files), lambda t: hass.async_add_executor_job(keep, t),
+        lambda: hass.services.async_call("yandex_station_intents", "reload", {}, blocking=True), _LOGGER.warning)
+    entry.async_create_background_task(hass, auto.run(), "panel_oracle phrases")
     if cfg.get("aloud", True):
         v = voices.Voices(lambda b: post(b, "speakers"), speakers, say_at, cfg["station"], {"port": hass.http.server_port, "path": SPEECH, "key": key}, _LOGGER.warning)
         entry.async_create_background_task(hass, v.run(), "panel_oracle speakers")
