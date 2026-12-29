@@ -179,12 +179,22 @@ class Panel:
             if not n["on"]:
                 return True, "выключены хозяином"
             if not (a <= m < b if a < b else m >= a or m < b):
+                self.no_night = None
                 return True, "сейчас день, включатся в " + n["from"]
             if n["now"]:
+                self.no_night = None
                 return True, "на экране до " + n["to"]
             idle = ((self.js("/api/knob").get("stats") or {}).get("agoMs") or 0) / 60000
             page = (self.js("/api/panel").get("now") or {}).get("name")
-            return idle < 6, "панелью пользуются" if idle < 6 else "НЕТ на экране, там %s, ручку не трогали %d мин" % (page, idle)
+            if idle < 6:
+                self.no_night = None
+                return True, "панелью пользуются"
+            # Будильник держит свою страницу поверх ночных часов 10 минут: это не поломка.
+            self.no_night = getattr(self, "no_night", None) or time.time()
+            gone = (time.time() - self.no_night) / 60
+            if gone < 13:
+                return True, "уступили будильнику или сообщению, %d мин" % gone
+            return False, "НЕТ на экране %d мин, там %s, ручку не трогали %d мин" % (gone, page, idle)
 
         def screen():
             s = self.js("/api/status")

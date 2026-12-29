@@ -16,7 +16,7 @@ CHECKS = """{% set c = state_attr('sensor.matrix_monitor_status', 'checks') or [
 | | Проверка | Что говорит |
 |:-:|:--|:--|
 {% for x in c %}| {{ '🟢' if x.ok and not x.wait else '🟡' if x.wait else '🔴' }} | {{ x.name }} | {{ x.text | replace('|', '/') }}{% if not x.ok %}, с {{ x.since | timestamp_custom('%H:%M') }}{% endif %} |
-{% endfor %}{% if not c %}| ⚪ | Проверок ещё не было | нажмите «Проверить сейчас» |
+{% endfor %}{% if not c %}| ⚪ | Проверок ещё не было | нажмите «Проверить» |
 {% endif %}"""
 
 EVENTS = """{% set e = state_attr('sensor.matrix_monitor_event', 'events') or [] %}{% for x in e[:15] %}{{ '🔴' if x.bad else '⚪' }} **{{ x.t | timestamp_custom('%d.%m %H:%M') }}** {{ x.text }}
@@ -52,10 +52,10 @@ CONFIG = {"views": [
             slider("number." + M + "brightness", "Яркость"),
             slider("number." + M + "volume", "Громкость"),
             tile("switch." + M + "carousel", "Карусель", tap_action={"action": "toggle"}),
-            tile("button." + M + "quiet", "Выключить звук", tap_action={"action": "toggle"}),
+            tile("button." + M + "quiet", "Тишина", hide_state=True, tap_action={"action": "toggle"}),
             heading("Состояние", "mdi:heart-pulse"),
             tile("sensor." + M + "status", "Надзор", grid_options={"columns": "full"}, tap_action={"action": "navigate", "navigation_path": "/%s/watch" % PATH}),
-            tile("sensor." + M + "uptime", "Без перезапуска"),
+            tile("sensor." + M + "uptime", "Работает"),
             tile("sensor." + M + "firmware", "Прошивка"),
         ]},
     ]},
@@ -63,17 +63,17 @@ CONFIG = {"views": [
         {"type": "grid", "cards": [
             heading("Как следить", "mdi:timer-cog-outline"),
             slider("number." + M + "interval", "Проверять каждые"),
-            tile("button." + M + "now", "Проверить сейчас", tap_action={"action": "toggle"}),
+            tile("button." + M + "now", "Проверить", hide_state=True, tap_action={"action": "toggle"}),
             tile("sensor." + M + "checked", "Проверено"),
             tile("switch." + M + "on", "Мониторинг", tap_action={"action": "toggle"}),
             tile("switch." + M + "notify", "Уведомления", tap_action={"action": "toggle"}),
             heading("Сейчас", "mdi:heart-pulse"),
             tile("binary_sensor." + M + "online", "Связь"),
-            tile("sensor." + M + "troubles", "Неисправностей"),
+            tile("sensor." + M + "troubles", "Поломок"),
             tile("sensor." + M + "rssi", "Сигнал Wi-Fi"),
             tile("sensor." + M + "memory", "Память"),
             tile("sensor." + M + "answer", "Ответ за"),
-            tile("sensor." + M + "uptime", "Без перезапуска"),
+            tile("sensor." + M + "uptime", "Работает"),
         ]},
         {"type": "grid", "cards": [heading("Проверка всего", "mdi:clipboard-check-outline"), {"type": "markdown", "content": CHECKS, "grid_options": {"columns": "full"}}]},
         {"type": "grid", "cards": [heading("События", "mdi:history"), {"type": "markdown", "content": EVENTS, "grid_options": {"columns": "full"}},
