@@ -21,7 +21,9 @@ def phrase(name, *does, say=None, extra=()):
         o.append('      say_phrase: >-\n        ' + say)
     assert len(does) == 1, name
     act, entity, data = does[0]
-    o.extend(['      action:', '        action: ' + act, '        target:', '          entity_id: ' + entity])
+    o.extend(['      action:', '        action: ' + act])
+    if entity:
+        o.extend(['        target:', '          entity_id: ' + entity])
     if data:
         o.append('        data:')
         o.extend('          %s: "%s"' % kv for kv in data.items())
@@ -43,6 +45,8 @@ phrase('Панель тишина', press('quiet'), extra=['Панель вык�
 phrase('Проверь панель', press('now'), extra=['Как там панель', 'Панель состояние'],
        say="{% if is_state('binary_sensor.matrix_monitor_online', 'off') %}Панель не отвечает.{% elif is_state('binary_sensor.matrix_monitor_problem', 'on') %}"
            "На панели неисправность: {{ states('sensor.matrix_monitor_status') }}.{% else %}С панелью всё в порядке, работает {{ states('sensor.matrix_monitor_uptime') | float(0) | round }} часов без перезапуска.{% endif %}")
+# Свободная речь: колонка скажет «Слушаю» и откроет навык «Оракул Панели» (tools/ha/panel_oracle).
+phrase('Спроси Оракула', ('panel_oracle.listen', None, None), extra=['Попроси Оракула', 'Передай агенту'])
 os.makedirs(R, exist_ok=True)
 open(R + 'matrix_panel.yaml', 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 print(sum(1 for x in o if x.startswith('    ') and not x.startswith('     ')), 'фраз')

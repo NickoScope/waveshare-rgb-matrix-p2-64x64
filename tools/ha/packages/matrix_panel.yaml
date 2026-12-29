@@ -286,3 +286,9 @@ yandex_station_intents:
         action: button.press
         target:
           entity_id: button.matrix_monitor_now
+    Спроси Оракула:
+      extra_phrases:
+        - Попроси Оракула
+        - Передай агенту
+      action:
+        action: panel_oracle.listen
