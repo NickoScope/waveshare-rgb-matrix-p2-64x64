@@ -2,6 +2,17 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 23:25: "Clock of clocks": rings round the dials, no dim hands
+
+- The owner: a dark grey ring round every dial, so that it is seen to be made of clocks with hands; and «это часы
+  сделанные из мехнаических часов, как ты можешь приглушить стрелки часов». Done: rings and quarter marks painted
+  once at load (slot 1), resting hands at full brightness. Firmware repository commits `4c53162` and `b3d8870`,
+  pushed.
+- `fx_parity.py` was run with the rings (identical, 11996 instructions a frame); the last change, brightness
+  only, was looked at in luasim and not run through parity again.
+- Uploaded to the real panel with `show=false`: it was after 23:00, the screen was not switched.
+- The public gallery holds the version WITHOUT rings and with dim hands (`e88c8e0`): updating needs his word.
+
 ## 2026-12-30, 22:50: "Clock of clocks" redrawn large
 
 - The owner, in the Apple TV session: «на панели все очень мелко, может периресоват на цифры написанные одной
