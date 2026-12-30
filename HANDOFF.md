@@ -2,6 +2,31 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 09:35: 2.41.2 on the panel; the music follows the choice of a player, the speakers of Alice included
+
+- **On the panel: 2.41.2** (the owner: «ставь 2.41.2»). Firmware `feat/claude-agent` pushed to `aadbd37`. The owner woke and
+  set the volume himself (19); the rule of the silent night is over for today, the memory note stays.
+- **The owner's finding:** he chose «Алиса красная» in PLAYER, the music stayed at the panel. Choosing a player only changed
+  whom the page showed. Now, in the bridge `matrix_media.py` (installed 09:27, backups in `/config/backup_matrix/`):
+  choosing a player carries what Music Assistant plays in the one left to the one chosen (`music_assistant.transfer_queue`),
+  both ways; play, pause, next, previous for a speaker with Music Assistant's music go to Music Assistant's queue; SOURCES and
+  the catalogue go to the chosen speaker. A retained `select` moves nothing; a chosen player that plays its own is only shown.
+- **Music Assistant's setting changed by me, at his word («войди через мсп»):** provider `hass_players` now holds the five
+  Yandex stations beside `media_player.nickoscope_watch_dlna`. Done through ha-mcp's ingress proxy (`ha_manage_app`, slug
+  `d5369777_music_assistant`, WebSocket `/ws`, `config/providers/save`); no password was typed. Music Assistant made players
+  named as the speakers (`media_player.iandeks_mandele_krasnaia`, `media_player.stantsiia_mini_3_pro` ...); the bridge finds
+  them by the name and does not show them as a second line. To undo: take the five entities out of that provider's list.
+- **Tried at the real panel and the red speaker (aloud, the owner awake):** speaker -> panel in 5 s, panel -> speaker in 4 s,
+  the other one falls silent within a second.
+- **2.41.2 in the firmware:** a paused track of Music Assistant outlives the sound task (decoder and buffer stay; "on" after
+  any time goes on from the same place - on the twin with a real SlimProto server, `LONG=400 slim_test.py`); a command right
+  after a choice is for the chosen player and the knob's volume goes by steps until that player's loudness is known; the Lua
+  snapshot moved to the outer memory (`ram_budget` was failing since 2.41.0, now ok).
+- **Not tried:** the very long pause with the real Music Assistant (its stream may be closed by the server meanwhile: then
+  the buffer's six seconds play and the track ends); the real model choosing music by mood; the knob's volume right after a
+  choice, by hand. `minFreeHeap` of the inner memory read 1912 B twenty seconds after the start, `allocFails` 0.
+- My twin is stopped. `caffeinate -dims` runs at the owner's word («включи кофеин маку»); it is his to stop.
+
 ## 2026-12-30, 03:45: 2.41.1 on the panel after a review and a mass run; the volume is still 0
 
 - **On the panel: 2.41.1** (03:43). An independent reading of everything since 124a7c6 found no race and no overflow, and
