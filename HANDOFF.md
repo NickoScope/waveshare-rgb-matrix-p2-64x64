@@ -2,6 +2,20 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 03:45: 2.41.1 on the panel after a review and a mass run; the volume is still 0
+
+- **On the panel: 2.41.1** (03:43). An independent reading of everything since 124a7c6 found no race and no overflow, and
+  three faults of logic. Fixed: a late answer about the song before was taken for the next one (its cover and words for the
+  whole track: `forget()` now drops the question's id); the journal counted a skip while what was just started was still
+  coming (45 s of grace in `tasteTick`). **Left for the owner, it needs sound:** after a pause longer than `kPauseMs`
+  (2 min) the audio task has gone, the server's `strm u` gets STMr and silence, and Music Assistant restarts the stream by
+  itself some 14 s later, as it did before 2.36.3 after any pause. Either tell the server the stream is gone, or keep longer.
+- **The mass run, on a twin with a stand-in broker:** 3500 random turns and clicks of the knob (they leave MEDIA and walk the
+  other pages too) and 4000 broken messages on media/state, players, favs, found, song and ha at once: no restart, no failed
+  allocation, 1400 refused by the parsers, the player sound afterwards. Scripts in the session's scratchpad only.
+- Also known and not fixed: for a second after a source moves the page to another player, a turn of the volume goes to the
+  old one and the app refuses it; an album started from the panel keeps the journal's entry while that player plays on.
+
 ## 2026-12-30, 03:25: 2.41.0 on the panel, the app updated; the owner sleeps and said to install and test by myself, silently
 
 - **On the panel: 2.41.0** (03:20), and `matrix_media.py` with find, play_uri and cid in AppDaemon (02:26). His word at
