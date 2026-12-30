@@ -2,6 +2,21 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 11:35: 2.43.0 on the panel - the agent makes a playlist and the page shows it
+
+- **On the panel: 2.43.0** (the owner: «ставь 2.43.0 и попроси агента собрать плейлист»). Firmware pushed to `1e7e7e3`;
+  two small commits after `7478357` (a hint to the agent, a missing English pair) are NOT in the installed image.
+- **The owner's wish:** «настрой и попроси агента, чтобы он создавал сам тематический плейлист в любом стиле», then
+  «высвечивает плейлист, оформляет визуально и играет». Done as `sound media`, `what: mix` (bridge command `mix`, installed
+  11:04) and the MEDIA look `list`; FUNCTIONS.md and AGENTS.md say how.
+- **Tried with the real agent** («собери плейлист в стиле босса-нова и включи его», $0.069): it sent five searches, the
+  page went to `list` and MEDIA opened, the red speaker played the first track. Seen: the speaker took about 25 s to leave
+  the old track, and the agent pressed "next" twice meanwhile (the hint is the fix, next build); the first track was
+  Olivia Dean, not bossa nova - Music Assistant's search puts such finds first for a general phrase.
+- **Not there:** the playlist is Music Assistant's queue, it is not written into its library (the HA integration has no
+  action for that; the bridge has no way into Music Assistant's own API). The page shows the first ten of the queue.
+- 2.43.0 carries 2.42.0's memory change: 26 KB free at rest after the start, no failed allocation.
+
 ## 2026-12-30, 10:45: 2.42.0 on the panel - the inner memory has room with music
 
 - **On the panel: 2.42.0** (the owner: «Да, займись!», then «веди работу, не спрашивая»). Firmware pushed to `97cee72`.
