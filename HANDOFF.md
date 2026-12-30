@@ -10,8 +10,8 @@ Rolling record of where the work stands. Newest first.
 - Here: ported the same way (seconds from `px.t()`), firmware repository commit `5322bd1`, pushed. `fx_parity.py`
   identical in all four cases, 15510 instructions a frame on average. Uploaded over the old one on the real panel:
   draw 21.9 ms on average, Lua heap peak 33 KB.
-- The public gallery still holds the FIRST version (17 x 6, commit `d9e97d2` on `main`): replacing it there needs
-  the owner's word. Not looked at by eye on the LEDs by me.
+- 22:58, the owner: «Замени в галерее». The gallery holds the new version now: commit `e88c8e0` on the firmware's
+  `main` (the first one, 17 x 6, is in history at `d9e97d2`). Not looked at by eye on the LEDs by me.
 
 ## 2026-12-30, 22:10: the panel by voice through "Jarvis" (YaJarvis)
 
