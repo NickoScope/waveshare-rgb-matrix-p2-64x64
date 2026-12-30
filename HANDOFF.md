@@ -2,6 +2,24 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 14:15: 2.44.0 on the panel - the playlists are kept and played again
+
+The owner asked whether a playlist the agent makes gets into its knowledge: it did not (only the searches went to the journal
+of taste). Now it does. Firmware `a81c67c` on `feat/claude-agent`, installed 14:02; the bridge `matrix_media.py` installed 13:58
+(backup `/config/backup_matrix/matrix_media.py.20261230-135852`).
+
+- Panel: `src/media/media_mixes.cpp`, `/media_mixes.bin`, the last eight: name, searches, first ten titles, when. `sound media`,
+  `what: mixes` lists them (`name: clear` forgets); `what: mix` with no `query` and `value` n or a part of `name` plays one again.
+  Web: `GET /api/media` has `mixes`, `POST {"again": n}`.
+- Bridge: keeps the last twelve whole, by track address, in `/addon_configs/a0d7b954_appdaemon/matrix_media_mixes.json`; `mix`
+  with `again: id` plays the same tracks; if it has lost them it searches anew and answers `fresh: true`.
+- Checked: bridge tests 23 OK; twin - make, list, again, restart, bridge without its memory; ram_budget ok (79,644 of 81,840);
+  panel - playlist made by web, queue moved on by two, the real agent asked to play that bossa nova playlist again: the same
+  queue from its first track, the bridge searched nothing, $0.077, internal minimum 15.8 KB, no alloc fails.
+- The 2.43.0 playlist of the morning was made before this and is not kept. The agent hint that a playlist starts by itself is in
+  this build.
+- Not done: a kept playlist is still a queue, not an entry of Music Assistant's library; the search still puts stray finds first.
+
 ## 2026-12-30, 11:35: 2.43.0 on the panel - the agent makes a playlist and the page shows it
 
 - **On the panel: 2.43.0** (the owner: «ставь 2.43.0 и попроси агента собрать плейлист»). Firmware pushed to `1e7e7e3`;
