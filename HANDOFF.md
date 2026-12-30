@@ -2,6 +2,21 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 22:10: the panel by voice through "Jarvis" (YaJarvis)
+
+- At 192.168.4.156 (mDNS `YaJarvis`, web page on port 8080, behind the owner's password) a Yandex Station Midi runs
+  YaJarvis 0.11.9, an assistant "Jarvis" over ChatGPT. The owner signed in himself and asked to connect it.
+- Done at his word: the official "Home Assistant" plugin installed in YaJarvis; he made the long-lived token
+  (named `Jarvis`, his own admin account) and pasted it himself. Jarvis sees 213 devices.
+- Jarvis's plugin takes lights, climate, switches, covers, media and scripts; no select, number or button. So the
+  panel's controls are wrapped in 11 Home Assistant scripts, made with ha-mcp: `script.panel_clock`, `panel_next`,
+  `panel_prev`, `panel_quiet`, `panel_brighter`, `panel_darker` (20 % steps), and the five screens shown longest
+  in the last two days: `panel_screen_yachts`, `_media`, `_radio`, `_visualizer`, `_lady_with_dog`. Aliases are
+  «Панель: ...». They press what `matrix_monitor` already has; no question to Claude is asked.
+- Checked: `panel_screen_yachts` opened YACHTS on the real panel, then the screen was put back; all 11 are in
+  Jarvis's list of scenarios. NOT checked: a phrase said aloud to the speaker. The panel's agent is not reachable
+  from Jarvis (its bridge is Alice's skill); a script for that was offered and declined for now.
+
 ## 2026-12-30, 21:35: "Clock of clocks" on the panel
 
 - The owner: «портируй часы из часов». The Apple TV app's kinetic clock (a wall of 17 x 6 small clocks whose hands
