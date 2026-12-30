@@ -230,8 +230,12 @@ async def start(hass, entry, session, log):
                                    timeout=aiohttp.ClientTimeout(total=12)) as r:
                 if r.status != 200:
                     return None
-                data = await r.content.read(4_000_001)
-                return data if len(data) <= 4_000_000 else None
+                data = bytearray()                          # read() отдаёт только то, что уже пришло: читаем до конца
+                async for chunk in r.content.iter_chunked(65536):
+                    data += chunk
+                    if len(data) > 4_000_000:
+                        return None
+                return bytes(data)
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
             return None
 
