@@ -2,6 +2,36 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, night: MEDIA becomes the music page (2.38.1 on the panel, 2.39.0 built, the Sense 0.13.3)
+
+- **On the panel: 2.38.1** (the owner: «Да, ставь 2.38.1», 30 December 01:27). **Built and not installed: 2.39.0**, the agent's
+  remote for MEDIA; ask before installing, by its number. Images: `LED-Matrix/agent-firmware-2026-12-25/firmware-2.39.0-*`.
+- **Why Music Assistant was silent (2.36.2).** MA 2.11.3 (auto-updated 28 December) starts every track held back and waits for
+  the player's STMl; the panel never sent it, and its audio task left after 4 s of silence. `Ma::readyLoop()` in
+  `src/sound/sound.cpp`; `tools/sound/slim_test.py` has the held-back start and the long pause (2.36.3: a paused stream is kept
+  two minutes instead of four seconds).
+- **MEDIA, `src/media`.** A click brings a row: previous, play, next, volume, SOURCES, VIZ, PIC, PLAYER, out.
+  - SOURCES: one list of the panel's own stations and Music Assistant's radio favourites. A station plays on the panel's radio
+    (`media_player.panel_radio`, a player that is never sent out, needs no broker), a favourite on the MA player chosen in
+    PLAYER, else on the panel's own MA player, found by its name. 2.38.0 sent it to whichever player Home Assistant followed,
+    another room's: 2.38.1.
+  - PIC: the looks `player cover record tape words` (`media_song.cpp`). The cover 46 x 46 and the timed words come from Home
+    Assistant: the panel asks on `media/ask`, `tools/ha/panel_oracle/songs.py` answers in parts on `media/song`. LRCLIB for
+    the words, the player's own picture or Apple's catalogue for the cover; only artist and title go out (the owner: «Да,
+    можно»). A radio's words run from the moment its title came: rough.
+  - VIZ: to the visualizers and back, as from RADIO.
+  - The AppDaemon app finds Music Assistant players and Alice speakers by itself (`auto: true`); the copy in the firmware
+    repo `tools/media/appdaemon` is what runs.
+- **The agent, 2.39.0:** `sound`, action `media`: what plays, the players and sources in words; `player`, `source`, `look`,
+  the five commands, `volume`. Tried on a twin with the stand-in model; `look` not through it (its script takes the word for
+  the camera), the same code answers `/api/media {"look":...}`.
+- **Home Assistant:** `panel_oracle` 0.2.0 with `songs.py` is installed (restart 30 December 01:11, the owner's word);
+  backups in `/config/backup_matrix/`. `matrix_media.py` with `auto` since 29 December 23:55.
+- **Riviera Radio** (Monaco) is the panel's eleventh station: `http://media-ssl.musicradio.com/RivieraRadioMP3`.
+- **Not done, not verified:** a Lua table for screens to read MEDIA's player, words and cover (`snd.song()` sees only the
+  panel's own sound); commands to real Alice speakers from MEDIA; the PLAYER pointer from the radio; lyrics drift on radio.
+  The power cuts of 29 December were the owner's experiments and one outage of the socket: nothing to fix.
+
 ## 2026-12-27, evening: Wi-Fi without memory, a second way out, the agent's exam (2.22.1 on the panel, the Sense 0.12.3)
 
 - **After the release, at the owner's word of 2026-12-27 («запиши себе это в задачу, сделаем потом»): a virtual Sense in the TWIN.** The room's sensor (BME688) with values one can set, and the LED strip lit in the window, so that lights and rules by temperature are tried without the panel; the knob on the Sense, as on the panel (the twin has it on the header only); an SD card for the board (its slot is empty now), so that the journal, music, the album and recordings work; with it a new version of the Mac app (the published 1.4.2 is of 1 October, with 2.7.14 inside). `tools/link/fake_sense.py` already speaks the Sense's side of the wire, without a picture.
