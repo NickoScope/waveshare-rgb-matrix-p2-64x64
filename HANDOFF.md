@@ -2,6 +2,19 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-31, 00:15: "Clock of clocks": running words, pictures, twelve figures
+
+- The owner: «прибумай больше анимации, РИСОВАТЬ ФИГУРЫ И и надвписи бегущей с роеокой». Commit `e88fdda` in the
+  firmware repository, pushed. At 15 s of even minutes words run across (letters written with the hands, table
+  `FONT`, phrases in `WORDS`); at 15 s of odd minutes one of eight pictures (`ART`); at 45 s one of twelve moving
+  figures.
+- Checked: `fx_parity.py` identical in all four cases, 11505 instructions a frame, heap peak 107 KB; frames of
+  the words, the pictures and the four new figures looked at in luasim. Uploaded to the real panel with
+  `show=false` (night); its frame time there with the new show is NOT measured.
+- Weak spots seen in the frames: «И» is two bars with short slants, «В» is the same as the digit 8, the heart
+  looks more like a cup; dials outside a letter or picture rest with a tick, which adds noise.
+- The public gallery still holds the version of 22:58 (`e88c8e0`).
+
 ## 2026-12-30, 23:25: "Clock of clocks": rings round the dials, no dim hands
 
 - The owner: a dark grey ring round every dial, so that it is seen to be made of clocks with hands; and «это часы
