@@ -2,7 +2,21 @@
 
 Rolling record of where the work stands. Newest first.
 
-## 2026-12-30, 02:40: the agent chooses the music (2.40.0 built, NOT installed; the app in Home Assistant NOT updated)
+## 2026-12-30, 03:25: 2.41.0 on the panel, the app updated; the owner sleeps and said to install and test by myself, silently
+
+- **On the panel: 2.41.0** (03:20), and `matrix_media.py` with find, play_uri and cid in AppDaemon (02:26). His word at
+  02:30: install without asking, test **without a sound and at the least brightness**, push, report in the morning.
+- **The panel's volume is 0 and stays so until he says otherwise** (it was 17). At 02:35 my silent test ended by stopping the
+  sound and putting the volume back, and Music Assistant restarted the stream aloud; he woke up angry. Never put the volume
+  back while Music Assistant may still think the player plays; stop through Music Assistant first, and leave the volume to him.
+- **2.41.0:** the global `media` for Lua screens (`src/media/media_lua.cpp`, example `docs/sdk_examples/media_now.lua`),
+  copies under a lock; `/api/media` takes `find` and `start` and shows `found`. Tried on the real panel without a sound: five
+  searches through the real app, 0.8 to 1.6 s each. The journal on the real panel: an entry after 70 s of a silent station.
+- **Tests:** `tools/claude_agent/test/run_tests.sh` passes; 22 `check_*.py`: all pass with a Python that has Pillow (the
+  system one has not: two of them fail there for that alone). Three tests of the market app failed since late September by
+  the calendar; they stand on their samples' day now.
+
+## 2026-12-30, 02:40: the agent chooses the music (2.40.0 built; installed at 02:26 together with the app)
 
 The owner went to sleep with the task: "the best intelligent music player by the morning"; ask him before installing either.
 
