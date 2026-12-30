@@ -11,6 +11,9 @@ Rolling record of where the work stands. Newest first.
 - `fx_parity.py` was run with the rings (identical, 11996 instructions a frame); the last change, brightness
   only, was looked at in luasim and not run through parity again.
 - Uploaded to the real panel with `show=false`: it was after 23:00, the screen was not switched.
+- 23:40, the owner: «темно серый должно быть не толко кольцо, а весь циферблат часов». Each dial is a dark
+  grey disc with a lighter rim now: commit `c44162d`, pushed, uploaded to the panel with `show=false`; looked at in
+  luasim only.
 - The public gallery holds the version WITHOUT rings and with dim hands (`e88c8e0`): updating needs his word.
 
 ## 2026-12-30, 22:50: "Clock of clocks" redrawn large
