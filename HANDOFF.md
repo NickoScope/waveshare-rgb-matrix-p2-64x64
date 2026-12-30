@@ -14,8 +14,12 @@ Rolling record of where the work stands. Newest first.
   refused commands.
 - **The twin:** 24.2 -> 35.5 KB at rest; `slim_test` all well; 900 knob events on MEDIA under a stream of messages, no
   restart. The HUB75 driver, the IDF drivers and our interrupt code ask for internal memory by name - read, not assumed.
-- **Not tried yet on 2.42.0:** a day of ordinary running; the agent's question with music at the panel; a voice question
-  through the Sense; TLS to the pinned hosts at the real panel (the twin's sound tests have no TLS in them).
+- **Tried on 2.42.0 at 10:55-11:00, the owner's word «проверь всё, что не проверено»:** the real agent asked while Music
+  Assistant's MP3 played at the panel through the Sense - answered ($0.079, its TLS to Anthropic works), 18.6 KB free all the
+  way, low mark 14.7 KB, no failed allocation, one gap in the sound when the answer came. TLS otherwise: the weather was
+  fetched after the start (`weatherValid`), `netBroker` served 6 and failed 0. Sixteen minutes up: no restart, no Wi-Fi drop.
+- **Still not tried:** a day of ordinary running. A voice question through the Sense cannot be tried: the panel has no
+  address to send speech to (`hearUrl` empty), voice goes through Alice.
 - The owner is displeased that this was known and not done in the night. He is right: it stood in the list of the open.
 
 ## 2026-12-30, 10:20: the real agent, the real long pause, FLAC that stuttered, and the inner memory at its edge
