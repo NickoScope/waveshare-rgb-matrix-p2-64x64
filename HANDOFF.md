@@ -2,6 +2,30 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 02:40: the agent chooses the music (2.40.0 built, NOT installed; the app in Home Assistant NOT updated)
+
+The owner went to sleep with the task: "the best intelligent music player by the morning"; ask him before installing either.
+
+- **Waiting for his word, both by name:** firmware **2.40.0** on the panel (`agent-firmware-2026-12-25/firmware-2.40.0-*`; it
+  holds 2.39.0 too), and the new `tools/media/appdaemon/matrix_media.py` of the firmware repo into
+  `/addon_configs/a0d7b954_appdaemon/apps/` (AppDaemon reloads it by itself, no restart of Home Assistant). Without the app the
+  agent's `find` answers "Music Assistant did not answer"; everything else of 2.40.0 works with the old app.
+- **Search:** `sound`, action `media`, `what find`, `query` words, `name` kinds (radio playlist album artist track): the app
+  calls `music_assistant.search` (tried on the real Home Assistant by hand: 1 to 2 s, radio and Spotify playlists) and answers
+  on `media/found`, at most 10. `what start`, `value` n plays it by `music_assistant.play_media` on the Music Assistant player
+  chosen in PLAYER, else the panel's own. Music by mood is the model turning the wish into two or three English words; the
+  tool's description tells it so.
+- **The journal of listening, `src/media/media_taste.cpp`:** every 20 s it looks at what really plays (the panel's radio, the
+  followed player of the home; `cid` in the state is Music Assistant's id of it), whoever started it. A minute is a play; what
+  the panel started and was left within a minute is a skip. By four parts of the day and weekday or weekend, 48 entries, with
+  the last 16 searches. `/media_taste.bin` in LittleFS, never sent. `what taste`: in words; `what auto`: the habit of this
+  hour, for "put some music on"; `taste` with `name clear` wipes it.
+- **Tried on a twin** with the stand-in model and a stand-in broker: find, the empty find, start, the entry after a minute,
+  auto playing it, the skip. **Not tried:** the real app's find end to end, the real model choosing words, a real week of
+  the journal, the panel's own station in the journal (the session was cut before its minute).
+- `panel_guide.cpp` is generated: after every edit of PANEL.md run `tools/claude_agent/gen_embed.py`, then `sdk_check.py`.
+  It was forgotten from 2.36.2 to 2.38.1.
+
 ## 2026-12-30, night: MEDIA becomes the music page (2.38.1 on the panel, 2.39.0 built, the Sense 0.13.3)
 
 - **On the panel: 2.38.1** (the owner: «Да, ставь 2.38.1», 30 December 01:27). **Built and not installed: 2.39.0**, the agent's
