@@ -13,7 +13,8 @@ Rolling record of where the work stands. Newest first.
   `show=false` (night); its frame time there with the new show is NOT measured.
 - Weak spots seen in the frames: «И» is two bars with short slants, «В» is the same as the digit 8, the heart
   looks more like a cup; dials outside a letter or picture rest with a tick, which adds noise.
-- 00:25, the owner: «Обнови галерею». The gallery holds this version now: commit `e88c8e0` on the firmware's `main`.
+- 00:25, the owner: «Обнови галерею». The gallery holds this version now: commit `1b76499` on the firmware's `main`
+  (the first try timed out on GitHub and this line named the old commit for a few minutes).
 
 ## 2026-12-30, 23:25: "Clock of clocks": rings round the dials, no dim hands
 
