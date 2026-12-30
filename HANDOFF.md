@@ -2,6 +2,21 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 21:35: "Clock of clocks" on the panel
+
+- The owner: «портируй часы из часов». The Apple TV app's kinetic clock (a wall of 17 x 6 small clocks whose hands
+  draw the time, a show at 15 s and 45 s of every minute) is a panel screen now:
+  `tools/luasim/scripts/clock_of_clocks.lua` in the firmware repository, upload-only, commit `34679ec`, pushed.
+  The draft and its algorithm came from `NickoScope-AppleTV/docs/kinetic-for-panel/`.
+- Changed for the panel: the fraction of the second from `px.t()`, the wall 8 px down (free corners), smooth
+  turning hands (`px.aline`), the day of the week and the date under the wall in Russian.
+- Checked: `fx_parity.py` identical in all four cases, 38858 instructions a frame on average and 87685 at most,
+  heap peak 87 KB; on my twin (2.44.1) the upload's trial passed, 18.4 frames a second, draw 35.5 ms on average.
+  Uploaded to the real panel (33 of 36 places taken) and shown there.
+- NOT in the public gallery (`gallery/`): that needs the owner's word. Not looked at by eye on the LEDs by me.
+- Found, not touched: `gen_effects.py --check` says `src/lua/lua_effects_scripts.h` does not match the scripts
+  (`radio.lua` is not marked upload-only, the header has 0 effects). It was so before this change.
+
 ## 2026-12-30, 18:05: 2.44.1 on the panel
 
 Installed 18:02 at the owner's word, image confirmed (app1, valid). `GET /api/lua`: 0.02-0.04 s, four in a row (5.3-6.5 s on
