@@ -2,6 +2,17 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 22:50: "Clock of clocks" redrawn large
+
+- The owner, in the Apple TV session: «на панели все очень мелко, может периресоват на цифры написанные одной
+  линией?». That session redrew it (its commit `3b924c1`): 8 x 3 dials of 16 px, a digit is 2 x 3 dials, no
+  colon, eight moving figures at 15 s and 45 s; no pictures, words or date line.
+- Here: ported the same way (seconds from `px.t()`), firmware repository commit `5322bd1`, pushed. `fx_parity.py`
+  identical in all four cases, 15510 instructions a frame on average. Uploaded over the old one on the real panel:
+  draw 21.9 ms on average, Lua heap peak 33 KB.
+- The public gallery still holds the FIRST version (17 x 6, commit `d9e97d2` on `main`): replacing it there needs
+  the owner's word. Not looked at by eye on the LEDs by me.
+
 ## 2026-12-30, 22:10: the panel by voice through "Jarvis" (YaJarvis)
 
 - At 192.168.4.156 (mDNS `YaJarvis`, web page on port 8080, behind the owner's password) a Yandex Station Midi runs
