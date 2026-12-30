@@ -2,6 +2,22 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 10:45: 2.42.0 on the panel - the inner memory has room with music
+
+- **On the panel: 2.42.0** (the owner: «Да, займись!», then «веди работу, не спрашивая»). Firmware pushed to `97cee72`.
+- **The cause of the shortage that was left standing:** the Arduino core keeps every `malloc` under 4096 B in internal RAM.
+  `setup()` now lowers that to 256 B (`SMALL_STAYS_INSIDE`, `heap_caps_malloc_extmem_enable`). Nobody had tried it; the
+  rule is in AGENTS.md section 7.
+- **Measured at the owner's panel:** at rest 26 KB free (12 KB before); Music Assistant's MP3 320 through the Sense with
+  MEDIA on the screen: 20 KB free for 100 s, the low mark since the start 15.7 KB, no gap, no failed allocation. On 2.41.2
+  the same left 792 B, six failed allocations (the I2S driver's DMA memory, `caps 0x8`: "I2S did not start"), and the web
+  refused commands.
+- **The twin:** 24.2 -> 35.5 KB at rest; `slim_test` all well; 900 knob events on MEDIA under a stream of messages, no
+  restart. The HUB75 driver, the IDF drivers and our interrupt code ask for internal memory by name - read, not assumed.
+- **Not tried yet on 2.42.0:** a day of ordinary running; the agent's question with music at the panel; a voice question
+  through the Sense; TLS to the pinned hosts at the real panel (the twin's sound tests have no TLS in them).
+- The owner is displeased that this was known and not done in the night. He is right: it stood in the list of the open.
+
 ## 2026-12-30, 10:20: the real agent, the real long pause, FLAC that stuttered, and the inner memory at its edge
 
 - **The real agent, one paid question ($0.106, about 35 s), through `panel_oracle.ask`:** «включи музыку для спокойного
