@@ -13,6 +13,8 @@ Rolling record of where the work stands. Newest first.
 - Checked: `fx_parity.py` identical in all four cases, 38858 instructions a frame on average and 87685 at most,
   heap peak 87 KB; on my twin (2.44.1) the upload's trial passed, 18.4 frames a second, draw 35.5 ms on average.
   Uploaded to the real panel (33 of 36 places taken) and shown there.
+  On the real panel, from its log: 18.8-19.9 frames a second of the 20 asked, draw 37-47 ms on average and 75 ms at
+  most, Lua heap peak 68 KB, internal memory 24.4 KB free (lowest 12.7 KB, during the upload).
 - NOT in the public gallery (`gallery/`): that needs the owner's word. Not looked at by eye on the LEDs by me.
 - Found, not touched: `gen_effects.py --check` says `src/lua/lua_effects_scripts.h` does not match the scripts
   (`radio.lua` is not marked upload-only, the header has 0 effects). It was so before this change.
