@@ -2,6 +2,23 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 10:20: the real agent, the real long pause, FLAC that stuttered, and the inner memory at its edge
+
+- **The real agent, one paid question ($0.106, about 35 s), through `panel_oracle.ask`:** «включи музыку для спокойного
+  семейного ужина» - it searched the catalogue (Dinner Jazz, Jazzy Dinner, Dinner Party Mix ...) and started jazz on the player
+  chosen in MEDIA, the red speaker. Its answer text is not readable from outside the panel.
+- **The long pause with the real Music Assistant:** Music Assistant itself stops the stream about 30 s into a pause and begins
+  it anew at "play"; the sound was back 3-4 s after "play" (pause of 99 s). Whether from the same place was not seen: the
+  panel's counter starts at 0 with each stream. A first run was void: the pause sent 3 s after a transfer did not take.
+- **Found: tracks of the catalogue stuttered at the panel.** Music Assistant sent FLAC (shown 2116 kbit/s) and the panel, fed
+  through the Sense, played 32 s in 45. At the owner's word («Да, переключи») the player `NickoScope-Matrix`
+  (`pl6a5b7d18af2f`) has `playback_quality: compressed` (was `lossless_compressed`); now MP3 320, 6 s played in 6 s, the
+  buffer full. To undo: `config/players/save` with the old value.
+- **The inner memory is the open trouble.** Idle 12.3 KB free; the sound task takes about 6 KB; with a Music Assistant stream
+  by way of the Sense and MEDIA on the screen the low mark fell to 792 B, `allocFails` 6 (task `sound`, 1 byte asked), and
+  the panel's web answered 503 to `/api/media` and `/api/panel` for a while. It came back by itself when the stream left.
+  The night's numbers (allocFails 0) were taken without sound.
+
 ## 2026-12-30, 09:35: 2.41.2 on the panel; the music follows the choice of a player, the speakers of Alice included
 
 - **On the panel: 2.41.2** (the owner: «ставь 2.41.2»). Firmware `feat/claude-agent` pushed to `aadbd37`. The owner woke and
