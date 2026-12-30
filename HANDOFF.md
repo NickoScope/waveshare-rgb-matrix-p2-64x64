@@ -2,6 +2,22 @@
 
 Rolling record of where the work stands. Newest first.
 
+## 2026-12-30, 17:55: 2.44.1 built, NOT installed - the list of effects is quick; tools/free_check.py; mcp 2.x
+
+The panel is still on 2.44.0. Firmware `43a21b5` on `feat/claude-agent`; images `agent-firmware-2026-12-25/firmware-2.44.1-*`.
+Install only at the owner's word.
+
+- `tools/free_check.py`: every check that costs nothing (33), with a report in `reports/` (ignored); `--panel IP` adds a
+  read-only look at a live panel. Its Python: `~/.panel-checks-venv` (mcp, littlefs-python, Pillow, numpy).
+- `tools/agent/mcp_server.py` runs on mcp 2.x and 1.x. Called over stdio: on the real panel seven tools (six reading, one
+  banner), on the twin the rest. Fixed on the way: `effect_preview` (a field it read and never had), helpers on the server's
+  own Python, `effect_delete` after its own retry. The gallery tools were only run with `dry_run`.
+- Found by that: `GET /api/lua` took 5.3-6.5 s on the panel and reset the twin (36 uploaded effects) by the watchdog -
+  `LittleFS.usedBytes()` twice, 2.6 s each. 2.44.1 keeps the measured room (ten minutes, or until the store changes) and
+  gives a delete the 45 s an upload has. Twin: the list in 0.2 s, upload, delete, press, walk, show, no reset.
+- Not checked: 2.44.1 on the real panel; how long a delete takes there; `panel_update` past "nothing newer";
+  `panel_selftest` other than read-only (on the twin its ping fails: an address with a port).
+
 ## 2026-12-30, 14:15: 2.44.0 on the panel - the playlists are kept and played again
 
 The owner asked whether a playlist the agent makes gets into its knowledge: it did not (only the searches went to the journal
