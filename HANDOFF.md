@@ -2,7 +2,13 @@
 
 Rolling record of where the work stands. Newest first.
 
-## 2026-12-30, 17:55: 2.44.1 built, NOT installed - the list of effects is quick; tools/free_check.py; mcp 2.x
+## 2026-12-30, 18:05: 2.44.1 on the panel
+
+Installed 18:02 at the owner's word, image confirmed (app1, valid). `GET /api/lua`: 0.02-0.04 s, four in a row (5.3-6.5 s on
+2.44.0). No failed allocation, lowest internal 17.6 KB at 90 s; the saved playlist, players and favourites are there.
+Not checked: a delete of an effect on the real panel, a day of running.
+
+## 2026-12-30, 17:55: 2.44.1 built, not yet installed - the list of effects is quick; tools/free_check.py; mcp 2.x
 
 The panel is still on 2.44.0. Firmware `43a21b5` on `feat/claude-agent`; images `agent-firmware-2026-12-25/firmware-2.44.1-*`.
 Install only at the owner's word.
