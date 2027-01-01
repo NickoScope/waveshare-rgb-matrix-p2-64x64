@@ -19,6 +19,8 @@ if this is posted, that draft is not needed.
 | i8080 LCD mode of LCD_CAM is marked as missing | their `docs/peripherals.md`, LCD_CAM |
 | No HUB75 in the code | code search, 0 results |
 | vmnet bridge: only in the plan | their `docs/networking-plan.md` |
+| The Sense on the real panel: on UART, its firmware is updated by the panel over the wire | firmware README, «The Sense module» |
+| The Sense in the twin is a model on UART1, "no firmware of its own" | `NICKOSCOPE.md` of `nickoscope/twin`, `--sense`; commit `f51ae5c` |
 | One topic per pull request, tests, IDF headers cited | their `CONTRIBUTING.md` |
 
 Check before posting: that none of the three has appeared in `main` or in an open pull request.
@@ -36,6 +38,8 @@ What I still have and did not find in main:
 3. A bridge to the real LAN on macOS through socket_vmnet.
 
 I would send them in this order, one topic per PR, rebuilt on the current main. Does that work for you, or is somebody already on one of these?
+
+One more bit of news: our real panel now has a second controller, a XIAO ESP32S3 Sense, connected over UART. The two work together, and the panel updates the Sense's firmware over the same wire. In the emulator the Sense is only a simple model on the UART so far, without its own firmware, but the panel's real firmware finds it and talks to it.
 
 Also, in my first message I thanked only you. @aliceisjustplaying, thank you too! Our panel's twin runs on your work.
 
@@ -55,6 +59,8 @@ Nikolay
 
 Я бы присылал их в этом порядке, по одной теме на PR, собранными заново на свежем main. Подходит так, или кто-то уже делает что-то из этого?
 
-И ещё: в первом сообщении я поблагодарил только тебя. @aliceisjustplaying, спасибо и тебе! Двойник нашей панели работает на вашем труде.
+И ещё новость: у нашей настоящей панели теперь есть второй контроллер, XIAO ESP32S3 Sense, подключённый по UART. Они работают вместе, и панель обновляет прошивку Sense по тому же проводу. В эмуляторе Sense пока только простая модель на UART, без своей прошивки, но настоящая прошивка панели её находит и с ней общается.
+
+И последнее: в первом сообщении я поблагодарил только тебя. @aliceisjustplaying, спасибо и тебе! Двойник нашей панели работает на вашем труде.
 
 Николай
