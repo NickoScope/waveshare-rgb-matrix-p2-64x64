@@ -15,7 +15,7 @@ source failed.
 
 **The schedule.** The Claude desktop app runs the scheduled task
 `keralots-watch` every two hours, 08:00–22:00 local time, plus the app's own
-delay of up to about 15 minutes. Created again on 2027-01-02 at the owner's
+delay of up to about 15 minutes. Created again on 2027-01-01 at the owner's
 word; the first one was gone from this Mac, with its state, and the last entry
 it left in the log is of 2026-09-30. The first run is due on 2027-01-02 at
 08:00: **until then it is not proven**. It runs only while the app is open and the computer is
