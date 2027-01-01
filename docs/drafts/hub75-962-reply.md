@@ -33,23 +33,14 @@ Check before posting: that the links open, that the agent is still on
 
 ## Reply 1, English, as it would be posted
 
-Thank you, and sorry for the slow reply! Your library does all the heavy lifting here, so this means a lot.
+Thank you, and sorry for the slow reply! I saw your fork, so here is what we have now.
 
-I saw your fork, so here is what we have now.
+- **[Lua effects](https://github.com/NickoScope/AnimatedPixelClock/tree/main/gallery).** One .lua file, sent over Wi-Fi, runs in about a second. There are 35 in the gallery.
+- **[SDK](https://github.com/NickoScope/AnimatedPixelClock/tree/main/tools/agent).** An MCP server that lets Claude Code or Codex write an effect, test it in a simulator and send it to the panel. No hardware needed to start.
+- **[Built-in agent](https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/src/agent/README.md).** Ask a question from your phone. The ESP32 calls the Claude API itself and shows the answer with an animated drawing, which is a Lua program written for that question.
+- **[Sense module](https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/README.md#the-sense-module-optional).** A XIAO ESP32S3 Sense adds a camera, a microphone, face recognition, room sensors and an LED strip. The agent can use them.
 
-**Lua effects.** One effect is one .lua file. You send it over Wi-Fi and it runs about a second later, without a build. The gallery has 35 of them, and you can install them from the panel's web page:
-https://github.com/NickoScope/AnimatedPixelClock/tree/main/gallery
-
-**SDK for AI agents.** An MCP server and a few scripts. Claude Code or Codex can write an effect, check it, preview it in a simulator on the computer and send it to the panel. You can start without any hardware:
-https://github.com/NickoScope/AnimatedPixelClock/tree/main/tools/agent
-
-**An agent inside the firmware.** You ask a question from your phone, the ESP32 calls the Claude API itself, and the answer comes with an animated drawing. Ask why Saturn has rings, and it draws Saturn. Each drawing is a small Lua program written for that question. The panel tries it off screen first and sends it back for fixing if it fails or runs too slowly. A good one can stay as a permanent screen. The agent also searches the web, remembers what you tell it and can remind you about things:
-https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/src/agent/README.md
-
-**A camera module.** We added a XIAO ESP32S3 Sense, connected to the panel by wires. It takes photos, records short films with sound and shows a live picture on the LEDs. Its microphone feeds the music visualizer. It can recognise people you have introduced to it, and that part runs locally. It also reads a climate sensor and a presence radar, and lights an LED strip inside the case. The agent can use most of this, so you can ask it to look around and tell you what it sees:
-https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/README.md#the-sense-module-optional
-
-The agent and the camera module are still in a branch, not in a release. The agent needs your own Anthropic key, a question with a drawing costs me 3 to 5 cents, and for now it answers only in Russian.
+The agent and the Sense module are in a branch for now, not in a release. The agent needs your own Anthropic key and answers only in Russian so far.
 
 If you try any of it, tell me how it went!
 
@@ -57,21 +48,19 @@ Nikolay
 
 ## Reply 2, English, as it would be posted
 
-Thank you for this, I tried it. Same board, 128x64, 8-bit, double-buffered, arduino-esp32 2.0.17, library 3.1.3:
+Thank you, I tried 3.1.3 on the same board (128x64, 8-bit, double-buffered):
 
-| | Free internal heap | Refresh rate (calculated) |
+| | Free internal heap | Calculated refresh |
 |---|---|---|
-| 3.0.14, buffers in internal SRAM | ~37 KB | 84 Hz |
-| 3.1.3, buffers in internal SRAM | ~37 KB | 71 Hz |
-| 3.1.3, SPIRAM_DMA_BUFFER | ~170 KB | 102 Hz |
+| 3.0.14, internal SRAM | ~37 KB | 84 Hz |
+| 3.1.3, internal SRAM | ~37 KB | 71 Hz |
+| 3.1.3, PSRAM | ~170 KB | 102 Hz |
 
-That is a huge difference for us, and the TLS error I had before (-9984) did not come back.
+The old TLS error is gone. But I got one crash in about 15 minutes: heap_caps_free from mbedtls_mpi_free, with a corrupted block in PSRAM. I don't know the cause, it may be our code.
 
-I had one crash in about 15 minutes, though: heap_caps_free called from mbedtls_mpi_free during certificate verification, with a corrupted block in PSRAM. I don't know the cause, and I can't say it is the library. It may well be our code. I tested one guess, two cores doing cache writeback at the same time, by running SHA and AES in a loop on the panel, and got no errors.
+Also, one software restart hung until the watchdog fired. Calling stopDMAoutput() first fixed that.
 
-One more thing I noticed: with the buffers in PSRAM, one software restart hung until the watchdog fired. Calling stopDMAoutput() before the restart fixed it.
-
-For now I am back on 3.0.14, and a longer run with 3.1.3 is on my list. If you have an idea where to look, or want me to log something during that run, tell me.
+I am back on 3.0.14 for now and plan a longer test. Is there anything I should log?
 
 Nikolay
 
@@ -79,23 +68,14 @@ Nikolay
 
 ### Ответ 1, под комментарием от 22 октября
 
-Спасибо, и извини за поздний ответ! Вся тяжёлая работа здесь на твоей библиотеке, поэтому мне особенно приятно.
+Спасибо, и извини за поздний ответ! Я увидел твой форк, поэтому расскажу, что у нас есть сейчас.
 
-Я увидел твой форк, поэтому расскажу, что у нас есть сейчас.
+- **Эффекты на Lua.** Один файл .lua, отправляется по Wi-Fi и работает примерно через секунду. В галерее их 35.
+- **SDK.** MCP-сервер, с которым Claude Code или Codex может написать эффект, проверить его в симуляторе и отправить на панель. Чтобы начать, железо не нужно.
+- **Встроенный агент.** Задаёшь вопрос с телефона. ESP32 сам обращается к Claude API и показывает ответ с анимированным рисунком. Рисунок это программа на Lua, написанная под этот вопрос.
+- **Модуль Sense.** XIAO ESP32S3 Sense добавляет камеру, микрофон, узнавание лиц, датчики в комнате и светодиодную ленту. Агент умеет ими пользоваться.
 
-**Эффекты на Lua.** Один эффект это один файл .lua. Отправляешь его по Wi-Fi, и через секунду он работает, без сборки. В галерее их 35, ставить можно прямо с веб-страницы панели:
-(ссылка на галерею)
-
-**SDK для ИИ-агентов.** MCP-сервер и несколько скриптов. Claude Code или Codex может написать эффект, проверить его, посмотреть в симуляторе на компьютере и отправить на панель. Начать можно вообще без железа:
-(ссылка на SDK)
-
-**Агент внутри прошивки.** Задаёшь вопрос с телефона, ESP32 сам обращается к Claude API, и ответ приходит с анимированным рисунком. Спросишь, почему у Сатурна кольца, и он нарисует Сатурн. Каждый рисунок это маленькая программа на Lua, написанная под этот вопрос. Панель сначала пробует её вне экрана и возвращает на исправление, если она падает или работает слишком медленно. Удачный рисунок можно оставить постоянным экраном. Ещё агент ищет в сети, запоминает, что ему сказали, и может напомнить о делах:
-(ссылка на описание агента)
-
-**Модуль с камерой.** Мы добавили XIAO ESP32S3 Sense, он подключён к панели проводами. Он делает фотографии, снимает короткие ролики со звуком и показывает живую картинку на светодиодах. Его микрофон питает музыкальный визуализатор. Он узнаёт людей, которых ему представили, и это работает локально. Ещё он читает датчик климата и радар присутствия и зажигает светодиодную ленту внутри корпуса. Агент умеет пользоваться почти всем этим: можно попросить его осмотреться и рассказать, что он видит:
-(ссылка на раздел о Sense)
-
-Агент и модуль с камерой пока в ветке, не в релизе. Агенту нужен свой ключ Anthropic, вопрос с рисунком обходится мне в 3–5 центов, и отвечает он пока только по-русски.
+Агент и модуль Sense пока в ветке, не в релизе. Агенту нужен свой ключ Anthropic, и отвечает он пока только по-русски.
 
 Если что-нибудь попробуешь, расскажи, как получилось!
 
@@ -103,20 +83,18 @@ Nikolay
 
 ### Ответ 2, под комментарием от 26 ноября
 
-Спасибо, я попробовал. Та же плата, 128x64, 8 бит, двойная буферизация, arduino-esp32 2.0.17, библиотека 3.1.3:
+Спасибо, я попробовал 3.1.3 на той же плате (128x64, 8 бит, двойная буферизация):
 
-| | Свободно внутренней памяти | Частота обновления (расчётная) |
+| | Свободно внутренней памяти | Расчётная частота |
 |---|---|---|
-| 3.0.14, буферы во внутренней SRAM | ~37 КБ | 84 Гц |
-| 3.1.3, буферы во внутренней SRAM | ~37 КБ | 71 Гц |
-| 3.1.3, SPIRAM_DMA_BUFFER | ~170 КБ | 102 Гц |
+| 3.0.14, внутренняя SRAM | ~37 КБ | 84 Гц |
+| 3.1.3, внутренняя SRAM | ~37 КБ | 71 Гц |
+| 3.1.3, PSRAM | ~170 КБ | 102 Гц |
 
-Для нас это огромная разница, и прежняя ошибка TLS (-9984) не вернулась.
+Прежней ошибки TLS больше нет. Но примерно за 15 минут был один сбой: heap_caps_free из mbedtls_mpi_free, испорчен блок в PSRAM. Причину я не знаю, возможно, дело в нашем коде.
 
-Но примерно за 15 минут был один сбой: heap_caps_free из mbedtls_mpi_free при проверке сертификата, испорчен блок в PSRAM. Причину я не знаю и не могу сказать, что дело в библиотеке. Вполне возможно, что в нашем коде. Одну догадку, что два ядра одновременно сбрасывают кэш, я проверил: гонял на панели SHA и AES по кругу, ошибок не было.
+Ещё один программный перезапуск завис до сторожевого таймера. Помогло вызвать перед ним stopDMAoutput().
 
-Ещё заметил: с буферами в PSRAM один программный перезапуск завис, пока не сработал сторожевой таймер. Вызов stopDMAoutput() перед перезапуском это исправил.
-
-Пока я вернулся на 3.0.14, длинный прогон с 3.1.3 у меня в планах. Если есть мысль, где искать, или нужно что-то записать во время этого прогона, скажи.
+Пока я вернулся на 3.0.14 и планирую прогон подольше. Что мне стоит записать?
 
 Николай
