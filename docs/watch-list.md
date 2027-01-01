@@ -54,6 +54,7 @@ When nothing is new it writes nothing.
 | 12 | Review of PR #8, the crash cause name after a firmware update | https://github.com/Keralots/AnimatedPixelClock/pull/8 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 20:53; **merged 2026-09-17 19:03 UTC** as `517b37d`, no review comments, ten minutes after it was opened |
 | 11 | Review of PR #7, the last crash in `/api/info` | https://github.com/Keralots/AnimatedPixelClock/pull/7 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 19:52; **merged 2026-09-17 18:27 UTC** as `eb43f15`, no review comments, ten minutes after it was opened |
 | 10 | Review of PR #6, the weather fetch in a task that deletes itself | https://github.com/Keralots/AnimatedPixelClock/pull/6 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 18:17; **merged 2026-09-17 16:38 UTC** as `9fa9ba4`, no review comments |
+| 17 | Joakim's answer in esp32sim #159 to our plan of three pull requests: S3 watchdogs, LCD_CAM i8080 with HUB75, a vmnet bridge | https://github.com/mikroverk/esp32sim/issues/159 | `gh api`: comments, reactions, labels, state | asked 2026-09-29, a PR was invited 2026-10-01; we answered 2027-01-01 23:53, comment 8292938482 |
 
 **Why item 4 is watched.** New upstream code is what our PR branches will be
 rebased onto. Changes to `web.cpp`, `web_pages.h` or `weather.cpp` collide
@@ -82,6 +83,8 @@ again.
 | The issue is closed without an answer | Tell the owner. Do not reopen it or comment |
 
 ## Log
+
+- 2027-01-01 23:53: item 17 added. Our [reply](https://github.com/mikroverk/esp32sim/issues/159#issuecomment-8292938482) in esp32sim #159 posted on the owner's «Отправляй»: the plan of three pull requests, the Sense, thanks to Alice. Draft: `docs/drafts/esp32sim-159-reply.md`. No pull request is started.
 
 - 2027-01-01 23:44: item 5, ours. Both comments of mrcodetastic answered on the owner's «отправляй оба на английском»: [the Lua effects, the SDK, the agent and the Sense module](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962#discussioncomment-20996833), and [the trial of 3.1.3 with the frame in PSRAM](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962#discussioncomment-20996834), which ends with a question: what to log in a longer run. Draft: `docs/drafts/hub75-962-reply.md`.
 

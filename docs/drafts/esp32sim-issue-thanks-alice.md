@@ -1,6 +1,6 @@
 # A comment on joakimeriksson/esp32sim#159: thanks to Alice too (draft)
 
-Status: DRAFT, not posted. Post only on the owner's «отправляй».
+Status: NOT NEEDED. The thanks went out on 2027-01-01 inside the [reply to Joakim](https://github.com/mikroverk/esp32sim/issues/159#issuecomment-8292938482).
 
 **Why:** issue #159 (posted 2026-09-29 20:09) thanked only Joakim. esp32sim's LICENSE names two authors: «Copyright (c) 2026 Joakim Eriksson (@joakimeriksson) and Alice (@aliceisjustplaying)». On GitHub's contributor list Alice has 894 contributions and Joakim 227 (gh api repos/joakimeriksson/esp32sim/contributors, 2026-09-30).
 

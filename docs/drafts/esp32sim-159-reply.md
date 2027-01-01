@@ -1,6 +1,6 @@
-# Draft: a reply to Joakim in esp32sim #159, the plan of pull requests
+# A reply to Joakim in esp32sim #159, the plan of pull requests
 
-Status: DRAFT, not posted. Post only on the owner's «отправляй».
+Status: POSTED 2027-01-01 23:53 on the owner's «Отправляй»: https://github.com/mikroverk/esp32sim/issues/159#issuecomment-8292938482
 
 Written 2027-01-01. Where: a comment on https://github.com/mikroverk/esp32sim/issues/159
 (the repository moved there from joakimeriksson). It answers Joakim's comment of

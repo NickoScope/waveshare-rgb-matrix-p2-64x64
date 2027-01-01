@@ -56,6 +56,8 @@ TOOLS_PATHS = ("tools/manager/micropixel_manager.py", "AGENTS.md")
 # Our issues upstream, watch list items 1, 14 and 15. All closed; a late comment
 # still counts.
 ISSUES = (3, 11, 12)
+# Issues in other repositories, watch list item 17.
+OTHER_ISSUES = (("mikroverk/esp32sim", 159),)
 OWNER_GITHUB = "NickoScope"
 DOWN_AFTER = 8   # runs in a row: about one day of the schedule
 OWNER_REDDIT = "No-Recording-8313"
@@ -82,13 +84,14 @@ def first_line(text, n=140):
 
 
 def check_github(state, events):
-    for number in ISSUES:
-        issue = gh(f"repos/{REPO}/issues/{number}")
+    for repo, number in [(REPO, n) for n in ISSUES] + list(OTHER_ISSUES):
+        key = str(number) if repo == REPO else f"{repo}#{number}"
+        issue = gh(f"repos/{repo}/issues/{number}")
         url = issue["html_url"]
-        old = state.setdefault("issues", {}).get(str(number), {})
+        old = state.setdefault("issues", {}).get(key, {})
         seen = set(old.get("comment_ids", []))
-        for c in gh(f"repos/{REPO}/issues/{number}/comments?per_page=100"):
-            if c["id"] not in seen and c["user"]["login"] != OWNER_GITHUB:
+        for c in gh(f"repos/{repo}/issues/{number}/comments?per_page=100"):
+            if old and c["id"] not in seen and c["user"]["login"] != OWNER_GITHUB:
                 events.append(("github-comment", c["html_url"], c["user"]["login"], first_line(c["body"])))
             seen.add(c["id"])
         now = {
@@ -100,7 +103,7 @@ def check_github(state, events):
         for field in ("reactions", "state", "labels"):
             if old and now[field] != old[field]:
                 events.append((f"github-{field}", url, "-", f"#{number} {field} {old[field]} -> {now[field]}"))
-        state["issues"][str(number)] = now
+        state["issues"][key] = now
 
     commits = gh(f"repos/{REPO}/commits?per_page=20")
     last = state.get("upstream_head")
