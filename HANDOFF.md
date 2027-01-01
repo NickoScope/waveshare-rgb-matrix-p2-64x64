@@ -4546,3 +4546,11 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - My two trial clocks are off the panel; the agent's `kinetic_clock` stays.
 - FUNCTIONS.md (`547a61e`) now tells the remote as it is, the studio's clock, tiles and settings.
 - **QMI8658** answers at 0x6B and the firmware does not use it; the owner asked about control by it. INT1 is on IO13 (variant of the chip not known: docs/11), so a first version would poll over I2C.
+
+## 2027-01-01, night: commands by knocking (2.57.0)
+
+- `src/tap` (`194a046`, `e2c783a`; on the panel, `ota valid`; the TWIN app holds it too): six commands by knocking on the case, each taught like a remote's key (three repeats), each doing one of the remote's functions. Rules in `tap_model.h`, host test `tools/tap/tap_host_test.cpp` (56 checks). The panel's own music is taken out like an echo: its loudness is the reference, the coupling is learned.
+- The chip is read through the IDF's driver at 200 Hz, not through Wire. Datasheet QMI8658C in datasheet-lens (5518afa3ec3a).
+- **First readings on the real panel:** the chip answers, about 210 readings a second, no failures. With the radio at volume 20 the case trembles by about 40 counts (8192 a g) against a need of 1100 at sensitivity 3: the music hardly reaches the sensor at that volume.
+- **Not tried yet:** a real knock, teaching, louder music. The thresholds of the five sensitivities are an estimate.
+- Portal, «Часы», card «Стук»: teaching, sensitivity, live levels. Listening was left on for the owner's test; no command is taught.
