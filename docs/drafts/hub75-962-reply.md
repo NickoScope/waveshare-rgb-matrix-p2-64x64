@@ -1,6 +1,7 @@
-# Draft: two replies to mrcodetastic in discussion #962
+# Two replies to mrcodetastic in discussion #962
 
-Status: DRAFT, not posted. Post only on the owner's «отправляй».
+Status: POSTED 2027-01-01 23:44 on the owner's «отправляй оба на английском»:
+[reply 1](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962#discussioncomment-20996833), [reply 2](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962#discussioncomment-20996834).
 
 Written 2027-01-01 at the owner's word: tell about the SDK and, in detail, about
 the agent built into the firmware, with links; then also about the Sense module,

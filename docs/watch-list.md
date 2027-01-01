@@ -43,7 +43,7 @@ When nothing is new it writes nothing.
 | 3 | Replies to our note in the S3 boards thread | https://old.reddit.com/r/esp32/comments/1w8vc0j/i_may_have_gone_a_bit_overboard_with_this_esp32s3/p9uhspe/ | **not read since 2026-12-28**, see below | no replies; **answered 2026-09-15** by Keralots, see the log of 2026-09-17 20:05 |
 | 4 | New upstream commits and releases | https://github.com/Keralots/AnimatedPixelClock | `gh api`: commits, latest release | `946ed42`, release `v2.3.0`; **2026-12-28: head `2cbbb1d` of 2026-11-11, release `v2.4.2`** |
 | 6 | Review of PR #4, mbedTLS buffers in PSRAM (item 3 of #3) | https://github.com/Keralots/AnimatedPixelClock/pull/4 | `gh api`: reviews, comments, state, merged | opened 2026-09-15 18:37; **merged 2026-09-15 18:35 UTC**, no review comments; no longer read |
-| 5 | Replies to our Show and tell post about the Waveshare board | https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962 | GraphQL: comments, replies, upvotes | posted 2026-09-15 01:00; **two comments from mrcodetastic**, 2026-10-22 and 2026-11-26, see the log |
+| 5 | Replies to our Show and tell post about the Waveshare board | https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962 | GraphQL: comments, replies, upvotes | posted 2026-09-15 01:00; **two comments from mrcodetastic**, 2026-10-22 and 2026-11-26; **both answered 2027-01-01**, waiting for a reply |
 | 7 | Rafał's reply to our comment on #3: the visualizer on the board's mics, the SHTC3, the settings-save stall | https://github.com/Keralots/AnimatedPixelClock/issues/3#issuecomment-5687555292 | `gh api`: issue #3 comments after 2026-09-15 20:22 UTC | posted 2026-09-15 22:22; **answered 2026-09-17 14:25 UTC** (comment 5716011106), together with item 8 - see docs/09 |
 | 8 | Rafał's reply to our comment on #3 about the infrared remote, the pull-up on IO45 and the offer to cut it down | https://github.com/Keralots/AnimatedPixelClock/issues/3#issuecomment-5703737437 | `gh api`: issue #3 comments after 2026-09-16 20:02 UTC | posted 2026-09-16 22:02; **answered 2026-09-17 14:25 UTC** in the same comment as item 7 - see docs/09 |
 | 9 | Review of PR #5, the settings-save fix Rafał asked for | https://github.com/Keralots/AnimatedPixelClock/pull/5 | `gh api`: reviews, comments, state, merged | opened 2026-09-17 16:53; **merged 2026-09-17 15:30 UTC** as `bbb861c`, no review comments |
@@ -82,6 +82,10 @@ again.
 | The issue is closed without an answer | Tell the owner. Do not reopen it or comment |
 
 ## Log
+
+- 2027-01-01 23:44: item 5, ours. Both comments of mrcodetastic answered on the owner's «отправляй оба на английском»: [the Lua effects, the SDK, the agent and the Sense module](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962#discussioncomment-20996833), and [the trial of 3.1.3 with the frame in PSRAM](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962#discussioncomment-20996834), which ends with a question: what to log in a longer run. Draft: `docs/drafts/hub75-962-reply.md`.
+
+- 2026-12-29: item 16, MimiClaw, crispyberry. Commit `280f973` in `main/agent`: a local doctor command, and a request to the model is repeated only after a transient failure. Read by hand on 2027-01-01. Nothing sent.
 
 - 2026-12-28 17:55: the script is repaired and has a new starting point; the scheduled task is not created yet. Read by hand for the gap since 2026-09-30, nothing sent:
   - **Item 14, Keralots.** On 2026-10-01 he wrote that a PR for the web-security fixes would be welcome, with three conditions (requests with no Origin keep working; display, brightness, style, mode and reboot stay as they are; separate commits, both S3 builds). On 2026-10-06 he fixed it himself for v2.4.0 and closed #11 (comment 6021877490). The animation delete still answers GET, because his companion uses it.
