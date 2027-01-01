@@ -39,7 +39,7 @@ What I still have and did not find in main:
 
 I would send them in this order, one topic per PR, rebuilt on the current main. Does that work for you, or is somebody already on one of these?
 
-One more bit of news: our real panel now has a second controller, a XIAO ESP32S3 Sense, connected over UART. The two work together, and the panel updates the Sense's firmware over the same wire. In the emulator the Sense is only a simple model on the UART so far, without its own firmware, but the panel's real firmware finds it and talks to it.
+One more bit of news: our real panel now has a second controller, a XIAO ESP32S3 Sense, connected over UART. The two work together, and the panel updates the Sense's firmware over the same wire. I have added the Sense to the emulated panel too: the panel's real firmware finds it on the UART, and its air sensor, knob and LED strip work. It is a model for now, it does not run the Sense's own firmware yet.
 
 Also, in my first message I thanked only you. @aliceisjustplaying, thank you too! Our panel's twin runs on your work.
 
@@ -59,7 +59,7 @@ Nikolay
 
 Я бы присылал их в этом порядке, по одной теме на PR, собранными заново на свежем main. Подходит так, или кто-то уже делает что-то из этого?
 
-И ещё новость: у нашей настоящей панели теперь есть второй контроллер, XIAO ESP32S3 Sense, подключённый по UART. Они работают вместе, и панель обновляет прошивку Sense по тому же проводу. В эмуляторе Sense пока только простая модель на UART, без своей прошивки, но настоящая прошивка панели её находит и с ней общается.
+И ещё новость: у нашей настоящей панели теперь есть второй контроллер, XIAO ESP32S3 Sense, подключённый по UART. Они работают вместе, и панель обновляет прошивку Sense по тому же проводу. В эмулируемую панель я Sense тоже добавил: настоящая прошивка панели находит его на UART, и его датчик воздуха, ручка и светодиодная лента работают. Пока это модель, собственную прошивку Sense она ещё не выполняет.
 
 И последнее: в первом сообщении я поблагодарил только тебя. @aliceisjustplaying, спасибо и тебе! Двойник нашей панели работает на вашем труде.
 
