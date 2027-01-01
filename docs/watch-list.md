@@ -13,12 +13,12 @@ does not stop the others. A source that fails eight runs in a row, about a
 day, is reported once as `source-down`. The exit code is 2 only when every
 source failed.
 
-**The schedule.** **Not running as of 2026-12-28.** The first scheduled task
-is gone from this Mac, with its state; the last entry it left in the log is of
-2026-09-30. Creating it again waits for the owner's approval in the app. Until
-then the script is run by hand. As planned, the Claude desktop app runs the
-task `keralots-watch` every two hours, 08:00–22:00 local time, plus the app's
-own delay of up to about 15 minutes. It runs only while the app is open and the computer is
+**The schedule.** The Claude desktop app runs the scheduled task
+`keralots-watch` every two hours, 08:00–22:00 local time, plus the app's own
+delay of up to about 15 minutes. Created again on 2027-01-02 at the owner's
+word; the first one was gone from this Mac, with its state, and the last entry
+it left in the log is of 2026-09-30. The first run is due on 2027-01-02 at
+08:00: **until then it is not proven**. It runs only while the app is open and the computer is
 awake; a run that was missed happens when the app starts. On anything new it:
 - sends the owner a notification, in Russian: who answered, where, and the gist;
 - adds a line to the log below;
