@@ -4535,3 +4535,14 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 **Not verified:** a start on the clock's battery; the rate correction (needs a day); the presence experiment; recognition of a living face after the detector's fix; one crash of 2.13.0 on its first start, no trace left.
 
 **Next:** `docs/36-debts-and-plan.md`, section «План работ, 2026-12-26».
+
+## 2027-01-01, evening: the remote after fifty places (2.56.0)
+
+- **Why four buttons "reset":** a button with the function «page» kept the page's raw number. Fifty places for screens instead of 36 moved every built-in page by 14, and screens stand by the alphabet, so a new screen moves the ones after it.
+- **2.56.0** (`aac5a50`, on the panel, `ota valid`; the TWIN app holds 2.56.0 too): a button keeps the page's name (NVS `n<slot>`) and `irPagesFollow()` puts it back on its page; a button left on an empty place is taken 14 further once (Back came back to MEDIA that way on the real panel). The portal's list of pages for a button leaves the store's empty places out.
+- **Play / stop** (`media::panelToggle()`): stops the player the panel itself sounds through, whatever is chosen on MEDIA; only a silent panel sends the press to the chosen player. Seen on the twin with a melody (held, then again); the radio's path is the old `localCmd` and was not tried aloud.
+- **Known gap:** a button that already stands on a screen of the store gets no name until another page is chosen for it and then the wanted one again (`irSetFn` writes nothing for no change). Cast and Menu are in that state.
+- **The agent spoke through Alice:** `panel_oracle.ask` always answers on the speaker; my four test questions went through it. Not a setting that changed.
+- My two trial clocks are off the panel; the agent's `kinetic_clock` stays.
+- FUNCTIONS.md (`547a61e`) now tells the remote as it is, the studio's clock, tiles and settings.
+- **QMI8658** answers at 0x6B and the firmware does not use it; the owner asked about control by it. INT1 is on IO13 (variant of the chip not known: docs/11), so a first version would poll over I2C.
