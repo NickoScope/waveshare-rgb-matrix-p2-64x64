@@ -3,7 +3,8 @@
 Status: DRAFT, not posted. Post only on the owner's «отправляй».
 
 Written 2027-01-01 at the owner's word: tell about the SDK and, in detail, about
-the agent built into the firmware, with links.
+the agent built into the firmware, with links; then also about the Sense module,
+briefly and in plain words, without long dashes or repetition.
 
 **Where:** https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA/discussions/962,
 each as a reply under the comment it answers:
@@ -23,6 +24,7 @@ story about Lua it would be lost.
 | SDK: 27 MCP tools, an effect on the panel in about a second | `tools/agent/README.md` on `main` |
 | The agent: trial of a scene, 60 ms, two returns; $0.03-0.045 a question, $0.085 with a search; 20 questions and 5 searches a day | `src/agent/README.md`, `panel_config.h` on `feat/claude-agent` |
 | The agent answers in Russian; the web pages are in both languages | `panel_guide.cpp`, 10.36 |
+| The Sense module: camera, films with sound, microphone, faces, climate, radar, strip | README of `feat/claude-agent`, «The Sense module»; `FUNCTIONS.md` 20-24 |
 | The agent is in no release: the latest is v2.7.14, and `main` has no `src/agent` | GitHub, 2027-01-01 |
 | The PSRAM trial of 2026-12-26 | [docs/46](../46-sense-firmware.md), «Опыт: драйвер HUB75 3.1.3» |
 
@@ -31,32 +33,25 @@ Check before posting: that the links open, that the agent is still on
 
 ## Reply 1, English, as it would be posted
 
-Thank you, and sorry for the slow reply! Hearing this from you means a lot, the whole thing stands on your library.
+Thank you, and sorry for the slow reply! Your library does all the heavy lifting here, so this means a lot.
 
-I saw you forked the firmware, so here is where the Lua part is now.
+I saw your fork, so here is what we have now.
 
-**Effects.** An effect is one .lua file. You upload it over Wi-Fi and it runs about a second later, no build and no flash. There is a gallery with 35 of them, and the panel's web page can install them from there:
+**Lua effects.** One effect is one .lua file. You send it over Wi-Fi and it runs about a second later, without a build. The gallery has 35 of them, and you can install them from the panel's web page:
 https://github.com/NickoScope/AnimatedPixelClock/tree/main/gallery
 
-**SDK.** It is an MCP server plus a few command line tools, so Claude Code, Codex or any other MCP client can write effects for the panel. The AI reads which drawing functions exist, writes the script, checks it against the panel's own rules, previews it in a simulator on the computer, and then puts it on the panel. You don't need the hardware to start:
+**SDK for AI agents.** An MCP server and a few scripts. Claude Code or Codex can write an effect, check it, preview it in a simulator on the computer and send it to the panel. You can start without any hardware:
 https://github.com/NickoScope/AnimatedPixelClock/tree/main/tools/agent
 
-**The agent inside the firmware.** This is the newest part, and the one I enjoy most. The ESP32-S3 talks to the Claude API by itself, with no computer or server of mine in between. You ask a question from your phone, and it answers with a text and an animated drawing made for that question. Ask why Saturn has rings, and it draws Saturn.
+**An agent inside the firmware.** You ask a question from your phone, the ESP32 calls the Claude API itself, and the answer comes with an animated drawing. Ask why Saturn has rings, and it draws Saturn. Each drawing is a small Lua program written for that question. The panel tries it off screen first and sends it back for fixing if it fails or runs too slowly. A good one can stay as a permanent screen. The agent also searches the web, remembers what you tell it and can remind you about things:
+https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/src/agent/README.md
 
-The drawing is a small Lua program that Claude writes on the spot. The panel first tries it off screen, on several frames. If it fails or takes more than 60 ms a frame, it goes back to Claude to be fixed, twice at most. If you like the result, you can keep it as a permanent screen, and it becomes a normal .lua effect.
+**A camera module.** We added a XIAO ESP32S3 Sense, connected to the panel by wires. It takes photos, records short films with sound and shows a live picture on the LEDs. Its microphone feeds the music visualizer. It can recognise people you have introduced to it, with no cloud involved. It also reads a climate sensor and a presence radar, and lights an LED strip inside the case. The agent can use most of this, so you can ask it to look around and tell you what it sees:
+https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/README.md#the-sense-module-optional
 
-It can also:
-- use live data: aircraft overhead, weather, room sensors, web search;
-- remember things, with notes on the SD card that you can read and delete;
-- do things on a schedule or on an event, like "remind me tomorrow at 9";
-- use a small camera module (XIAO ESP32S3 Sense), if one is connected.
+The agent and the camera module are still in a branch, not in a release. The agent needs your own Anthropic key, a question with a drawing costs me 3 to 5 cents, and for now it answers only in Russian.
 
-A few honest notes. You need your own Anthropic API key, and a question with a drawing costs me about 3 to 5 cents, so there is a daily limit and a PIN. The key is stored in flash unencrypted. The web pages are in English and Russian, but the agent itself answers in Russian for now. And it is not in a release yet, it lives in a branch:
-
-How it works: https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/src/agent/README.md
-Overview with pictures: https://github.com/NickoScope/AnimatedPixelClock/blob/feat/claude-agent/README.md#ask-claude
-
-If you try any of it, I'd love to hear what you think.
+If you try any of it, tell me how it went!
 
 Nikolay
 
@@ -84,31 +79,25 @@ Nikolay
 
 ### Ответ 1, под комментарием от 22 октября
 
-Спасибо, и извини за поздний ответ! Услышать это от тебя очень приятно: всё держится на твоей библиотеке.
+Спасибо, и извини за поздний ответ! Вся тяжёлая работа здесь на твоей библиотеке, поэтому мне особенно приятно.
 
-Я увидел твой форк прошивки, поэтому расскажу, что сейчас есть по части Lua.
+Я увидел твой форк, поэтому расскажу, что у нас есть сейчас.
 
-**Эффекты.** Эффект это один файл .lua. Загружаешь его по Wi-Fi, и примерно через секунду он работает, без сборки и прошивки. Есть галерея, в ней 35 эффектов, и веб-страница панели умеет ставить их оттуда:
+**Эффекты на Lua.** Один эффект это один файл .lua. Отправляешь его по Wi-Fi, и через секунду он работает, без сборки. В галерее их 35, ставить можно прямо с веб-страницы панели:
 (ссылка на галерею)
 
-**SDK.** Это MCP-сервер и несколько утилит командной строки, чтобы Claude Code, Codex или любой другой MCP-клиент мог писать эффекты для панели. ИИ читает, какие есть функции рисования, пишет скрипт, проверяет его по правилам самой панели, смотрит результат в симуляторе на компьютере и потом ставит на панель. Чтобы начать, железо не нужно:
+**SDK для ИИ-агентов.** MCP-сервер и несколько скриптов. Claude Code или Codex может написать эффект, проверить его, посмотреть в симуляторе на компьютере и отправить на панель. Начать можно вообще без железа:
 (ссылка на SDK)
 
-**Агент внутри прошивки.** Это самая новая часть и моя любимая. ESP32-S3 сам обращается к Claude API, без моего компьютера или сервера посередине. Задаёшь вопрос с телефона, а в ответ приходит текст и анимированный рисунок, сделанный под этот вопрос. Спросишь, почему у Сатурна кольца, и он нарисует Сатурн.
+**Агент внутри прошивки.** Задаёшь вопрос с телефона, ESP32 сам обращается к Claude API, и ответ приходит с анимированным рисунком. Спросишь, почему у Сатурна кольца, и он нарисует Сатурн. Каждый рисунок это маленькая программа на Lua, написанная под этот вопрос. Панель сначала пробует её вне экрана и возвращает на исправление, если она падает или работает слишком медленно. Удачный рисунок можно оставить постоянным экраном. Ещё агент ищет в сети, запоминает, что ему сказали, и может напомнить о делах:
+(ссылка на описание агента)
 
-Рисунок это маленькая программа на Lua, которую Claude пишет на ходу. Панель сначала пробует её вне экрана, на нескольких кадрах. Если она падает или тратит больше 60 мс на кадр, она возвращается к Claude на исправление, не больше двух раз. Если результат понравился, его можно оставить постоянным экраном, и он становится обычным эффектом .lua.
+**Модуль с камерой.** Мы добавили XIAO ESP32S3 Sense, он подключён к панели проводами. Он делает фотографии, снимает короткие ролики со звуком и показывает живую картинку на светодиодах. Его микрофон питает музыкальный визуализатор. Он узнаёт людей, которых ему представили, без облака. Ещё он читает датчик климата и радар присутствия и зажигает светодиодную ленту внутри корпуса. Агент умеет пользоваться почти всем этим: можно попросить его осмотреться и рассказать, что он видит:
+(ссылка на раздел о Sense)
 
-Ещё он умеет:
-- брать живые данные: самолёты над головой, погоду, датчики в комнате, поиск в сети;
-- запоминать: заметки лежат на SD-карте, их можно читать и удалять;
-- делать дела по расписанию или по событию, например «напомни завтра в 9»;
-- пользоваться маленьким модулем с камерой (XIAO ESP32S3 Sense), если он подключён.
+Агент и модуль с камерой пока в ветке, не в релизе. Агенту нужен свой ключ Anthropic, вопрос с рисунком обходится мне в 3–5 центов, и отвечает он пока только по-русски.
 
-Несколько честных замечаний. Нужен свой ключ Anthropic API, вопрос с рисунком обходится мне примерно в 3–5 центов, поэтому есть дневной предел и PIN. Ключ лежит во флеш-памяти незашифрованным. Веб-страницы на английском и русском, но сам агент пока отвечает по-русски. И в релизе его ещё нет, он живёт в ветке:
-
-(ссылки: как он устроен; обзор с картинками)
-
-Если что-нибудь попробуешь, буду рад узнать, что ты думаешь.
+Если что-нибудь попробуешь, расскажи, как получилось!
 
 Николай
 
