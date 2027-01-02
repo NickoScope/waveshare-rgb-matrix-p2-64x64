@@ -63,7 +63,7 @@ the font fixed it.
 The base is [AnimatedPixelClock](https://github.com/Keralots/AnimatedPixelClock) by
 Keralots: an open clock for exactly this kind of 128×64 ESP32-S3 screen, with about fifteen
 animated styles — Mario, Tetris, Snake, Pac-Man and more. It's MIT-licensed, so I can build
-on it freely. [My fork](https://github.com/NickoScope/AnimatedPixelClock/tree/board/waveshare-esp32-s3-rgb-matrix)
+on it freely. [My fork](https://github.com/NickoScope/NickoScope-Matrix/tree/board/waveshare-esp32-s3-rgb-matrix)
 adds:
 
 - **An airport board.** Arrivals and departures at Nice: Home Assistant fetches the data and
@@ -200,7 +200,7 @@ BOOT button, and the gesture map.
 ## Flight board simulation
 
 Lives with the firmware, not here:
-[NickoScope/AnimatedPixelClock](https://github.com/NickoScope/AnimatedPixelClock/tree/board/waveshare-esp32-s3-rgb-matrix/sim),
+[NickoScope/NickoScope-Matrix](https://github.com/NickoScope/NickoScope-Matrix/tree/board/waveshare-esp32-s3-rgb-matrix/sim),
 branch `board/waveshare-esp32-s3-rgb-matrix`, directory `sim/`.
 
 ## Fact-checking convention
