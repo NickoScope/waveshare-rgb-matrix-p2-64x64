@@ -4610,3 +4610,6 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - After a break of the Sense's road it is passed over for an hour, not ten minutes, while the own one is fast (`road.h`, `kLong`).
 - The day's 20 questions are used up (20 of 20, most of them these tests, $0.61).
 - **2.60.1 on the panel and in the TWIN app since 13:31** (`ota valid`). Two questions went by the Sense, 71 KB each in 0.4 and 0.6 s, no break; 12 KB of internal memory at the least. Why the road broke at 11:52 and 13:16 is still not known: after the next break look for `[road] the pipe:` in the journal.
+- **2.60.2 (`9fa7620`, in `main`, not installed): why a break cost 25 s, found and put right.** The Sense's way to the server may stand; it says so, but the panel heard that only when reading, not when sending. Now it hears it at once, and leaves the road when no byte has moved for 6 s. On the twin with `tools/link/fake_sense.py`, `FAKE_AIR=0`: 6.2 s. What makes the Sense's Wi-Fi stand is not known.
+- **2.60.1 watched from 13:31 to 16:02:** no restart, 12 KB of internal memory at the least, 20 KB at rest, no allocation refused. All six questions by the Sense, no break. One connection did not open (14:01, api.open-meteo.com, "Sense не ответил вовремя", 10 s).
+- The panel's Wi-Fi was -47 dBm till about 13:33 and is -69 to -81 since 13:42.
