@@ -4574,3 +4574,17 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - **Galleries after the rename:** screens and transitions answer at the old and the new raw address; the music catalogue lives in its own repository and was not touched; the TWIN app 1.6.0 still names the old repository and is redirected.
 - **The check before the release** (2027-01-02, `dba5016`): no keys, mail addresses or family names in the repository; hints in two pages named addresses of the owner's network and now name neutral ones; README (both), AGENTS.md, CREDITS.md brought up to date; `tools/free_check.py` 33 of 33; `tools/ram_budget.py` ok; the release's checksums match; the full image boots a clean twin into its setup mode (Wi-Fi setup on it was not gone through); the OTA file of that very build is on the panel and in the TWIN app. Still unpublished, waiting for the owner's yes.
 - **Published 2027-01-02 at the owner's yes: release v2.58.0** of `NickoScope/NickoScope-Matrix` (`886ba6a`, tag `v2.58.0`, four files, notes). The web installer at nickoscope.github.io/NickoScope-Matrix offers 2.58.0; the OTA file from Pages and from the release has the checksum of SHA256SUMS.txt; the old address of the releases page is redirected to the new one. The next release needs the owner's yes again.
+
+## 2027-01-02, noon: the functions of 2.58.0 tried on the panel, paid ones too
+
+13 questions and orders to Claude, $0.38, one web search. All pages (but CAMERA) were shown; all 38 Lua screens opened; 14 clock styles, the display on and off, clips, the remote's functions, sound (notes, pause, stop), the agent's drawing, search, memory, settings, strip, errand by the clock, photograph, aircraft, melody, studio picture and clip.
+
+**Found, not fixed:**
+- **Studio, `/picture`: the order's `clock` is lost.** `server.py` `do_picture` calls `lua_of()` without `q.get("clock")`; the picture comes without the living time.
+- **The main loop stands 4 to 5.5 s twice for every question** (`[loop] agent took ...`), at its start and after the answer, with a drawing or without. The cause is not found; `picture()` (the album's thumb) was suspected and is not it.
+- **Internal memory fell to 2,340 B, with one refused allocation**, while the agent was being asked.
+- **The road by the Sense broke once:** 27.6 s lost, then the same request went by Wi-Fi in 0.2 s.
+- **A melody by the agent turns the volume up by itself** when it is 0 (to 35), and it sounded aloud.
+- `/picture` refuses a name with a space; the agent mended it itself.
+
+**Not tried:** camera, microphones, voice questions, faces, films, the visualizer (it listens), Music Assistant playback, announcements on speakers, knocks by hand, chimes aloud, updates, export and import, reset.
