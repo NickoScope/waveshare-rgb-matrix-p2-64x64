@@ -4554,3 +4554,10 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - **First readings on the real panel:** the chip answers, about 210 readings a second, no failures. With the radio at volume 20 the case trembles by about 40 counts (8192 a g) against a need of 1100 at sensitivity 3: the music hardly reaches the sensor at that volume.
 - **Not tried yet:** a real knock, teaching, louder music. The thresholds of the five sensitivities are an estimate.
 - Portal, «Часы», card «Стук»: teaching, sensitivity, live levels. Listening was left on for the owner's test; no command is taught.
+
+## 2027-01-02: the project under its own name, order on GitHub
+
+- The owner's decision: **NickoScope-Matrix, based on AnimatedPixelClock by Keralots**, its own project and not a fork in its words. In the firmware repository: `LICENSE` keeps the author's copyright line beside ours, `NOTICE.md` says which parts are his, both READMEs and the portal's "about" name and thank him.
+- **`main` is the line of work now** (`7b428e0`, merged without rewriting history; the gallery's six commits kept). The old rule "main untouched except the gallery" is withdrawn by the owner. Into `main` goes only what is built and checked; releases and installs still at the owner's word. `feat/claude-agent` stays as an alias until the repository is renamed.
+- **Branches:** 48 became 5. 32 merged ones deleted; 12 old unmerged ones kept as tags `archive/<name>`; left are `main`, `feat/claude-agent`, `feat/itelex`, `board/matrix-motherboard`, `claude/blissful-heisenberg-lvvzu7` (the AviaRadar brief, waiting for a decision).
+- **Not done, each at the owner's word:** rename the repository to `NickoScope-Matrix` and change the addresses in the firmware (gallery, releases); delete the empty `NickoScope-Matrix-Firmware`; leave the fork network (through GitHub Support: the button is closed because the repository has a child fork).
