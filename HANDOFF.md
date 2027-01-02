@@ -4609,3 +4609,4 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - **The owner has put in a new key (13:26), it works.** Measured then with a drawing and the answer spoken at volume 25, by the panel's own Wi-Fi: 10.8 KB at the least since the start, no allocation refused (4.3 KB on 2.59.0); 20 to 21 KB at rest. Music Assistant was not playing. So the own Wi-Fi is no danger to the memory now.
 - After a break of the Sense's road it is passed over for an hour, not ten minutes, while the own one is fast (`road.h`, `kLong`).
 - The day's 20 questions are used up (20 of 20, most of them these tests, $0.61).
+- **2.60.1 on the panel and in the TWIN app since 13:31** (`ota valid`). Two questions went by the Sense, 71 KB each in 0.4 and 0.6 s, no break; 12 KB of internal memory at the least. Why the road broke at 11:52 and 13:16 is still not known: after the next break look for `[road] the pipe:` in the journal.
