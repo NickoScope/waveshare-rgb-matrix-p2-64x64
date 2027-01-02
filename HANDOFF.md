@@ -4606,3 +4606,6 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 **2.60.0 on the panel and in the TWIN app since 13:15** (`ota valid`). Free at rest 21.8 KB (18 KB at the same moment of 2.59.0); at the least 10.8 KB after two requests of 72 KB by the panel's own Wi-Fi (no drawing and no speech came, see below, so the worst case is not measured).
 - **The Anthropic key is refused since 13:17** (HTTP 401 `invalid x-api-key`, twice); at 12:53 it worked. Nothing here touched it. The owner has to look at it in the Console and enter one on the agent's page.
 - **The road by the Sense broke again**, at 49 KB of 72, 25 s lost. 2.60.1 (in `main`, not installed) writes where the bytes stood.
+- **The owner has put in a new key (13:26), it works.** Measured then with a drawing and the answer spoken at volume 25, by the panel's own Wi-Fi: 10.8 KB at the least since the start, no allocation refused (4.3 KB on 2.59.0); 20 to 21 KB at rest. Music Assistant was not playing. So the own Wi-Fi is no danger to the memory now.
+- After a break of the Sense's road it is passed over for an hour, not ten minutes, while the own one is fast (`road.h`, `kLong`).
+- The day's 20 questions are used up (20 of 20, most of them these tests, $0.61).
