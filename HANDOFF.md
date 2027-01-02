@@ -4588,3 +4588,9 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - `/picture` refuses a name with a space; the agent mended it itself.
 
 **Not tried:** camera, microphones, voice questions, faces, films, the visualizer (it listens), Music Assistant playback, announcements on speakers, knocks by hand, chimes aloud, updates, export and import, reset.
+
+**Put right the same day (2.59.0, `79a0537`, in `main`, not on the panel yet; Panel Studio 0.6.4 runs on Home Assistant):**
+- The stops of 4 to 5.5 s: `luaEffectsReload()` called `holidayRescan()`, so every picture of the agent made the panel open all 38 screens to look for festive ones. Read only when the store changes now, one screen a turn.
+- The broken road by the Sense and the low memory are probably the same thing: while `loop()` stood the wire lost its speed, and after the break every question went by the panel's own Wi-Fi, which costs internal RAM. To be measured on the panel; not proven.
+- The studio's clock on a picture, its alignment and its width; a name with a space.
+- The guide tells the agent not to turn the volume up from 0.
