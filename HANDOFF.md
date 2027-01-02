@@ -4602,3 +4602,7 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 - The volume: the rule in the guide's examples did not work (the agent made it 35 again). It is a rule in the agent's memory on the panel now, and works: the volume stayed 0. `e1eb471` moves it into the guide's core, for the next version.
 
 **2.60.0 (`f121f58`, in `main`, not on the panel yet):** `[road]` lines say why the Sense did not open a connection; its road is passed over for ten minutes only when the panel's own Wi-Fi then opened the same host; the knocks' task (3 KB) lives only while the panel listens; at volume 0 an answer is not spoken (6 KB). Measured before it, on 2.59.0: 16.5 KB of internal memory free at rest, 10 KB while Music Assistant plays, 4.3 KB at the least. The twin has neither the motion sensor nor a real Sense, so the gain is to be measured on the panel.
+
+**2.60.0 on the panel and in the TWIN app since 13:15** (`ota valid`). Free at rest 21.8 KB (18 KB at the same moment of 2.59.0); at the least 10.8 KB after two requests of 72 KB by the panel's own Wi-Fi (no drawing and no speech came, see below, so the worst case is not measured).
+- **The Anthropic key is refused since 13:17** (HTTP 401 `invalid x-api-key`, twice); at 12:53 it worked. Nothing here touched it. The owner has to look at it in the Console and enter one on the agent's page.
+- **The road by the Sense broke again**, at 49 KB of 72, 25 s lost. 2.60.1 (in `main`, not installed) writes where the bytes stood.
