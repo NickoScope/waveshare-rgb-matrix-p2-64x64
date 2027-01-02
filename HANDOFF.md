@@ -4597,6 +4597,6 @@ New Mac, new sessions; the old Mac's chats are lost. Firmware: AnimatedPixelCloc
 
 **2.59.0 on the panel and in the TWIN app since 12:43** (`ota valid`), measured on six questions ($0.15):
 - The stops are gone: `agent took` 0.35 s at the most, it had been 4 to 5.5 s.
-- Internal memory fell to 5.8 KB at the least (2.3 KB before), no allocation refused. Better, still not much.
+- Internal memory fell to 4.3 KB at the least (2.3 KB before), no allocation refused. Better, still not much.
 - The road by the Sense carried two requests at 124 KB/s without a break; other questions went by the panel's own Wi-Fi, for a connection by the Sense that does not open is passed over for ten minutes, and the log does not say why it did not open. No time is lost by it. Open.
 - The volume: the rule in the guide's examples did not work (the agent made it 35 again). It is a rule in the agent's memory on the panel now, and works: the volume stayed 0. `e1eb471` moves it into the guide's core, for the next version.
